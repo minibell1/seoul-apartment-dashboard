@@ -1,1 +1,122 @@
-$file:/workspace/seoul-dashboard/src/body.html
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>서울·수도권 아파트 가격 흐름</h1>
+      <div class="sub">한국부동산원 주간 아파트 매매가격지수 · 월간 아파트 평균매매가격 (공식 통계, R-ONE)</div>
+      <a class="xlink" href="./complexes.html">대표단지 실거래·호가 →</a>
+    </div>
+    <div class="stamps" id="stamps"></div>
+  </header>
+  <div class="banner" id="banner"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card controls" id="controls">
+    <div class="row">
+      <span class="lbl">지표</span>
+      <div class="big" id="metricBig">
+        <button data-m="wk">주간 상승률</button>
+        <button data-m="cum">기간 누적 상승률</button>
+      </div>
+      <button class="btn opttg" id="optToggle" aria-expanded="false">4·13·52주 · 날짜 ▾</button>
+      <div class="seg opt" id="metricSeg">
+        <button data-m="w4">4주</button><button data-m="w13">13주</button><button data-m="w52">52주</button><button data-m="reb">시작=100 지수</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">기간</span>
+      <div class="seg scrollx" id="periodSeg">
+        <button data-p="1m">1개월</button><button data-p="3m">3개월</button><button data-p="6m">6개월</button><button data-p="1y">1년</button><button data-p="3y">3년</button><button data-p="5y">5년</button><button data-p="ytd">연초 이후</button><button data-p="all">전체</button>
+      </div>
+      <div class="dates opt">
+        <input type="date" id="dStart" aria-label="시작일"> <span class="na">~</span> <input type="date" id="dEnd" aria-label="종료일">
+      </div>
+      <div class="actual" id="actual"></div>
+    </div>
+    <div class="datemsg" id="dateMsg" style="display:none" role="status"></div>
+  </div>
+
+  <div class="main">
+    <div class="card chartcard">
+      <div class="cardhead"><h2 id="chartTitle">차트</h2><span class="hint" id="chartHint">차트를 움직이면 아래에 날짜별 수치가 표시됩니다 · 클릭(탭)하면 날짜 고정</span></div>
+      <div class="legend" id="legend"></div>
+      <div class="bandleg" id="bandLeg" hidden></div>
+      <div id="chart" aria-label="지역별 추이 차트"></div>
+      <div class="chartnote" id="chartNote"></div>
+      <div class="detail" id="detail"></div>
+      <div class="ratepanel" id="ratePanel">
+        <div class="rhead">
+          <label class="rtog"><input type="checkbox" id="rateOn"> <b>금리</b> 보조지표</label>
+          <label class="rtog rbandl" title="선택한 금리의 인상기·동결(또는 시장금리 상승 근사치) 기간을 위 가격 차트와 금리 차트에 연한 회색으로 표시합니다"><input type="checkbox" id="rateBand"> 인상기·동결 음영</label>
+          <div class="seg" id="rateSeg" role="group" aria-label="금리 종류"></div>
+          <label class="rlagl" title="금리를 L개월 이동합니다. 양수=금리가 가격보다 앞선 시점(금리 선행), 음수=가격이 앞선 시점, 0=같은 달(동행). 상승기 음영도 같은 시차로 이동합니다.">시차 <select id="rateLag" aria-label="금리 시차"></select></label>
+        </div>
+        <div id="rateChart" aria-label="금리 보조 차트"></div>
+        <div class="rmeta" id="rateMeta"></div>
+        <details class="rcorr" id="rateCorr"><summary>서울 아파트 가격과의 상관(참고용)</summary><div id="rateCorrBody"></div></details>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card streak" id="streak"></div>
+      <div class="card picker">
+        <div class="cardhead"><h2>지역 선택</h2><span class="hint" id="selCount"></span></div>
+        <input type="search" id="q" placeholder="지역 검색 (예: 분당, 마포)">
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card block" id="tableBlock">
+    <div class="tbar">
+      <div class="cardhead" style="margin:0"><h2>지역별 비교표</h2><span class="hint" id="tableHint"></span></div>
+      <div class="row">
+        <div class="seg" id="tableScope"><button data-s="seoul">서울 25개 구</button><button data-s="capital">수도권 주요</button><button data-s="local">지방 비교</button><button data-s="bench">비교 기준</button><button data-s="all">전체</button><button data-s="sel">선택 지역</button></div>
+        <button class="btn" id="tableReset">기본 정렬(평균가격순)</button>
+        <button class="btn tmore" id="tableMore">모든 열 보기</button>
+      </div>
+    </div>
+    <div class="twhy" id="tableWhy" style="display:none"></div>
+    <div class="twrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <div class="snote" id="tableNote"></div>
+  </section>
+
+  <section class="card block" id="heatBlock">
+    <div class="tbar">
+      <div class="cardhead" style="margin:0"><h2>주간 상승률 열지도</h2><span class="hint" id="heatHint"></span></div>
+      <div class="seg" id="heatScope"><button data-s="seoul">서울</button><button data-s="capital">수도권 주요</button><button data-s="local">지방 비교</button><button data-s="all">전체 지역</button><button data-s="sel">선택 지역</button></div>
+    </div>
+    <div class="hinfo" id="hinfo">셀을 선택하면 지역·기준일·공식 주간 상승률이 표시됩니다.</div>
+    <div class="hwrap"><div class="hgrid" id="heat"></div></div>
+    <div class="hlegend" id="hlegend"></div>
+  </section>
+
+  <section class="card block">
+    <details class="manage" id="manage">
+      <summary><span>자료 관리 · 출처 · 계산 방법</span><span class="hint" style="font-weight:500;font-size:12px;color:var(--ink3)">CSV 불러오기 / 내려받기 / 대시보드 저장</span></summary>
+      <div class="mgrid">
+        <div class="mbox">
+          <h3>공식 주간 지수 CSV 불러오기</h3>
+          <p>R-ONE ‘(주) 매매가격지수’ 표를 CSV로 받은 파일(UTF-8 또는 EUC-KR/CP949). 원자료(지수)와 ‘전기대비증감률’을 함께 받은 파일을 권장합니다.</p>
+          <input type="file" id="fWeekly" accept=".csv,text/csv">
+          <div class="msg" id="mWeekly"></div>
+        </div>
+        <div class="mbox">
+          <h3>공식 월간 평균가격 CSV 불러오기</h3>
+          <p>R-ONE ‘(월) 평균매매가격_아파트’ 표(단위 천원) CSV. 가장 최근 월 값으로 평균가격과 정렬 기준을 갱신합니다.</p>
+          <input type="file" id="fMonthly" accept=".csv,text/csv">
+          <div class="msg" id="mMonthly"></div>
+        </div>
+        <div class="mbox">
+          <h3>내려받기 · 저장</h3>
+          <p>선택 지역·선택 기간의 지수, 공식 주간 상승률, 현재 지표를 CSV로 내려받습니다(첫 줄이 바로 열 제목). 출처·정의는 별도 TXT로 받습니다.</p>
+          <div class="row"><button class="btn" id="bCsv">선택 데이터 CSV</button><button class="btn" id="bMeta">CSV 설명(출처) TXT</button><button class="btn primary" id="bSave">현재 자료로 대시보드 파일 저장</button></div>
+          <p id="storeInfo"></p>
+          <div class="row"><button class="btn" id="bRevert" style="display:none">내장 자료로 되돌리기</button></div>
+          <div class="msg" id="mSave"></div>
+        </div>
+      </div>
+      <div class="docs" id="docs"></div>
+    </details>
+  </section>
+  <div class="foot" id="foot"></div>
+</div>

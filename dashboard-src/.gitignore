@@ -1,1 +1,14 @@
-$file:/workspace/seoul-dashboard/.gitignore
+raw/
+raw_new/
+fonts/*.woff2
+versions/
+screens/
+publish/
+status.json
+data/archive/
+tests/csv/
+tests/csv_review/
+tests/saved_dashboard.html
+tests/export_test.csv
+*.tmp
+.molit.key
