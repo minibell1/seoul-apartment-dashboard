@@ -1,0 +1,31 @@
+# 대표단지 실거래·호가 페이지 (complexes/)
+
+단독 페이지 `complexes.html` (데이터·글꼴 내장, 오프라인 동작). 사이트 루트에 `complexes.html`로 두면 상단 "← 지역별 가격지수 대시보드"가 `./`로 연결.
+
+- `complexes_config.json` 단지 목록(이름·권역·시군구코드·법정동·국토부 단지명 후보·전용면적 범위·네이버 URL). 재생성: `tools_make_config.py`
+- `data/asking_prices.csv` 호가 기록(블로그 본문 명시값 47행 + 이후 사람이 확인한 값)
+- `raw_molit/<시군구>_<YYYYMM>.json` 국토부 API 원자료
+- `data/complexes_data.json`, `data/match_report.json`(매칭 점검), `data/complexes_status.json`
+- `update_complexes.py`(fetch/build/update), `molit_fetch.py`, `src/template.html`
+- `tests/` 로직 13 + 화면 34. `tests/fixture_complexes.html`은 가상 자료 — 게시 금지.
+
+갱신(국내 네트워크 필요, 박스에선 data.go.kr TLS 차단):
+```
+python3 update_complexes.py --key-file .molit.key   # 빠진 달 + 최근 3개월 재수집 → 빌드 (키 파일은 맥에만, chmod 600, 저장소에 올리지 않음)
+python3 update_complexes.py build                    # 호가 CSV만 바꿨을 때
+```
+글꼴 원본: ../fonts/PretendardVariable.woff2 (없으면 src/font-subset.woff2 캐시 사용)
+
+## 저장소 백업(complexes-src/)과 복구
+저장소의 `complexes-src/`에는 키·가상자료(fixture)·원자료(raw_molit, 약 78MB)를 뺀 소스만 들어 있습니다. 박스가 초기화되면:
+1. `complexes-src/`를 받아 `seoul-dashboard/complexes/`로 둡니다.
+2. 글꼴: `mkdir -p ../fonts && curl -L -o ../fonts/PretendardVariable.woff2 https://github.com/orioncactus/pretendard/raw/main/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2`
+3. 맥(국내 망)에서 `python3 update_complexes.py fetch --key-file .molit.key` → 12개 시군구 × 2020-01~ 전체 약 3분(호출 약 1,000회, 일 한도 10,000). 429가 나면 `--workers 1`로 다시 실행하면 빠진 달만 받습니다.
+4. `python3 update_complexes.py build` → `complexes.html`을 저장소 루트에 올립니다.
+
+## 매칭 메모(2026-12-01, 국토부 자료로 확인)
+- 국토부 단지명에 괄호로 동 표기가 붙음(예: `현대14차(203,204,205,206동)`, `선경1차(1동-7동)`) → 비교 전 괄호 내용 제거.
+- 압구정 현대 10·13·14차 전용 84㎡는 현대14차에만 있음(10차 108㎡, 13차 105~108㎡).
+- 신현대 = `신현대9차/11차/12차`, 35평형 전용 107~112㎡. 잠실주공5단지 = `주공아파트 5단지`. 한강맨션 = `한강맨숀`(31평 → 101.95·102.22㎡). 마포래미안푸르지오 = 1~4단지 합산. 과천 푸르지오써밋 = `센트럴파크푸르지오써밋`.
+- 목동7단지 32평(전용 89.05㎡)은 2020년 이후 거래 2건뿐.
+- 블로그에 적힌 실거래 15건 모두 자료와 일치(계약일·층·금액).

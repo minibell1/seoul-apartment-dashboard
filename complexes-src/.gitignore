@@ -1,0 +1,7 @@
+.molit.key
+*.key
+raw_molit/
+tests/fixture_complexes.html
+screens/
+__pycache__/
+._*
