@@ -1,0 +1,543 @@
+{
+ "version": 1,
+ "note": "대표단지 설정. apt_names는 국토부 실거래 자료의 단지명(aptNm) 후보이며 괄호 안 동 표기(예: 현대14차(203,204,205,206동))와 공백·쉼표·점을 제거하고 정확히 일치하는지 비교합니다. umd(법정동)도 일치해야 합니다. area_min~area_max는 전용면적(㎡) 범위. area_verified=true는 면적 범위가 실제 국토부 거래의 전용면적 타입과 맞는지 확인했다는 뜻입니다(2026-12-01, 2020-01~2026-11 자료). naver_url은 호가 수집용 네이버부동산 단지 페이지(사람이 브라우저로 확인).",
+ "naver_url_note": "naver_url은 공개 웹 검색 결과(블로그·Q&A·GitHub 문서)에 나온 단지 링크로 확인한 것만 넣었습니다. 처음 열 때 단지명이 맞는지 확인하세요. 비어 있는 단지는 네이버부동산에서 단지명을 검색한 뒤 주소창의 단지 번호를 넣으면 됩니다.",
+ "regions": [
+  "압구정",
+  "반포",
+  "대치·개포",
+  "잠실",
+  "용산·성동",
+  "마포",
+  "여의도",
+  "목동",
+  "수도권(제안)"
+ ],
+ "complexes": [
+  {
+   "id": "apgu_hd101314",
+   "name": "압구정 현대 10·13·14차",
+   "region": "압구정",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "압구정동",
+   "apt_names": [
+    "현대10차",
+    "현대13차",
+    "현대14차"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(현대14차)",
+   "blog_label": "현대 10·13·14차 전용 84",
+   "area_verified": true,
+   "area_note": "실거래 확인: 3개 차수 중 전용 84㎡(84.56~84.98)는 현대14차에만 있음. 10차 108㎡·13차 105~108㎡는 제외",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "apgu_sinhd",
+   "name": "압구정 신현대(9·11·12차)",
+   "region": "압구정",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "압구정동",
+   "apt_names": [
+    "신현대9차",
+    "신현대11차",
+    "신현대12차",
+    "현대9,11,12차",
+    "신현대"
+   ],
+   "area_min": 107,
+   "area_max": 112.1,
+   "pyeong_label": "35평형(전용 107~112㎡)",
+   "blog_label": "신현대 35평",
+   "area_verified": true,
+   "area_note": "실거래 확인: 9차 108.88·109.24·111.38, 11차 108.36, 12차 107.16~112.05㎡",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "bp_onebailey",
+   "name": "래미안원베일리",
+   "region": "반포",
+   "gu": "서초구",
+   "lawd_cd": "11650",
+   "umd": "반포동",
+   "apt_names": [
+    "래미안원베일리"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "래미안원베일리 전용 84",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": "https://new.land.naver.com/complexes/142155",
+   "note": ""
+  },
+  {
+   "id": "bp_acro",
+   "name": "아크로리버파크",
+   "region": "반포",
+   "gu": "서초구",
+   "lawd_cd": "11650",
+   "umd": "반포동",
+   "apt_names": [
+    "아크로리버파크",
+    "아크로리버파크반포"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "아크로리버파크(평형 미기재, 84 가정)",
+   "area_verified": true,
+   "area_note": "블로그에 평형 미기재 → 84 가정",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "bp_sbp2",
+   "name": "신반포2차",
+   "region": "반포",
+   "gu": "서초구",
+   "lawd_cd": "11650",
+   "umd": "잠원동",
+   "apt_names": [
+    "신반포2",
+    "신반포2차",
+    "신반포2차아파트"
+   ],
+   "area_min": 90,
+   "area_max": 94,
+   "pyeong_label": "35평형(전용 92㎡대 추정)",
+   "blog_label": "신반포2차 35평",
+   "area_verified": true,
+   "area_note": "블로그 '35평' → 전용 92㎡대로 추정",
+   "suggested": false,
+   "naver_url": "https://new.land.naver.com/complexes/531",
+   "note": ""
+  },
+  {
+   "id": "bp_banpoxi",
+   "name": "반포자이",
+   "region": "반포",
+   "gu": "서초구",
+   "lawd_cd": "11650",
+   "umd": "반포동",
+   "apt_names": [
+    "반포자이"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "반포자이(평형 미기재, 84 가정)",
+   "area_verified": true,
+   "area_note": "블로그에 평형 미기재 → 84 가정",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "dc_eunma",
+   "name": "은마",
+   "region": "대치·개포",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "대치동",
+   "apt_names": [
+    "은마"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "은마 전용 84",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "dc_sunkyung",
+   "name": "대치선경",
+   "region": "대치·개포",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "대치동",
+   "apt_names": [
+    "선경1차",
+    "선경2차",
+    "선경1,2차",
+    "대치선경"
+   ],
+   "area_min": 83,
+   "area_max": 86,
+   "pyeong_label": "전용 84㎡대",
+   "blog_label": "대치선경 전용 84",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "gp_jugong5",
+   "name": "개포주공5단지",
+   "region": "대치·개포",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "개포동",
+   "apt_names": [
+    "개포주공5단지",
+    "개포주공 5단지"
+   ],
+   "area_min": 82,
+   "area_max": 86,
+   "pyeong_label": "전용 83㎡(34평형)",
+   "blog_label": "개포주공5단지(평형 미기재)",
+   "area_verified": true,
+   "area_note": "블로그에 평형 미기재 → 34평형(전용 83㎡) 가정",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "dc_raepal",
+   "name": "래미안대치팰리스",
+   "region": "대치·개포",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "대치동",
+   "apt_names": [
+    "래미안대치팰리스",
+    "래미안대치팰리스1단지"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "래미안대치팰리스 전용 84",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "js_jugong5",
+   "name": "잠실주공5단지",
+   "region": "잠실",
+   "gu": "송파구",
+   "lawd_cd": "11710",
+   "umd": "잠실동",
+   "apt_names": [
+    "주공아파트5단지",
+    "잠실주공5단지"
+   ],
+   "area_min": 76,
+   "area_max": 77,
+   "pyeong_label": "34평형(전용 76.5㎡)",
+   "blog_label": "잠실주공5단지 34평",
+   "area_verified": true,
+   "area_note": "34평형 = 전용 76.5㎡",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "js_els",
+   "name": "잠실엘스",
+   "region": "잠실",
+   "gu": "송파구",
+   "lawd_cd": "11710",
+   "umd": "잠실동",
+   "apt_names": [
+    "잠실엘스",
+    "엘스"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "잠실엘스 전용 84",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": "https://new.land.naver.com/complexes/22627",
+   "note": ""
+  },
+  {
+   "id": "js_ricenz",
+   "name": "리센츠",
+   "region": "잠실",
+   "gu": "송파구",
+   "lawd_cd": "11710",
+   "umd": "잠실동",
+   "apt_names": [
+    "리센츠",
+    "잠실리센츠"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "리센츠(평형 미기재, 84 가정)",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": "https://new.land.naver.com/complexes/1147",
+   "note": ""
+  },
+  {
+   "id": "js_helio",
+   "name": "헬리오시티",
+   "region": "잠실",
+   "gu": "송파구",
+   "lawd_cd": "11710",
+   "umd": "가락동",
+   "apt_names": [
+    "헬리오시티"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "헬리오시티(평형 미기재, 84 가정)",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": null,
+   "note": "송파구 가락동(잠실 권역으로 분류)"
+  },
+  {
+   "id": "js_foreon",
+   "name": "올림픽파크포레온",
+   "region": "잠실",
+   "gu": "강동구",
+   "lawd_cd": "11740",
+   "umd": "둔촌동",
+   "apt_names": [
+    "올림픽파크포레온",
+    "둔촌주공"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "올림픽파크포레온(평형 미기재, 84 가정)",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": "https://new.land.naver.com/complexes/155817",
+   "note": "강동구 둔촌동(잠실 권역으로 분류). 2024-11 입주 전 거래는 분양권(별도 자료)이라 매매 실거래에 거의 없음"
+  },
+  {
+   "id": "ys_hangang",
+   "name": "한강맨션",
+   "region": "용산·성동",
+   "gu": "용산구",
+   "lawd_cd": "11170",
+   "umd": "이촌동",
+   "apt_names": [
+    "한강맨숀",
+    "한강맨션"
+   ],
+   "area_min": 99,
+   "area_max": 104,
+   "pyeong_label": "전용 101.95·102.22㎡",
+   "blog_label": "한강맨션 31평",
+   "area_verified": true,
+   "area_note": "실거래 확인: 국토부 단지명 '한강맨숀'. 블로그 '31평' → 전용 101.95·102.22㎡ 타입으로 매칭",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "sd_trimage",
+   "name": "트리마제",
+   "region": "용산·성동",
+   "gu": "성동구",
+   "lawd_cd": "11200",
+   "umd": "성수동1가",
+   "apt_names": [
+    "트리마제"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "트리마제 전용 84",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "mp_raepu",
+   "name": "마포래미안푸르지오",
+   "region": "마포",
+   "gu": "마포구",
+   "lawd_cd": "11440",
+   "umd": "아현동",
+   "apt_names": [
+    "마포래미안푸르지오1단지",
+    "마포래미안푸르지오2단지",
+    "마포래미안푸르지오3단지",
+    "마포래미안푸르지오4단지"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(1~4단지 합산)",
+   "blog_label": "마포래미안푸르지오(평형 미기재, 84 가정)",
+   "area_verified": true,
+   "area_note": "국토부에는 1~4단지로 나뉘어 신고됨 → 4개 단지 합산. 블로그에 평형 미기재 → 84 가정",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "yd_sibum",
+   "name": "여의도 시범",
+   "region": "여의도",
+   "gu": "영등포구",
+   "lawd_cd": "11560",
+   "umd": "여의도동",
+   "apt_names": [
+    "시범"
+   ],
+   "area_min": 117,
+   "area_max": 119,
+   "pyeong_label": "36평형(전용 118㎡)",
+   "blog_label": "여의도시범 36평",
+   "area_verified": true,
+   "area_note": "36평형 = 전용 118㎡",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "md_5",
+   "name": "목동신시가지 5단지",
+   "region": "목동",
+   "gu": "양천구",
+   "lawd_cd": "11470",
+   "umd": "목동",
+   "apt_names": [
+    "목동신시가지5",
+    "목동신시가지 5"
+   ],
+   "area_min": 94,
+   "area_max": 96,
+   "pyeong_label": "34평형(전용 95㎡ 추정)",
+   "blog_label": "목동5단지 34평",
+   "area_verified": true,
+   "area_note": "블로그 '34평' → 전용 95㎡로 추정",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "md_7",
+   "name": "목동신시가지 7단지",
+   "region": "목동",
+   "gu": "양천구",
+   "lawd_cd": "11470",
+   "umd": "목동",
+   "apt_names": [
+    "목동신시가지7",
+    "목동신시가지 7"
+   ],
+   "area_min": 88,
+   "area_max": 91,
+   "pyeong_label": "32평형(전용 89㎡ 추정)",
+   "blog_label": "목동7단지 32평",
+   "area_verified": true,
+   "area_note": "실거래 확인: 32평형 = 전용 89.05㎡. 2020년 이후 거래가 매우 적음(표본 부족)",
+   "suggested": false,
+   "naver_url": null,
+   "note": ""
+  },
+  {
+   "id": "sg_bd_parkview",
+   "name": "분당 파크뷰",
+   "region": "수도권(제안)",
+   "gu": "성남시 분당구",
+   "lawd_cd": "41135",
+   "umd": "정자동",
+   "apt_names": [
+    "파크뷰"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡대",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": true,
+   "naver_url": null,
+   "note": "제안: 분당·판교 대장 단지"
+  },
+  {
+   "id": "sg_gc_summit",
+   "name": "과천 푸르지오써밋",
+   "region": "수도권(제안)",
+   "gu": "과천시",
+   "lawd_cd": "41290",
+   "umd": "부림동",
+   "apt_names": [
+    "센트럴파크푸르지오써밋",
+    "과천푸르지오써밋"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": true,
+   "naver_url": null,
+   "note": "제안: 과천 재건축 신축 대표"
+  },
+  {
+   "id": "sg_gk_jahill",
+   "name": "광교 자연앤힐스테이트",
+   "region": "수도권(제안)",
+   "gu": "수원시 영통구",
+   "lawd_cd": "41117",
+   "umd": "이의동",
+   "apt_names": [
+    "자연앤힐스테이트"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": true,
+   "naver_url": null,
+   "note": "제안: 광교 대장 단지(영통구 지수는 광교 단독이 아님)"
+  },
+  {
+   "id": "sg_gd_gracium",
+   "name": "고덕 그라시움",
+   "region": "수도권(제안)",
+   "gu": "강동구",
+   "lawd_cd": "11740",
+   "umd": "고덕동",
+   "apt_names": [
+    "고덕그라시움"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "",
+   "suggested": true,
+   "naver_url": null,
+   "note": "제안: 강동 신축 대단지(강남 외곽 확산 확인용)"
+  }
+ ]
+}
