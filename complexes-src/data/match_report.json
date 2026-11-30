@@ -3,6 +3,8 @@
   "name": "압구정 현대 10·13·14차",
   "matched": 55,
   "valid": 51,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "현대14차(203,204,205,206동)": 55
   },
@@ -19,6 +21,8 @@
   "name": "압구정 신현대(9·11·12차)",
   "matched": 132,
   "valid": 122,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "신현대9차": 82,
    "신현대12차": 45,
@@ -48,6 +52,8 @@
   "name": "래미안원베일리",
   "matched": 97,
   "valid": 87,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "래미안원베일리": 97
   },
@@ -67,6 +73,8 @@
   "name": "아크로리버파크",
   "matched": 168,
   "valid": 158,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "아크로리버파크": 168
   },
@@ -85,10 +93,12 @@
  },
  "bp_sbp2": {
   "name": "신반포2차",
-  "matched": 44,
-  "valid": 43,
+  "matched": 53,
+  "valid": 51,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
-   "신반포2": 44
+   "신반포2": 53
   },
   "area_hist_all_bands": {
    "신반포2|107": 53,
@@ -106,6 +116,8 @@
   "name": "반포자이",
   "matched": 247,
   "valid": 239,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "반포자이": 247
   },
@@ -123,7 +135,18 @@
  "dc_eunma": {
   "name": "은마",
   "matched": 209,
-  "valid": 201,
+  "valid": 200,
+  "dup_removed": 1,
+  "dup_examples": [
+   [
+    "2026-10-31",
+    350000,
+    14,
+    84.43,
+    "",
+    "은마"
+   ]
+  ],
   "names_matched": {
    "은마": 209
   },
@@ -137,6 +160,8 @@
   "name": "대치선경",
   "matched": 27,
   "valid": 25,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "선경1차(1동-7동)": 11,
    "선경2차(8동-12동)": 16
@@ -156,6 +181,8 @@
   "name": "개포주공5단지",
   "matched": 42,
   "valid": 38,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "개포주공5단지": 42
   },
@@ -171,6 +198,8 @@
   "name": "래미안대치팰리스",
   "matched": 59,
   "valid": 58,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "래미안대치팰리스": 59
   },
@@ -191,6 +220,8 @@
   "name": "잠실주공5단지",
   "matched": 321,
   "valid": 312,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "주공아파트 5단지": 321
   },
@@ -205,6 +236,8 @@
   "name": "잠실엘스",
   "matched": 552,
   "valid": 542,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "잠실엘스": 552
   },
@@ -219,6 +252,8 @@
   "name": "리센츠",
   "matched": 540,
   "valid": 529,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "리센츠": 540
   },
@@ -234,7 +269,26 @@
  "js_helio": {
   "name": "헬리오시티",
   "matched": 795,
-  "valid": 762,
+  "valid": 760,
+  "dup_removed": 2,
+  "dup_examples": [
+   [
+    "2024-03-18",
+    200000,
+    24,
+    84.98,
+    "414",
+    "헬리오시티"
+   ],
+   [
+    "2026-04-20",
+    277000,
+    23,
+    84.95,
+    "218",
+    "헬리오시티"
+   ]
+  ],
   "names_matched": {
    "헬리오시티": 795
   },
@@ -256,6 +310,8 @@
   "name": "올림픽파크포레온",
   "matched": 60,
   "valid": 58,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "올림픽파크포레온": 60
   },
@@ -275,6 +331,8 @@
   "name": "한강맨션",
   "matched": 44,
   "valid": 39,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "한강맨숀": 44
   },
@@ -293,6 +351,8 @@
   "name": "트리마제",
   "matched": 75,
   "valid": 71,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "트리마제": 75
   },
@@ -311,7 +371,26 @@
  "mp_raepu": {
   "name": "마포래미안푸르지오",
   "matched": 382,
-  "valid": 366,
+  "valid": 364,
+  "dup_removed": 2,
+  "dup_examples": [
+   [
+    "2025-02-15",
+    182000,
+    5,
+    84.89,
+    "302",
+    "마포래미안푸르지오3단지"
+   ],
+   [
+    "2025-03-15",
+    209000,
+    10,
+    84.89,
+    "402",
+    "마포래미안푸르지오4단지"
+   ]
+  ],
   "names_matched": {
    "마포래미안푸르지오4단지": 148,
    "마포래미안푸르지오1단지": 82,
@@ -342,6 +421,8 @@
   "name": "여의도 시범",
   "matched": 62,
   "valid": 59,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "시범": 62
   },
@@ -357,6 +438,8 @@
   "name": "목동신시가지 5단지",
   "matched": 77,
   "valid": 74,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "목동신시가지5": 77
   },
@@ -378,6 +461,8 @@
   "name": "목동신시가지 7단지",
   "matched": 2,
   "valid": 2,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "목동신시가지7": 2
   },
@@ -396,6 +481,8 @@
   "name": "분당 파크뷰",
   "matched": 94,
   "valid": 90,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "파크뷰": 94
   },
@@ -414,6 +501,8 @@
   "name": "과천 푸르지오써밋",
   "matched": 149,
   "valid": 142,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "센트럴파크푸르지오써밋": 149
   },
@@ -428,7 +517,18 @@
  "sg_gk_jahill": {
   "name": "광교 자연앤힐스테이트",
   "matched": 553,
-  "valid": 523,
+  "valid": 522,
+  "dup_removed": 1,
+  "dup_examples": [
+   [
+    "2025-08-16",
+    163500,
+    20,
+    84.46,
+    "5402",
+    "자연앤힐스테이트"
+   ]
+  ],
   "names_matched": {
    "자연앤힐스테이트": 553
   },
@@ -442,6 +542,8 @@
   "name": "고덕 그라시움",
   "matched": 333,
   "valid": 315,
+  "dup_removed": 0,
+  "dup_examples": [],
   "names_matched": {
    "고덕그라시움": 333
   },
