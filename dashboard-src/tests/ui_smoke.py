@@ -1,0 +1,1 @@
+$file:/workspace/seoul-dashboard/tests/ui_smoke.py
