@@ -15,16 +15,16 @@ Settings → Pages → **Build and deployment → Source = “GitHub Actions”*
 4. **판단**: `publish/data/status.json`의 `status` (루트 `status.json`과 같음)
    - `NO_CHANGE` → 끝(푸시·알림 없음). `FAILED` → 푸시하지 않음, `stage`·`error` 보고(기존 파일 그대로).
    - `UPDATED` → 5로. `summary`(새 기준일·주요 변화·공식 수정 건수·금리 상태)를 알림에 사용.
-5. **푸시**: MCP 커넥터 `user-GitHub-xai`의 **push_files** 한 번(커밋 1개, sha 불필요):
+5. **푸시**: `python3 push_payload.py` → `publish/push_payload.json`(게시 3파일 + `dashboard-src/data/` 백업 3파일, 내용 직접 포함). 그다음 MCP 커넥터 `user-GitHub-xai`의 **push_files** 한 번(커밋 1개, sha 불필요):
    ```
    owner=minibell1, repo=seoul-apartment-dashboard, branch=main,
    message=<publish/PUBLISH.json의 message>,
-   files=[{path:"index.html",      content:"$file:/workspace/seoul-dashboard/publish/index.html"},
-          {path:"README.md",       content:"$file:/workspace/seoul-dashboard/publish/README.md"},
-          {path:"data/status.json",content:"$file:/workspace/seoul-dashboard/publish/data/status.json"}]
+   files="$file:/workspace/seoul-dashboard/publish/push_payload.json"
    ```
-   `complexes.html`·`complexes-src/`·`dashboard-src/`는 이 단계에서 건드리지 않음.
-   소스까지 바뀐 주에는 같은 커밋에 `dashboard-src/data/dashboard_data.json`, `dashboard-src/data/rates_data.json`도 넣어 두면 박스 교체 후 복구가 쉬움(권장).
+   - 커넥터는 호출 1회에 `$file:` 치환을 **최대 4개**만 허용. 게시 3파일만 올릴 때는 항목별 `{path, content:"$file:…"}` 3개도 되지만, 6파일은 위처럼 배열 전체를 파일 하나로 넘겨야 1커밋이 됨.
+   - 주의: 배열 파일 안에 `"$file:…"` 문자열을 넣으면 치환되지 않고 그 글자 그대로 커밋됨(2026-12-01 309d7246에서 실제로 발생, ae22b99e로 바로잡음). `push_payload.py`는 내용을 직접 담으므로 안전.
+   - 푸시 후 확인: `raw.githubusercontent.com/.../<커밋 sha>/index.html`의 md5 = `publish/index.html`.
+   - `complexes.html`·`complexes-src/`·나머지 `dashboard-src/`는 이 단계에서 건드리지 않음. `--site-only`면 게시 3파일만.
 6. **확인**: `actions_list`(list_workflow_runs, workflow pages.yml)로 conclusion=success → 게시 주소 `<title>`의 `주간 <새 기준일> 기준`, `data/status.json`의 `weekly_last`·`status=UPDATED` 확인.
    선택: `python3 tests/ui_smoke.py https://minibell1.github.io/seoul-apartment-dashboard/` (1440·390px, 대표단지 링크 포함).
    - push_files를 못 쓰면: create_or_update_file(path, content, branch=main, sha=get_file_contents로 얻은 현재 blob sha).

@@ -13,6 +13,7 @@
 | `build_html.py` | `src/`(style.css·body.html·app.js) + 자료 + 글꼴 부분집합 → 단일 HTML |
 | `make_publish.py` | `publish/`(index.html·README.md·data/status.json·PUBLISH.json) |
 | `update.py` | 전체 파이프라인(병합·검증·변경 감지·생성·원자적 교체·상태 기록) |
+| `push_payload.py` | UPDATED 뒤 push_files 1회용 `publish/push_payload.json` 생성(PUBLISHING.md 5단계) |
 | `analyze_rates.py` | (참고) 상관 분석 → `data/rate_analysis.json` |
 | `src/` | 화면 템플릿. 대표단지 링크(`a.xlink` → `./complexes.html`)와 `.xlink` CSS 포함 |
 | `data/` | 현재 게시본의 자료(가격 57개 지역 2012-05-07~, 월 평균가격, 금리) |
@@ -41,7 +42,7 @@ python3 tests/test_pipeline.py && python3 tests/ui_smoke.py
 2. `raw/weekly_raw.json`, `raw/monthly_raw.json`, `raw/meta_raw.json` → 박스 `/workspace/seoul-dashboard/raw_new/` (CopyToBox 3회)
 3. 박스: `cd /workspace/seoul-dashboard && python3 update.py --raw-dir raw_new` (ECOS 포함 약 2~3분)
 4. `publish/data/status.json`(= 루트 `status.json`)의 `status`:
-   - `UPDATED` → `publish/`를 푸시(PUBLISHING.md), 게시 확인, `summary`로 알림
+   - `UPDATED` → `python3 push_payload.py` 후 push_files 1회(PUBLISHING.md), 게시 확인, `summary`로 알림
    - `NO_CHANGE` → 아무것도 안 함(알림 없음)
    - `FAILED` → 기존 자료·HTML·`publish/index.html` 그대로. `stage`/`error`를 보고
    - 종료 코드: 0 UPDATED/NO_CHANGE · 2 수집 · 3 검증 · 4 저장 실패
