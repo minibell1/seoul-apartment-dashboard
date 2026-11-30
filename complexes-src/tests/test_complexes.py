@@ -28,6 +28,20 @@ put("11680", 2026, 11, item("현대14차", "압구정동", 84.98, 526000, 2026, 
 put("11680", 2026, 5, item("현대10차", "압구정동", 84.9, 660000, 2026, 5, 20, 7))
 put("11650", 2026, 11, item("래미안 원베일리", "반포동", 84.97, 520000, 2026, 11, 3, 20))
 put("11650", 2026, 11, item("래미안원베일리", "반포동", 84.97, 575000, 2026, 11, 8, 11))
+# 중복 신고 검증용(가상): 같은 계약일·금액·층·면적·단지명·동 2회 → 1건만 남아야 함
+def itd(nm, umd, area, price, y, m, d, fl, dong, cancel=False):
+    x = item(nm, umd, area, price, y, m, d, fl, cancel); x["aptDong"] = dong; return x
+for _ in range(3): put("11680", 2025, 6, itd("은마", "대치동", 84.43, 345678, 2025, 6, 17, 7, "28"))     # 3회 → 1건
+put("11680", 2025, 6, itd("은마", "대치동", 84.43, 345999, 2025, 6, 17, 7, "28"))                    # 같은 날·층, 금액 다름 → 별개
+put("11680", 2025, 6, itd("은마", "대치동", 84.43, 345678, 2025, 6, 17, 7, "31"))                    # 동 다름 → 별개
+put("11680", 2025, 7, itd("은마", "대치동", 84.43, 356789, 2025, 7, 3, 9, "28", cancel=True))       # 해제 + 같은 조건 유효 → 둘 다 유지
+put("11680", 2025, 7, itd("은마", "대치동", 84.43, 356789, 2025, 7, 3, 9, "28"))
+# 표본 적음: 목동7 32평 1건
+put("11470", 2026, 8, item("목동신시가지7", "목동", 89.05, 305000, 2026, 8, 12, 6))
+# 여러 단지 합산: 마포래미안푸르지오 1단지·4단지
+put("11440", 2025, 3, item("마포래미안푸르지오1단지", "아현동", 84.59, 200000, 2025, 3, 3, 8))
+put("11440", 2025, 4, item("마포래미안푸르지오4단지", "아현동", 84.39, 210000, 2025, 4, 4, 9))
+put("11440", 2025, 5, item("마포래미안푸르지오4단지", "아현동", 84.39, 220000, 2025, 5, 5, 10))
 for (l, ym), its in files.items():
     json.dump({"lawd": l, "ym": ym, "totalCount": len(its), "fetched_at": "2026-11-29T03:00:00", "items": its}, open(os.path.join(U.RAW, "%s_%s.json" % (l, ym)), "w"), ensure_ascii=False)
 ok = []
@@ -47,7 +61,25 @@ check("해제 999999가 중위에 영향 없음", all(m[1] < 999999 for m in e["
 check("단지명 공백 정규화(래미안 원베일리)", len(C["bp_onebailey"]["deals"]) == 2)
 check("압구정 현대 10·13·14차 합산", len(C["apgu_hd101314"]["deals"]) == 2)
 check("호가 시드 47행 모두 반영", sum(len(c["asking"]) for c in D["complexes"]) == 47)
-check("자료 없는 단지는 빈 배열(이어붙이기 없음)", C["md_7"]["deals"] == [])
+check("자료 없는 단지는 빈 배열(이어붙이기 없음)", C["md_5"]["deals"] == [])
+ed = [d for d in e["deals"] if d[0] == "2025-06-17" and d[2] == 7]
+check("중복 신고 3회 → 1건만 유지", sum(1 for d in ed if d[1] == 345678 and d[7] == "28") == 1)
+check("같은 날·층·금액 다름은 별개로 유지", any(d[1] == 345999 for d in ed))
+check("동이 다르면 별개로 유지", any(d[1] == 345678 and d[7] == "31" for d in ed))
+check("해제 거래와 같은 조건의 유효 거래는 둘 다 유지", sorted(d[4] for d in e["deals"] if d[1] == 356789) == [0, 1])
+check("중복 제외 건수 기록(stats.n_dup=2)", e["stats"]["n_dup"] == 2)
+R = json.load(open(os.path.join(U.DATA, "match_report.json"), encoding="utf-8"))
+check("match_report에 단지별 중복 제외 건수", R["dc_eunma"]["dup_removed"] == 2 and R["md_7"]["dup_removed"] == 0)
+k7 = C["md_7"]["stats"]
+check("표본 적음 판단 자료(n_since2024=1 < small_n)", k7["n_since2024"] == 1 and D["meta"]["small_n"] == 5)
+done = U.complete_through("2026-11-29")
+check("완결월 계산(11-29 기준 → 2026-09)", done == "2026-09" and D["meta"]["complete_through"] == done)
+vv = [d[1] for d in e["deals"] if not d[4] and "2026-07" <= d[0][:7] <= "2026-09"]
+check("3개월 중위는 신고 진행 중인 달 제외(07~09)", e["stats"]["recent3_to"] == "2026-09" and e["stats"]["recent3_from"] == "2026-07"
+      and e["stats"]["recent3_median"] == (int(round(statistics.median(vv))) if vv else None) and e["stats"]["recent3_n"] == len(vv))
+mp = C["mp_raepu"]["parts"]
+check("여러 단지 합산 → 단지별 건수·중위", [(p[0], p[1], p[2]) for p in mp] == [("마포래미안푸르지오1단지", 1, 200000), ("마포래미안푸르지오4단지", 2, 215000)])
+check("단일 단지는 parts 없음", C["bp_onebailey"]["parts"] == [])
 before = open(U.OUT_HTML, encoding="utf-8").read()
 bad = os.path.join(U.DATA, "asking_prices.csv"); good = open(bad, "rb").read()
 open(bad, "w", encoding="utf-8").write("date,complex_id,lowest_ask_manwon\n2026-13-01,dc_eunma,abc\n")
