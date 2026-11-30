@@ -165,8 +165,44 @@ def read_asking(path, known_ids):
     out.sort(key=lambda r: (r["id"], r["date"]))
     return out
 
+LAG_DAYS = 30      # 신고기한(계약 후 30일)
+SMALL_N = 5        # 표본 적음 기준(미만)
+
+def complete_through(asof):
+    """asof(YYYY-MM-DD) 기준으로 신고기한 30일이 모두 지난 마지막 계약월(YYYY-MM)."""
+    from datetime import timedelta
+    a = date(int(asof[:4]), int(asof[5:7]), int(asof[8:10]))
+    y, m = a.year, a.month
+    while True:
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        last = date(ny, nm, 1) - timedelta(days=1)
+        if last + timedelta(days=LAG_DAYS) <= a:
+            return "%04d-%02d" % (y, m)
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+
+def ym_add(ym, k):
+    y, m = int(ym[:4]), int(ym[5:7]) + k
+    while m <= 0: y, m = y - 1, m + 12
+    while m > 12: y, m = y + 1, m - 12
+    return "%04d-%02d" % (y, m)
+
+def dedup_valid(deals):
+    """해제되지 않은 거래 중 계약일·금액·층·전용면적·단지명·동이 모두 같은 행은 하나만 남긴다.
+    (국토부 API가 같은 달 응답 안에 같은 행을 두 번 이상 돌려주는 경우가 있음)"""
+    seen, out, removed = set(), [], []
+    for d in deals:
+        if not d["x"]:
+            k = (d["d"], d["p"], d["f"], d["a"], d["n"], d["dong"])
+            if k in seen:
+                removed.append(d); continue
+            seen.add(k)
+        out.append(d)
+    return out, removed
+
 def build_data(cfg):
     by_lawd, months_have, fetched_at = load_raw()
+    asof = (fetched_at or now())[:10]
+    done_ym = complete_through(asof)
     asking = read_asking(ASK, {c["id"] for c in cfg["complexes"]}) if os.path.exists(ASK) else []
     complexes, report = [], {}
     latest_any = None
@@ -190,7 +226,8 @@ def build_data(cfg):
                 area_hist[k] = area_hist.get(k, 0) + 1
                 if c["area_min"] <= d["a"] <= c["area_max"]:
                     deals.append(d); name_hist[nm] = name_hist.get(nm, 0) + 1
-        deals.sort(key=lambda d: (d["d"], d["p"]))
+        deals.sort(key=lambda d: (d["d"], d["p"], d["f"] if d["f"] is not None else -99, d["dong"], d["x"]))
+        deals, dups = dedup_valid(deals)
         valid = [d for d in deals if not d["x"]]
         months = {}
         for d in valid:
@@ -203,13 +240,24 @@ def build_data(cfg):
         for d in valid:
             if d["d"] >= "2024-01-01" and (peak is None or d["p"] > peak["p"]):
                 peak = d
-        cut = None
+        # 최근 3개월 중위: 신고기한(30일)이 끝나지 않은 달은 빼고, 마지막 거래월과 완결월 중 이른 달까지 3개월
+        cut = end = None
         if valid:
-            ly, lm = int(latest["d"][:4]), int(latest["d"][5:7])
-            lm -= 2
-            while lm <= 0: ly, lm = ly - 1, lm + 12
-            cut = "%04d-%02d" % (ly, lm)
-        rec3 = [d["p"] for d in valid if cut and d["d"][:7] >= cut]
+            end = min(latest["d"][:7], done_ym)
+            cut = ym_add(end, -2)
+        rec3 = [d["p"] for d in valid if cut and cut <= d["d"][:7] <= end]
+        n24 = sum(1 for d in valid if d["d"] >= "2024-01-01")
+        # 국토부 단지명이 여러 개(예: 마포래미안푸르지오 1~4단지)면 단지별로 나눠 보여 준다(2024년 이후)
+        parts = []
+        pn = {}
+        for d in valid:
+            pn.setdefault(norm(d["n"]), d["n"])   # 공백 차이만 있는 이름은 같은 단지
+        if len(pn) > 1:
+            for key in sorted(pn):
+                nm = pn[key]
+                v24 = [d for d in valid if norm(d["n"]) == key and d["d"] >= "2024-01-01"]
+                parts.append([nm, len(v24), int(round(statistics.median([d["p"] for d in v24]))) if v24 else None,
+                              v24[-1]["d"] if v24 else None, v24[-1]["p"] if v24 else None])
         ask = [r for r in asking if r["id"] == c["id"]]
         complexes.append({
             "id": c["id"], "name": c["name"], "region": c["region"], "gu": c["gu"], "umd": umd, "lawd": c["lawd_cd"],
@@ -221,14 +269,18 @@ def build_data(cfg):
             "stats": {"n": len(valid), "n_cancel": len(deals) - len(valid),
                       "first": valid[0]["d"] if valid else None, "last": latest["d"] if latest else None,
                       "recent3_median": int(round(statistics.median(rec3))) if rec3 else None, "recent3_from": cut,
-                      "recent3_n": len(rec3)},
+                      "recent3_to": end, "recent3_n": len(rec3), "n_since2024": n24, "n_dup": len(dups)},
+            "parts": parts,
             "asking": [{k: v for k, v in r.items() if k != "id"} for r in ask],
         })
-        report[c["id"]] = {"name": c["name"], "matched": len(deals), "valid": len(valid),
+        report[c["id"]] = {"name": c["name"], "matched": len(deals) + len(dups), "valid": len(valid),
+                           "dup_removed": len(dups),
+                           "dup_examples": [[d["d"], d["p"], d["f"], d["a"], d["dong"], d["n"]] for d in dups[:8]],
                            "names_matched": name_hist, "area_hist_all_bands": dict(sorted(area_hist.items())),
                            "umd_top_names": dict(sorted(umd_names.items(), key=lambda kv: -kv[1])[:25]) if not deals else {}}
     allm = sorted({m for v in months_have.values() for m in v})
-    meta = {"built_at": now(), "molit_fetched_at": fetched_at, "molit_months": [allm[0], allm[-1]] if allm else None,
+    meta = {"built_at": now(), "asof": asof, "complete_through": done_ym, "lag_days": LAG_DAYS, "small_n": SMALL_N,
+            "dup_rule": "해제되지 않은 거래 중 계약일·금액·층·전용면적·단지명·동이 모두 같은 행은 1건만 남김", "molit_fetched_at": fetched_at, "molit_months": [allm[0], allm[-1]] if allm else None,
             "molit_lawd_months": {k: len(v) for k, v in months_have.items()}, "latest_contract": latest_any,
             "asking_last": max((r["date"] for r in asking), default=None), "asking_rows": len(asking),
             "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
