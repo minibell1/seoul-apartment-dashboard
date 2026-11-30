@@ -1,0 +1,48 @@
+date,complex_id,lowest_ask_manwon,lowest_floor,low_floor,count_at_lowest,count_at_lowest_is_min,pyeong_listings,total_listings,source,source_url,note
+2026-11-14,apgu_hd101314,470000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,47억 → 46억
+2026-11-23,apgu_hd101314,460000,저층,Y,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,'23일에 46억원이 된 뒤로 그보다 싼 매물은 나오지 않았다'
+2026-11-28,apgu_hd101314,460000,저층,Y,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,46억 유지
+2026-11-14,apgu_sinhd,525000,,,2,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,52.5억 매물 2건
+2026-11-28,apgu_sinhd,525000,,,3,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"'2주 동안 움직이지 않았다', 같은 값 매물 2건→3건"
+2026-11-14,bp_onebailey,490000,,,1,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,49억 매물 1건
+2026-11-28,bp_onebailey,490000,,,5,Y,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"49억 그대로, 매물 '다섯 건 이상'"
+2026-11-14,bp_acro,459000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"45.9억 '꿈쩍하지 않는다'; 블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,bp_acro,459000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,45.9억 유지
+2026-11-14,bp_sbp2,440000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"44억 '꿈쩍하지 않는다'; 블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,bp_sbp2,440000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,44억 유지
+2026-11-14,bp_banpoxi,412000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,bp_banpoxi,408000,고층,N,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"41.2억 → 40.8억, 고층 매물"
+2026-11-14,dc_eunma,324000,,,,,,449,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,단지 전체 매매 매물 449건
+2026-11-23,dc_eunma,320000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-28,dc_eunma,310000,저층,Y,,,,406,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,31억 저층; 단지 전체 매매 매물 406건
+2026-11-14,dc_sunkyung,370000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,dc_sunkyung,350000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,37억 → 35억
+2026-11-14,gp_jugong5,400000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-23,gp_jugong5,370000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-28,gp_jugong5,350000,7층,N,1,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"35억은 7층 급매 1건, 그다음 매물 37억"
+2026-11-14,dc_raepal,399000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,39.9억에서 버팀
+2026-11-23,dc_raepal,399000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,'버티다' 이번 주(11/28)에 38억
+2026-11-28,dc_raepal,380000,중·고층,N,4,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,38억 4건 모두 중층·고층
+2026-11-14,js_jugong5,357000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-23,js_jugong5,349000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-28,js_jugong5,344000,저층~고층 혼재,N,5,Y,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,34.4억 매물 '다섯 건 이상'
+2026-11-14,js_els,293900,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,js_els,285000,저층,Y,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,js_ricenz,314000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,js_ricenz,308000,중층,N,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,js_helio,257000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,js_helio,254000,저층,Y,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,js_foreon,270000,,,,,,1091,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"매매 매물 1091건; 블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,js_foreon,261000,,,,,,983,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,매매 매물 983건
+2026-11-14,ys_hangang,450000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"45억 '그대로'; 블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,ys_hangang,450000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,sd_trimage,430000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"43억 '그대로'; 블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,sd_trimage,430000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,mp_raepu,238000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,mp_raepu,232000,2층,Y,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,yd_sibum,358000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,"블로그는 두 값(첫 확인 11/14 → 최근 확인 11/28)만 기재, 11/23 값은 미기재"
+2026-11-28,yd_sibum,340000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,md_5,298000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,'2주 동안 그대로'
+2026-11-28,md_5,298000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,
+2026-11-14,md_7,340000,,,,,,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,'2주 동안 그대로'
+2026-11-28,md_7,340000,,,,,1,,블로그 인용(시간에 나를 태우다),https://m.blog.naver.com/investinhouses/224496404388,'이 평형 매물이 한 건뿐'

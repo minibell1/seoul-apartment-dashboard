@@ -1,0 +1,71 @@
+{
+ "status": "UPDATED",
+ "at": "2026-12-01 00:43",
+ "data_hash": "fce675c72b05bff7",
+ "meta": {
+  "built_at": "2026-12-01 00:43",
+  "molit_fetched_at": "2026-12-01T00:41:38",
+  "molit_months": [
+   "202001",
+   "202611"
+  ],
+  "molit_lawd_months": {
+   "11170": 83,
+   "11200": 83,
+   "11440": 83,
+   "11470": 83,
+   "11560": 83,
+   "11650": 83,
+   "11680": 83,
+   "11710": 83,
+   "11740": 83,
+   "41117": 83,
+   "41135": 83,
+   "41290": 83
+  },
+  "latest_contract": "2026-11-24",
+  "asking_last": "2026-11-28",
+  "asking_rows": 47,
+  "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
+  "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
+  "regions": [
+   "압구정",
+   "반포",
+   "대치·개포",
+   "잠실",
+   "용산·성동",
+   "마포",
+   "여의도",
+   "목동",
+   "수도권(제안)"
+  ]
+ },
+ "fetch": null,
+ "counts": {
+  "apgu_hd101314": 51,
+  "apgu_sinhd": 122,
+  "bp_onebailey": 87,
+  "bp_acro": 158,
+  "bp_sbp2": 43,
+  "bp_banpoxi": 239,
+  "dc_eunma": 201,
+  "dc_sunkyung": 25,
+  "gp_jugong5": 38,
+  "dc_raepal": 58,
+  "js_jugong5": 312,
+  "js_els": 542,
+  "js_ricenz": 529,
+  "js_helio": 762,
+  "js_foreon": 58,
+  "ys_hangang": 39,
+  "sd_trimage": 71,
+  "mp_raepu": 366,
+  "yd_sibum": 59,
+  "md_5": 74,
+  "md_7": 2,
+  "sg_bd_parkview": 90,
+  "sg_gc_summit": 142,
+  "sg_gk_jahill": 523,
+  "sg_gd_gracium": 315
+ }
+}
