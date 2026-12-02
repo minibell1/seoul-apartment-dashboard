@@ -477,6 +477,40 @@
   },
   "umd_top_names": {}
  },
+ "dj_nobility": {
+  "name": "상도노빌리티",
+  "matched": 146,
+  "valid": 141,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "e편한세상상도노빌리티": 146
+  },
+  "area_hist_all_bands": {
+   "e편한세상상도노빌리티|109": 7,
+   "e편한세상상도노빌리티|60": 86,
+   "e편한세상상도노빌리티|85": 146
+  },
+  "umd_top_names": {}
+ },
+ "dj_parkxi": {
+  "name": "상도파크자이",
+  "matched": 58,
+  "valid": 55,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "상도파크자이": 58
+  },
+  "area_hist_all_bands": {
+   "상도파크자이|60": 3,
+   "상도파크자이|71": 11,
+   "상도파크자이|72": 18,
+   "상도파크자이|73": 4,
+   "상도파크자이|85": 58
+  },
+  "umd_top_names": {}
+ },
  "sg_bd_parkview": {
   "name": "분당 파크뷰",
   "matched": 94,
