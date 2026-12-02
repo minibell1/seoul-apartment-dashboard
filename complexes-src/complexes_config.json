@@ -11,6 +11,7 @@
   "마포",
   "여의도",
   "목동",
+  "동작(상도)",
   "수도권(제안)"
  ],
  "complexes": [
@@ -457,6 +458,46 @@
    "suggested": false,
    "naver_url": null,
    "note": ""
+  },
+  {
+   "id": "dj_nobility",
+   "name": "상도노빌리티",
+   "region": "동작(상도)",
+   "gu": "동작구",
+   "lawd_cd": "11590",
+   "umd": "상도동",
+   "apt_names": [
+    "e편한세상상도노빌리티"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(34평형)",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "실거래 확인: 국토부 단지명 'e편한세상상도노빌리티', 84㎡ 타입 전용 84.87~84.97㎡",
+   "suggested": false,
+   "naver_url": null,
+   "note": "사용자 요청 추가(2026-12-02). 블로그 호가 없음 → 호가 수집 예정"
+  },
+  {
+   "id": "dj_parkxi",
+   "name": "상도파크자이",
+   "region": "동작(상도)",
+   "gu": "동작구",
+   "lawd_cd": "11590",
+   "umd": "상도동",
+   "apt_names": [
+    "상도파크자이"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(34평형)",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "실거래 확인: 국토부 단지명 '상도파크자이', 84㎡ 타입 전용 84.888~84.947㎡",
+   "suggested": false,
+   "naver_url": null,
+   "note": "사용자 요청 추가(2026-12-02). 블로그 호가 없음 → 호가 수집 예정"
   },
   {
    "id": "sg_bd_parkview",

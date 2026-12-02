@@ -344,7 +344,7 @@ function renderSummary(){
   var html="", mh="";
   L.forEach(function(o){
     var c=o.c,s=o.s, f=S.sel===c.id?" focus":"";
-    var askTxt=s.ask?'<span class="big">'+eokS(s.ask.ask)+'</span>'+(s.ask.low==="Y"?'<span class="tag low">저층</span>':'')+'<span class="sm2">'+md(s.ask.date)+' 확인</span>':'<span class="na">–</span>';
+    var askTxt=s.ask?'<span class="big">'+eokS(s.ask.ask)+'</span>'+(s.ask.low==="Y"?'<span class="tag low">저층</span>':'')+'<span class="sm2">'+md(s.ask.date)+' 확인</span>':'<span class="na" title="호가 기록이 아직 없어요">수집 예정</span>';
     var chg=s.askChg==null?'<span class="na">–</span>':'<span class="'+cls(s.askChg)+'">'+sgn(s.askChg)+'</span><span class="sm2">'+(s.askPrev?md(s.askPrev.date)+' 대비':'')+'</span>';
     var cc=s.cchg?('<span class="'+cls(s.cchg.to-s.cchg.from)+'">'+s.cchg.from+'→'+s.cchg.to+(s.cchg.min?'+':'')+'건</span><span class="sm2">'+s.cchg.t+' 매물 · '+md(s.cchg.fromDate)+'~</span>'):(s.cnt?s.cnt.v+(s.cnt.min?'+':'')+'건<span class="sm2">'+s.cnt.t+' 매물</span>':'<span class="na">–</span>');
     var last=s.last?'<span class="big">'+eokS(s.last[1])+'</span><span class="sm2">'+md(s.last[0])+' · '+(s.last[2]!=null?s.last[2]+'층':'층 –')+'</span>':'<span class="na">–</span>';
@@ -354,7 +354,7 @@ function renderSummary(){
     var gap=s.gap==null?'<span class="na">–</span>':'<span class="'+cls(s.gap)+'">'+sgn(s.gap)+'</span><span class="sm2">'+pct(s.gapPct)+'</span>';
     var nm='<span class="cn">'+esc(c.name)+'</span>'+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="sm2">'+esc(c.label)+(c.area_verified?'':(c.area_note?' · 평형 추정':''))+' · '+esc(c.region)+'</span>'+(fw?fewTag(s.n24):'')+partsTxt(c);
     html+='<tr data-id="'+c.id+'" class="'+f+'"><td>'+nm+'</td><td class="n">'+askTxt+'</td><td class="n">'+chg+'</td><td class="n">'+cc+'</td><td class="n">'+last+'</td><td class="n">'+peak+'</td><td class="n">'+drop+'</td><td class="n">'+gap+'</td></tr>';
-    mh+='<div class="mc'+f+'" data-id="'+c.id+'"><div class="r1"><div><span class="cn">'+esc(c.name)+'</span>'+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="cl">'+esc(c.label)+'</span>'+(fw?fewTag(s.n24):'')+partsTxt(c)+'</div><div class="v">'+(s.ask?eokS(s.ask.ask):'–')+(s.askChg!=null?' <span class="'+cls(s.askChg)+'" style="font-size:12px">'+sgn(s.askChg)+'</span>':'')+'</div></div>'+
+    mh+='<div class="mc'+f+'" data-id="'+c.id+'"><div class="r1"><div><span class="cn">'+esc(c.name)+'</span>'+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="cl">'+esc(c.label)+'</span>'+(fw?fewTag(s.n24):'')+partsTxt(c)+'</div><div class="v">'+(s.ask?eokS(s.ask.ask):'<span class="na" style="font-size:12px;font-weight:500">호가 수집 예정</span>')+(s.askChg!=null?' <span class="'+cls(s.askChg)+'" style="font-size:12px">'+sgn(s.askChg)+'</span>':'')+'</div></div>'+
       '<div class="r2"><div><div class="k">최근 실거래</div><div class="v">'+(s.last?eokS(s.last[1])+' <span class="hint">'+md(s.last[0]).slice(3)+'</span>':'–')+'</div></div><div><div class="k">2024~ 고점 대비</div><div class="v '+(fw?'dim':cls(s.drop))+'">'+(fw&&s.lastIsPeak?'최근=고점':pct(s.drop))+'</div></div><div><div class="k">갭(호가−실거래)</div><div class="v '+cls(s.gap)+'">'+(s.gap==null?'–':sgn(s.gap))+'</div></div></div></div>';
   });
   $("sum").querySelector("tbody").innerHTML=html||'<tr><td colspan="8" class="l na">해당 권역 단지 없음</td></tr>';
@@ -378,7 +378,7 @@ function kpis(c,s){
   k.push(['최근 실거래',s.last?eokS(s.last[1]):'–',s.last?md(s.last[0])+' · '+(s.last[2]!=null?s.last[2]+'층':'')+' · '+s.last[3]+'㎡':'자료 없음']);
   var fw=few(s.n24);
   k.push(['2024~ 고점 대비',s.drop==null?'–':(fw?'<span class="dim">'+(s.lastIsPeak?'비교 불가':pct(s.drop))+'</span>'+fewTag(s.n24):'<span class="'+cls(s.drop)+'">'+pct(s.drop)+'</span>'),s.peak?(s.lastIsPeak?'최근 거래가 곧 고점 · ':'')+'고점 '+eokS(s.peak[1])+' ('+md(s.peak[0])+' · '+s.peak[2]+'층)'+(fw?' · 2024~ '+s.n24+'건뿐':''):'–']);
-  k.push(['최저 호가',s.ask?eokS(s.ask.ask):'–',s.ask?(md(s.ask.date)+' 확인'+(s.askChg!=null?' · <span class="'+cls(s.askChg)+'">'+sgn(s.askChg)+'</span>':'')+(s.ask.floor?' · '+esc(s.ask.floor):'')):'기록 없음']);
+  k.push(['최저 호가',s.ask?eokS(s.ask.ask):'–',s.ask?(md(s.ask.date)+' 확인'+(s.askChg!=null?' · <span class="'+cls(s.askChg)+'">'+sgn(s.askChg)+'</span>':'')+(s.ask.floor?' · '+esc(s.ask.floor):'')):'기록 없음 · 수집 예정']);
   var r3=c.stats.recent3_median;
   k.push(['호가 − 최근 실거래',s.gap==null?'–':'<span class="'+cls(s.gap)+'">'+sgn(s.gap)+'</span>',s.gap==null?'둘 중 하나 없음':pct(s.gapPct)+(r3&&s.ask?' · <span class="'+(few(s.r3n)?'dim':'')+'">3개월 중위 대비 '+pct(s.ask.ask/r3-1)+(few(s.r3n)?' (n='+s.r3n+')':'')+'</span>':'')]);
   $("kpis").innerHTML=k.map(function(x){return '<div class="kpi"><div class="kpi-l">'+x[0]+'</div><div class="kpi-v">'+x[1]+'</div><div class="kpi-d">'+x[2]+'</div></div>';}).join("");

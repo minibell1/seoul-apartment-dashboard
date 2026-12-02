@@ -51,7 +51,7 @@ async def run():
         await pg.click('#sum th[data-k="order"]')
         await pg.click('#sum tbody tr[data-id="bp_onebailey"]'); await pg.wait_for_timeout(150)
         ck("행 클릭 → 상세 전환", (await pg.text_content("#cxname")) == "래미안원베일리")
-        await pg.check("#showsg"); n2 = await pg.locator("#sum tbody tr").count(); ck("제안 단지 토글(25개)", n2 == 25, n2)
+        await pg.check("#showsg"); n2 = await pg.locator("#sum tbody tr").count(); ck("제안 단지 토글(전체 단지 수)", n2 == await pg.evaluate("window.__cx.S && JSON.parse(document.getElementById('cx-data').textContent).complexes.length"), n2)
         await pg.uncheck("#showsg")
         await pg.click("#manage summary")
         for f, expect in [("bad_id.csv", "알 수 없는"), ("bad_text.csv", "정수"), ("bad_unit.csv", "정수"), ("bad_future.csv", "미래"), ("bad_header.csv", "필수 열"), ("truncated.csv", "")]:
@@ -116,6 +116,19 @@ async def run():
         ck("마래푸: 요약 행에 단지별 분리 표기", "단지별 2024~" in (await pg.locator('#sum tbody tr[data-id="mp_raepu"]').text_content()))
         await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_09_parts_detail.png")
         await pg.locator('#sum tbody tr[data-id="mp_raepu"]').screenshot(path=f"{SC}/{PFX}d_10_parts_row.png")
+        # --- 상도 2단지 추가(2026-12-02) ---
+        await pg.click('#regseg button[data-r="동작(상도)"]'); await pg.wait_for_timeout(150)
+        ids = await pg.evaluate("[...document.querySelectorAll('#sum tbody tr[data-id]')].map(r=>r.dataset.id)")
+        ck("동작(상도) 권역 필터 → 상도노빌리티·상도파크자이 2개", sorted(ids) == ["dj_nobility", "dj_parkxi"], ids)
+        asks = [await pg.locator(f'#sum tbody tr[data-id="{i}"] td:nth-child(2)').text_content() for i in ids]
+        ck("호가 없는 단지는 '수집 예정'(값 지어내지 않음)", ids and all(x.strip() == "수집 예정" for x in asks), asks)
+        await pg.locator("#sum").screenshot(path=f"{SC}/{PFX}d_11_sangdo_rows.png")
+        await pg.evaluate("window.__cx.select('dj_nobility')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
+        ck("상도노빌리티 선택 시 차트·KPI 표시", (await pg.text_content("#cxname")) == "상도노빌리티" and "기록 없음 · 수집 예정" in (await pg.text_content("#kpis")))
+        await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_12_nobility.png")
+        await pg.evaluate("window.__cx.select('dj_parkxi')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
+        await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_13_parkxi.png")
+        await pg.click('#regseg button[data-r="전체"]'); await pg.wait_for_timeout(100)
         ck("리뷰 반영 후에도 콘솔 오류 없음", not errs, errs[:2])
         await ctx.close()
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
