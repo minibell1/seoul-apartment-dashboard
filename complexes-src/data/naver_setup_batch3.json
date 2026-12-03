@@ -1,0 +1,202 @@
+[
+ {
+  "complex_id": "yd_sibum",
+  "naver_name": "시범",
+  "naver_id": "749",
+  "type_codes": [
+   "118.12㎡ (전용118.12)"
+  ],
+  "header_count": 33,
+  "lowest_ask_manwon": 340000,
+  "lowest_dong": "22",
+  "lowest_type": "118㎡ (전용118.12)",
+  "lowest_floor": "11/12층",
+  "count_at_lowest": 13,
+  "second_price_manwon": 348000,
+  "read_at": "2026-12-03 13:52 KST",
+  "notes": "Naver name '시범' (여의도동), id 749. Range 117-119 matches only 118.12㎡ (전용118.12, 360세대). First card is a 2-broker group at 34억 (22동 11/12층). 13 cards start at exactly 34억 (groups counted once; includes 34억~34억8,000 groups). Second distinct price 34억8,000. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ABYAnAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIIBGWwsrbFl3LCQAOwBzDy8AOQBXFGMsOh8AZiD7EKwAZSQcmLisM1kAJS4AYQBRPF88qrAxMDpiRLpIkmMbWCI6RKwRAF0gA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "md_5",
+  "naver_name": "목동신시가지5단지",
+  "naver_id": "656",
+  "type_codes": [
+   "113.37A㎡ (전용95.21A)",
+   "113.38C㎡ (전용95.22C)",
+   "113.87F㎡ (전용95.01F)",
+   "114.18D㎡ (전용95.27D)",
+   "118.6H㎡ (전용95.06H)",
+   "120.61G㎡ (전용95.28G)"
+  ],
+  "header_count": 15,
+  "lowest_ask_manwon": 298000,
+  "lowest_dong": "502",
+  "lowest_type": "113C㎡ (전용95.22C)",
+  "lowest_floor": "3/5층",
+  "count_at_lowest": 2,
+  "second_price_manwon": 303000,
+  "read_at": "2026-12-03 13:58 KST",
+  "notes": "Range 94-96 matches six 전용95.01-95.28 types. First card is a 9-broker group at 29억8,000 (502동 3/5층); a second group 29억8,000~32억 (11곳, 502동 2/5층) also starts there -> 2 cards. Second price 30억3,000. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAFY%2BAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bwAWAFo%2BTIBOTIB2TL8-YoAGQLtgrABlJCro2KxTGQAlLgBhAFE8HxqOsFEwOmIEugiSI2tYIjoErGEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "md_7",
+  "naver_name": "목동신시가지7단지",
+  "naver_id": "659",
+  "type_codes": [
+   "106.67㎡ (전용89.05)"
+  ],
+  "header_count": 1,
+  "lowest_ask_manwon": 340000,
+  "lowest_dong": "722",
+  "lowest_type": "106㎡ (전용89.05)",
+  "lowest_floor": "1/15층",
+  "count_at_lowest": 1,
+  "second_price_manwon": null,
+  "read_at": "2026-12-03 14:05 KST",
+  "notes": "LITERAL 전용 88-91 matches only one type: 106.67㎡ (전용89.05, 21세대) with a single listing: 722동 1/15층 34억 (3-broker group); no second price. NOTE: the 89.88A/89.96B/90.09C types (공급 ~90㎡) have 전용 66.6/66.68/74.12, so they are outside 88-91 by 전용; if the intended target was 공급~90㎡ see extra_supply_88_91. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card. (Single listing, so Naver shows no sort bar; URL still reopens with that listing.)",
+  "extra_supply_88_91": {
+   "type_codes": [
+    "89.88A㎡ (전용66.6A)",
+    "89.96B㎡ (전용66.68B)",
+    "90.09C㎡ (전용74.12C)"
+   ],
+   "header_count": 22,
+   "lowest_ask_manwon": 265000,
+   "lowest_dong": "713",
+   "lowest_type": "89A㎡ (전용66.6A)",
+   "lowest_floor": "3/15층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 268000,
+   "notes": "First card is a 13-broker group at 26억5,000 (713동 3/15층); 2 cards start at 26억5,000. Second price 26억8,000.",
+   "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAFYAnAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIIBGWwsrbFl3LCQAOwBzDy8AOQBXFGMsOh8AJgBaAHYsgA4g%2BxCsAGUkYpi4rDNZACUuAGEAUTxfUsawMTA6YkS6SJJjG1giOkSsEQBdIA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+   "url_reuse_works": true
+  },
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAFYAnAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIIBGWwsrbFl3LCQAOwBzDy8AOQBXFGMsOh8AZiD7EKwAZSQcmLisM1kAJS4AYQBRPF88qrAxMDpiRLpIkmMbWCI6RKwRAF0gA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "dj_nobility",
+  "naver_name": "e편한세상상도노빌리티",
+  "naver_id": "113097",
+  "type_codes": [
+   "112.61A㎡ (전용84.97A)",
+   "112.61B㎡ (전용84.97B)",
+   "112.95C㎡ (전용84.87C)",
+   "112.95D㎡ (전용84.87D)",
+   "112.99F㎡ (전용84.95F)",
+   "112.99E㎡ (전용84.95E)"
+  ],
+  "header_count": 35,
+  "lowest_ask_manwon": 220000,
+  "lowest_dong": "104",
+  "lowest_type": "112A㎡ (전용84.97A)",
+  "lowest_floor": "20/25층",
+  "count_at_lowest": 2,
+  "second_price_manwon": 222000,
+  "read_at": "2026-12-03 14:12 KST",
+  "notes": "Naver id 113097. First card is a 9-broker group at 22억 (104동 20/25층); 2 cards start at exactly 22억. Second price 22억2,000. (Header briefly showed 55 while the filter dropdown was still open, before filters applied; 35 is the filtered count.) URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwDMABgCcAdgC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMs6qQBGcMPSIQE2Kjbp2HWACoNC7gJ5os6mAAgnxOtvbYSj5YSAB2AOa%2B-gByAK4oFlh0gYIAtAAsuQCsuQBsuQAcueJhLhFYAMpIdQlJWNZKAEpcAMIAonhBDT1g0mB0xKl0sSQWjrBEdKlYkgC6QA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "dj_parkxi",
+  "naver_name": "상도파크자이",
+  "naver_id": "109124",
+  "type_codes": [
+   "115㎡ (전용84)"
+  ],
+  "header_count": 3,
+  "lowest_ask_manwon": 220000,
+  "lowest_dong": "103",
+  "lowest_type": "115B㎡ (전용84.88B)",
+  "lowest_floor": "저/24층",
+  "count_at_lowest": 1,
+  "second_price_manwon": 230000,
+  "read_at": "2026-12-03 14:19 KST",
+  "notes": "Naver id 109124. Only one in-range type (115㎡, 전용84, 236세대); only 3 listings in range: 22억 (103동 저/24층), 23억, 23억9,000. Second price 23억. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYAnHwBMAFgC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMs6qQBGcMPSIQE2Kjbp2HWACoNC7gJ5os6mAAgnxOtvbYSj5YSAB2AOa%2B-gByAK4oFlh0geIAtACsuQBsYS4RWADKSGUJSVjWSgBKXADCAKJ4QRUtYNJgdMSpdLEkFo6wRHSpWJIAukA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "sg_bd_parkview",
+  "naver_name": "파크뷰(주상복합)",
+  "naver_id": "3621",
+  "type_codes": [
+   "108㎡ (전용84.99)"
+  ],
+  "header_count": 14,
+  "lowest_ask_manwon": 265000,
+  "lowest_dong": "605",
+  "lowest_type": "108㎡ (전용84.99)",
+  "lowest_floor": "20/35층",
+  "count_at_lowest": 2,
+  "second_price_manwon": 270000,
+  "read_at": "2026-12-03 14:24 KST",
+  "notes": "Naver name '파크뷰(주상복합)' (성남시 분당구 정자동), id 3621; not 동분당파크뷰 (도촌동). One in-range type (108㎡, 전용84.99, 360세대). 2 cards at 26억5,000. Second price 27억. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAzADYATAEYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBEXsrG2x5TywkADsAcy8fADkAVxRTLDo-IOoQ5wBlJEcIWPisC3kAJS4AYQBRPH9cqrAJMDpiJLooklM7WCI6JKwxAF0gA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "sg_gc_summit",
+  "naver_name": "과천센트럴파크푸르지오써밋",
+  "naver_id": "121427",
+  "type_codes": [
+   "114~115㎡ (전용84)",
+   "115㎡ (전용84)"
+  ],
+  "header_count": 29,
+  "lowest_ask_manwon": 240000,
+  "lowest_dong": "708",
+  "lowest_type": "114A㎡ (전용84.99A)",
+  "lowest_floor": "2/22층",
+  "count_at_lowest": 1,
+  "second_price_manwon": 245000,
+  "read_at": "2026-12-03 14:29 KST",
+  "notes": "Naver name '과천센트럴파크푸르지오써밋' (부림동), id 121427. Naver groups similar-area types: '114~115㎡ (전용84)' 661세대 and '115㎡ (전용84)' 91세대 both ticked. First card is a 4-broker group at 24억 (708동 2/22층). Second price 24억5,000. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjACY%2BAFgEB2AL7UmWeggAWABXqMWscBCYA1chhJwAZiQwzqpAEZww9IhATYq1urftYAKg0JuAnmixqwAEE%2BRxs7bEVvLCQAOwBzHz8AOQBXFHMsOgCAZgBaYVyAVlyANlDncKwAZSQK%2BMSsK0UAJS4AYQBRPECqtrApMDpiFLoYknMHWCI6FKwJAF0gA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "sg_gk_jahill",
+  "naver_name": "자연앤힐스테이트",
+  "naver_id": "101273",
+  "type_codes": [
+   "109~111㎡ (전용84)",
+   "113~114㎡ (전용84)"
+  ],
+  "header_count": 60,
+  "lowest_ask_manwon": 205000,
+  "lowest_dong": "5414",
+  "lowest_type": "110L㎡ (전용84.28L)",
+  "lowest_floor": "저/19층",
+  "count_at_lowest": 2,
+  "second_price_manwon": 210000,
+  "read_at": "2026-12-03 14:34 KST",
+  "notes": "Naver name '자연앤힐스테이트' (영통구 이의동), id 101273 (not 광교 자연앤자이, a different complex). Naver groups similar-area types: '109~111㎡ (전용84)' 1,750세대 and '113~114㎡ (전용84)' 14세대 both ticked. First card is a 5-broker group at 20억5,000 (5414동 저/19층); 2 cards at 20억5,000. Second price 21억. Both grouped types together cover every type in the complex, so the saved layer has no area filter (only 매매 + 낮은가격순). URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAY%2BAJgDsAZgC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMs6qQBGcMPSIQE2Kjbp2HWACoNC7gJ5os6mAAgnxOtvbYAMpILhAAdgDmvv7WSgBKXADCAKJ4QZGZYNJgdMQArnRxJBaOsER0ZViSALpAA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ },
+ {
+  "complex_id": "sg_gd_gracium",
+  "naver_name": "고덕그라시움",
+  "naver_id": "113907",
+  "type_codes": [
+   "114~115㎡ (전용84)"
+  ],
+  "header_count": 64,
+  "lowest_ask_manwon": 240000,
+  "lowest_dong": "118",
+  "lowest_type": "115C㎡ (전용84.04C)",
+  "lowest_floor": "중/30층",
+  "count_at_lowest": 2,
+  "second_price_manwon": 245000,
+  "read_at": "2026-12-03 14:38 KST",
+  "notes": "Naver id 113907. One grouped in-range type '114~115㎡ (전용84)' (1,836세대). 2 cards at 24억 (first: 118동 중/30층). Second price 24억5,000. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
+  "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwDMATgAMAdgC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMs6qQBGcMPSIQE2Kjbp2HWACoNC7gJ5os6mAAgnxOtvbYSj5YSAB2AOa%2B-gByAK4oFlh0geIAtAAcucK5fKJhLhFYAMpIFQlJWNZKAEpcAMIAonhBVW1g0mB0xKl0sSQWjrBEdKlYkgC6QA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+  "url_reuse_works": true
+ }
+]
