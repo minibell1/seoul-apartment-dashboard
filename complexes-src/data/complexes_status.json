@@ -1,9 +1,9 @@
 {
- "status": "NO_CHANGE",
- "at": "2026-12-02 22:08",
- "data_hash": "170c44b7e706b82b",
+ "status": "UPDATED",
+ "at": "2026-12-03 14:07",
+ "data_hash": "65b8cec422828182",
  "meta": {
-  "built_at": "2026-12-02 22:08",
+  "built_at": "2026-12-03 14:07",
   "asof": "2026-12-02",
   "complete_through": "2026-10",
   "lag_days": 30,
@@ -32,6 +32,13 @@
   "latest_contract": "2026-11-24",
   "asking_last": "2026-11-28",
   "asking_rows": 47,
+  "naver_last_read": "2026-12-03 13:53 KST",
+  "naver_last_date": "2026-12-03",
+  "naver_first_date": "2026-12-03",
+  "naver_days": 1,
+  "naver_rows": 27,
+  "naver_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 사람이 브라우저로 확인(매매·해당 평형·낮은 가격순)",
+  "molit_from_cache": false,
   "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
   "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
   "regions": [
