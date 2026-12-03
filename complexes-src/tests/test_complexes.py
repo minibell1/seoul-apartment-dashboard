@@ -8,6 +8,23 @@ U.RAW = os.path.join(tmp, "raw"); U.DATA = os.path.join(tmp, "data"); os.makedir
 U.OUT_JSON = os.path.join(U.DATA, "complexes_data.json"); U.STATUS = os.path.join(U.DATA, "complexes_status.json")
 U.OUT_HTML = os.path.join(HERE, "fixture_complexes.html")
 shutil.copy(os.path.join(ROOT, "data", "asking_prices.csv"), os.path.join(U.DATA, "asking_prices.csv")); U.ASK = os.path.join(U.DATA, "asking_prices.csv")
+# 네이버 일일 호가(가상 2일): 12-03은 실제 시드, 12-02는 테스트용으로 만든 값(선경 −2억 최대 하락, 5단지 −1억, 시범 −0.5억)
+import csv as _csv
+U.NAVER_CSV = os.path.join(U.DATA, "naver_asks_daily.csv"); U.NAVER_X_CSV = os.path.join(U.DATA, "naver_asks_daily_extra.csv")
+_real = list(_csv.DictReader(open(os.path.join(ROOT, "data", "naver_asks_daily.csv"), encoding="utf-8-sig")))
+_real = [r for r in _real if r["date"] == "2026-12-03"]
+_bump = {"dc_sunkyung": 20000, "gp_jugong5": 10000, "yd_sibum": 5000}
+_prev = []
+for r in _real:
+    q = dict(r); q["date"] = "2026-12-02"; q["read_at"] = "2026-12-02 10:00 KST"; q["notes"] = "테스트용 가상 전일 값"
+    if q["lowest_ask_manwon"]:
+        q["lowest_ask_manwon"] = str(int(q["lowest_ask_manwon"]) + _bump.get(q["complex_id"], 0))
+        if q["second_price_manwon"]: q["second_price_manwon"] = str(max(int(q["second_price_manwon"]), int(q["lowest_ask_manwon"])))
+    q["header_count"] = str(int(q["header_count"]) + (3 if q["complex_id"] == "dc_eunma" else 0))
+    _prev.append(q)
+with open(U.NAVER_CSV, "w", encoding="utf-8", newline="") as f:
+    w = _csv.DictWriter(f, fieldnames=list(_real[0].keys())); w.writeheader(); w.writerows(_prev + _real)
+shutil.copy(os.path.join(ROOT, "data", "naver_asks_daily_extra.csv"), U.NAVER_X_CSV)
 cfg = json.load(open(U.CFG, encoding="utf-8"))
 random.seed(7)
 def item(nm, umd, area, price, y, m, d, fl, cancel=False):
@@ -36,6 +53,8 @@ put("11680", 2025, 6, itd("은마", "대치동", 84.43, 345999, 2025, 6, 17, 7, 
 put("11680", 2025, 6, itd("은마", "대치동", 84.43, 345678, 2025, 6, 17, 7, "31"))                    # 동 다름 → 별개
 put("11680", 2025, 7, itd("은마", "대치동", 84.43, 356789, 2025, 7, 3, 9, "28", cancel=True))       # 해제 + 같은 조건 유효 → 둘 다 유지
 put("11680", 2025, 7, itd("은마", "대치동", 84.43, 356789, 2025, 7, 3, 9, "28"))
+# 낮은 층 표시 검증용(가상): 반포자이 2층 거래가 최근 거래
+put("11650", 2026, 9, item("반포자이", "반포동", 84.94, 400000, 2026, 9, 10, 2))
 # 표본 적음: 목동7 32평 1건
 put("11470", 2026, 8, item("목동신시가지7", "목동", 89.05, 305000, 2026, 8, 12, 6))
 # 여러 단지 합산: 마포래미안푸르지오 1단지·4단지
@@ -80,6 +99,21 @@ check("3개월 중위는 신고 진행 중인 달 제외(07~09)", e["stats"]["re
 mp = C["mp_raepu"]["parts"]
 check("여러 단지 합산 → 단지별 건수·중위", [(p[0], p[1], p[2]) for p in mp] == [("마포래미안푸르지오1단지", 1, 200000), ("마포래미안푸르지오4단지", 2, 215000)])
 check("단일 단지는 parts 없음", C["bp_onebailey"]["parts"] == [])
+N = {c["id"]: c.get("naver") or [] for c in D["complexes"]}
+check("네이버 일일 호가: 27개 단지 모두 2일치", len(N) == 27 and all(len(v) == 2 for v in N.values()))
+check("네이버 meta(기준 시각·일수)", D["meta"]["naver_days"] == 2 and D["meta"]["naver_last_date"] == "2026-12-03" and D["meta"]["naver_last_read"].endswith("KST"))
+check("네이버 전일 대비 계산 자료(선경 37억→35억)", [x["p"] for x in N["dc_sunkyung"]] == [370000, 350000])
+check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"] for k in ("dj_nobility", "dj_parkxi")))
+check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
+      and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
+check("네이버 링크 = 필터된 fin.land 목록", all(c["naver_url"].startswith("https://fin.land.naver.com/") for c in D["complexes"]))
+check("메모는 최신 행에만 포함(용량)", all("note" not in v[0] and "note" in v[-1] for v in N.values()))
+before = open(U.OUT_HTML, encoding="utf-8").read()
+_good_nv = open(U.NAVER_CSV, "rb").read()
+open(U.NAVER_CSV, "ab").write(_good_nv.splitlines(True)[-1])          # 마지막 행 중복
+rc = U.cmd_build(cfg)
+check("네이버 CSV 날짜·단지 중복 → 빌드 실패, 기존 HTML 유지", rc == 2 and open(U.OUT_HTML, encoding="utf-8").read() == before)
+open(U.NAVER_CSV, "wb").write(_good_nv); assert U.cmd_build(cfg) == 0
 before = open(U.OUT_HTML, encoding="utf-8").read()
 bad = os.path.join(U.DATA, "asking_prices.csv"); good = open(bad, "rb").read()
 open(bad, "w", encoding="utf-8").write("date,complex_id,lowest_ask_manwon\n2026-13-01,dc_eunma,abc\n")
