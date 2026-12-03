@@ -27,6 +27,9 @@ ASK = os.path.join(DATA, "asking_prices.csv")
 OUT_JSON = os.path.join(DATA, "complexes_data.json")
 OUT_HTML = os.path.join(HERE, "complexes.html")
 STATUS = os.path.join(DATA, "complexes_status.json")
+NAVER_CSV = os.path.join(DATA, "naver_asks_daily.csv")          # 네이버부동산 일일 최저 호가(추가 전용, ingest_naver.py)
+NAVER_X_CSV = os.path.join(DATA, "naver_asks_daily_extra.csv")  # 참고용 다른 평형 읽기(본 시리즈와 섞지 않음)
+NAVER_TGT = os.path.join(HERE, "naver_targets.json")
 TEMPLATE = os.path.join(HERE, "src", "template.html")
 FONT_SRC = os.path.join(HERE, "..", "fonts", "PretendardVariable.woff2")
 FONT_CACHE = os.path.join(HERE, "src", "font-subset.woff2")
@@ -199,14 +202,74 @@ def dedup_valid(deals):
         out.append(d)
     return out, removed
 
+def _int(v):
+    v = (v or "").strip().replace(",", "")
+    return int(v) if re.fullmatch(r"\d+", v) else None
+
+def read_naver(known_ids):
+    """naver_asks_daily(.csv/_extra.csv) → {complex_id: [일별 행]}, {complex_id: {key: 최신 참고 행}}"""
+    def rows(path):
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f))
+    def row(r, with_note):
+        o = {"d": r["date"], "at": r.get("read_at", ""), "n": _int(r.get("header_count")), "p": _int(r.get("lowest_ask_manwon")),
+             "dong": (r.get("lowest_dong") or "").strip(), "ty": (r.get("lowest_type") or "").strip(), "fl": (r.get("lowest_floor") or "").strip(),
+             "k": _int(r.get("count_at_lowest")), "p2": _int(r.get("second_price_manwon"))}
+        if with_note:
+            o["note"] = (r.get("notes") or "").strip()
+        return o
+    main, extra = {}, {}
+    seen = set()
+    for r in sorted(rows(NAVER_CSV), key=lambda r: (r["date"], r["complex_id"])):
+        cid = r["complex_id"]
+        if cid not in known_ids or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
+            raise ValueError("naver_asks_daily.csv: 잘못된 행 %s %s" % (r.get("date"), cid))
+        if (r["date"], cid) in seen:
+            raise ValueError("naver_asks_daily.csv: 같은 날짜·단지 중복 %s %s" % (r["date"], cid))
+        seen.add((r["date"], cid))
+        main.setdefault(cid, []).append(r)
+    out = {cid: [row(r, i == len(L) - 1) for i, r in enumerate(L)] for cid, L in main.items()}
+    tg = {t["complex_id"]: t for t in json.load(open(NAVER_TGT, encoding="utf-8"))["targets"]} if os.path.exists(NAVER_TGT) else {}
+    for r in sorted(rows(NAVER_X_CSV), key=lambda r: (r["date"], r["complex_id"])):
+        cid, k = r["complex_id"], r["extra_key"]
+        lab = next((x["label"] for x in tg.get(cid, {}).get("extra_reads", []) if x["key"] == k), k)
+        extra.setdefault(cid, {})[k] = dict(row(r, True), label=lab)
+    return out, extra, tg
+
 def build_data(cfg):
     by_lawd, months_have, fetched_at = load_raw()
-    asof = (fetched_at or now())[:10]
+    # 원자료(raw_molit)가 통째로 없으면(박스 초기화 뒤 complexes-src에서 복구한 경우 등) 직전 빌드의 실거래를 그대로 쓴다.
+    cache, prev_meta, prev_report = None, {}, {}
+    if not by_lawd and os.path.exists(OUT_JSON):
+        prev = json.load(open(OUT_JSON, encoding="utf-8"))
+        cache = {c["id"]: c for c in prev["complexes"] if c.get("deals")}
+        prev_meta = prev.get("meta", {})
+        rp = os.path.join(DATA, "match_report.json")
+        prev_report = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}
+        fetched_at = prev_meta.get("molit_fetched_at")
+    asof = prev_meta.get("asof") if cache else (fetched_at or now())[:10]
+    asof = asof or now()[:10]
     done_ym = complete_through(asof)
+    naver, naver_x, ntg = read_naver({c["id"] for c in cfg["complexes"]})
     asking = read_asking(ASK, {c["id"] for c in cfg["complexes"]}) if os.path.exists(ASK) else []
     complexes, report = [], {}
     latest_any = None
     for c in cfg["complexes"]:
+        nv = naver.get(c["id"], [])
+        nurl = ntg.get(c["id"], {}).get("filtered_url") or c.get("naver_url")
+        if cache and c["id"] in cache:
+            pc = cache[c["id"]]
+            lt = pc["stats"].get("last")
+            if lt and (latest_any is None or lt > latest_any):
+                latest_any = lt
+            complexes.append(dict(pc, name=c["name"], region=c["region"], gu=c["gu"], label=c["pyeong_label"], note=c.get("note", ""),
+                                  area_note=c.get("area_note", ""), suggested=bool(c.get("suggested")), naver_url=nurl,
+                                  asking=[{k: v for k, v in r.items() if k != "id"} for r in asking if r["id"] == c["id"]],
+                                  naver=nv, naver_extra=naver_x.get(c["id"], {})))
+            report[c["id"]] = prev_report.get(c["id"], {"name": c["name"], "from_cache": True})
+            continue
         names = {norm(n) for n in c["apt_names"]}
         umd = c.get("umd", "").strip()
         files = by_lawd.get(c["lawd_cd"], [])
@@ -263,7 +326,7 @@ def build_data(cfg):
             "id": c["id"], "name": c["name"], "region": c["region"], "gu": c["gu"], "umd": umd, "lawd": c["lawd_cd"],
             "label": c["pyeong_label"], "blog_label": c.get("blog_label", ""), "area": [c["area_min"], c["area_max"]],
             "area_verified": bool(c.get("area_verified")), "area_note": c.get("area_note", ""),
-            "suggested": bool(c.get("suggested")), "note": c.get("note", ""), "naver_url": c.get("naver_url"),
+            "suggested": bool(c.get("suggested")), "note": c.get("note", ""), "naver_url": nurl,
             "deals": [[d["d"], d["p"], d["f"], d["a"], d["x"], d["xd"], d["g"], d["dong"], d["n"]] for d in deals],
             "monthly": med,
             "stats": {"n": len(valid), "n_cancel": len(deals) - len(valid),
@@ -272,6 +335,7 @@ def build_data(cfg):
                       "recent3_to": end, "recent3_n": len(rec3), "n_since2024": n24, "n_dup": len(dups)},
             "parts": parts,
             "asking": [{k: v for k, v in r.items() if k != "id"} for r in ask],
+            "naver": nv, "naver_extra": naver_x.get(c["id"], {}),
         })
         report[c["id"]] = {"name": c["name"], "matched": len(deals) + len(dups), "valid": len(valid),
                            "dup_removed": len(dups),
@@ -279,13 +343,23 @@ def build_data(cfg):
                            "names_matched": name_hist, "area_hist_all_bands": dict(sorted(area_hist.items())),
                            "umd_top_names": dict(sorted(umd_names.items(), key=lambda kv: -kv[1])[:25]) if not deals else {}}
     allm = sorted({m for v in months_have.values() for m in v})
+    nall = [r for L in naver.values() for r in L]
     meta = {"built_at": now(), "asof": asof, "complete_through": done_ym, "lag_days": LAG_DAYS, "small_n": SMALL_N,
             "dup_rule": "해제되지 않은 거래 중 계약일·금액·층·전용면적·단지명·동이 모두 같은 행은 1건만 남김", "molit_fetched_at": fetched_at, "molit_months": [allm[0], allm[-1]] if allm else None,
             "molit_lawd_months": {k: len(v) for k, v in months_have.items()}, "latest_contract": latest_any,
             "asking_last": max((r["date"] for r in asking), default=None), "asking_rows": len(asking),
+            "naver_last_read": max((r["at"] for r in nall if r["at"]), default=None),
+            "naver_last_date": max((r["d"] for r in nall), default=None),
+            "naver_first_date": min((r["d"] for r in nall), default=None),
+            "naver_days": len({r["d"] for r in nall}), "naver_rows": len(nall),
+            "naver_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 사람이 브라우저로 확인(매매·해당 평형·낮은 가격순)",
+            "molit_from_cache": bool(cache),
             "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
             "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
             "regions": cfg["regions"]}
+    if cache:
+        for k in ("molit_months", "molit_lawd_months"):
+            meta[k] = prev_meta.get(k)
     return {"meta": meta, "complexes": complexes}, report
 
 def validate(data):
@@ -295,6 +369,10 @@ def validate(data):
             assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d[0]) and d[1] > 0
         ds = [a["date"] for a in c["asking"]]
         assert ds == sorted(ds) and len(ds) == len(set(ds)), c["id"]
+        nd = [a["d"] for a in c.get("naver", [])]
+        assert nd == sorted(nd) and len(nd) == len(set(nd)), c["id"]
+        for a in c.get("naver", []):
+            assert a["p"] is None or 30000 <= a["p"] <= 3000000, (c["id"], a)
 
 def embed_font(text):
     try:
@@ -318,7 +396,10 @@ def render_html(data):
     tpl = open(TEMPLATE, encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     names = json.dumps([[c["name"], c["label"], c["region"], c["gu"], c["note"], c["area_note"]] +
-                        [a.get("note", "") + a.get("floor", "") for a in c["asking"]] for c in data["complexes"]], ensure_ascii=False)
+                        [a.get("note", "") + a.get("floor", "") for a in c["asking"]] +
+                        [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "") for a in c.get("naver", [])] +
+                        [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") for x in c.get("naver_extra", {}).values()]
+                        for c in data["complexes"]], ensure_ascii=False)
     font = embed_font(tpl + names)
     return tpl.replace("/*__FONT__*/", font).replace("__DATA__", blob)
 
@@ -327,6 +408,10 @@ def cmd_build(cfg, fetch_res=None):
     try:
         data, report = build_data(cfg)
         validate(data)
+        had = sum((prev.get("counts") or {}).values())
+        now_n = sum(c["stats"]["n"] for c in data["complexes"])
+        if had and now_n < had * 0.5:
+            raise RuntimeError("실거래가 %d건 → %d건으로 줄어듦(원자료 누락 의심) — 기존 결과 유지" % (had, now_n))
         os.makedirs(DATA, exist_ok=True)
         blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         h = hashlib.sha256(json.dumps({"c": data["complexes"]}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
@@ -341,7 +426,7 @@ def cmd_build(cfg, fetch_res=None):
         status = {"status": st, "at": now(), "data_hash": h, "meta": data["meta"],
                   "fetch": fetch_res, "counts": {c["id"]: c["stats"]["n"] for c in data["complexes"]}}
         atomic_write(STATUS, json.dumps(status, ensure_ascii=False, indent=1))
-        print("빌드 완료:", st, "| 최신 계약일", data["meta"]["latest_contract"], "| 호가 최근", data["meta"]["asking_last"])
+        print("빌드 완료:", st, "| 최신 계약일", data["meta"]["latest_contract"], "| 네이버 호가 기준", data["meta"].get("naver_last_read"), "| 블로그 호가 최근", data["meta"]["asking_last"])
         return 0 if st in ("UPDATED", "NO_CHANGE") else 1
     except Exception as e:
         traceback.print_exc()
