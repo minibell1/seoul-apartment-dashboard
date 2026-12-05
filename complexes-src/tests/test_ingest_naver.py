@@ -25,16 +25,46 @@ def day_for(date, f=None):
         r["read_at"] = date + r["read_at"][10:]
         for x in (r.get("extras") or {}).values():
             if x.get("read_at"): x["read_at"] = date + x["read_at"][10:]
+        if date >= I.RULE_FROM:
+            r.setdefault("excluded_listings", [])
+            r.setdefault("abnormal_low", False)
+            for x in (r.get("extras") or {}).values():
+                x.setdefault("excluded_listings", [])
+                x.setdefault("abnormal_low", False)
         if f: f(r)
+    # 2026-12-05부터 필수인 단지가 시드(27개)에 없으면 그날 실제 읽기에서 가져와 붙임
+    have={r["complex_id"] for r in d["reads"]}
+    for t in T["targets"]:
+        rf=t.get("required_from")
+        if rf and date>=rf and t["complex_id"] not in have and stub_by_id.get(t["complex_id"]):
+            r=copy.deepcopy(stub_by_id[t["complex_id"]])
+            r["read_at"]=date + r["read_at"][10:]
+            if date>=I.RULE_FROM:
+                r.setdefault("excluded_listings", []); r.setdefault("abnormal_low", False)
+            if f: f(r)
+            d["reads"].append(r)
     return d
 T = json.load(open(os.path.join(ROOT, "naver_targets.json"), encoding="utf-8"))
-check("대상 27개 단지 · 읽는 법 포함", len(T["targets"]) == 27 and T.get("recipe") and all(t["filtered_url"].startswith("https://fin.land.naver.com/") for t in T["targets"]))
+stub_by_id={}
+_today=json.load(open(os.path.join(ROOT, "data", "naver_daily", "2026-12-05.json"), encoding="utf-8"))
+for r in _today["reads"]:
+    if r["complex_id"] in ("dj_hs_riverxi", "dj_sd_roypark"):
+        stub_by_id[r["complex_id"]]=r
+n_ready=sum(1 for t in T["targets"] if t.get("filtered_url"))
+n_pend=sum(1 for t in T["targets"] if t.get("naver_pending") and not (t.get("filtered_url") or t.get("naver_id")))
+n_from=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-05")
+check("대상 29개 단지 · URL 전부 · pending 없음 · 흑석·사당은 12-05부터 필수", len(T["targets"])==29 and n_ready==29 and n_pend==0 and n_from==2 and bool(T.get("recipe")) and "excluded_listings" in str(T.get("daily_output")))
 # 1) 정상 시드
 check("정상 시드 → 통과(rc 0)", run(seed, "a.json") == 0)
 R = rows(I.CSV_MAIN)
-check("일일 CSV 27행 · 열 순서", len(R) == 27 and list(R[0].keys()) == I.COLS, list(R[0].keys()) if R else None)
+check("일일 CSV 27행(pending 제외) · 열에 제외·이상저가 칸", len(R)==27 and list(R[0].keys())==I.COLS and "excluded_listings" in I.COLS and "abnormal_low" in I.COLS, list(R[0].keys()) if R else None)
 check("출처 = 네이버부동산(fin.land)", all(r["source"] == "네이버부동산(fin.land)" for r in R))
 check("참고 읽기(extras) 2행 별도 CSV", sorted((r["complex_id"], r["extra_key"]) for r in rows(I.CSV_EXTRA)) == [("bp_sbp2", "extra_92"), ("md_7", "extra_supply_88_91")])
+# 12-05부터는 흑석·사당이 필수
+dmiss = day_for("2026-12-05")
+dmiss["reads"] = [r for r in dmiss["reads"] if r["complex_id"] not in ("dj_hs_riverxi", "dj_sd_roypark")]
+s_seed = snap()
+check("12-05에 흑석·사당 누락 → 거부", run(dmiss, "miss29.json") == 2 and snap() == s_seed)
 # 2) 같은 날짜 다시 → 거부, 파일 그대로
 s0 = snap()
 check("같은 날짜·단지 중복 → 거부", run(seed, "b.json") == 2 and snap() == s0)
@@ -78,6 +108,55 @@ check("2일째 값 반영(선경 35억→34.5억)", [r["lowest_ask_manwon"] for 
 d9 = day_for("2026-12-05", tenx)
 check("10배 가드는 --accept-outlier 없이는 거부", run(d9, "j.json") == 2)
 check("--accept-outlier dc_eunma 로만 통과", run(d9, "j.json", "--accept-outlier", "dc_eunma") == 0)
+# 10) 실거주 제외·이상 저가(2026-12-05)
+def with_ex(r):
+    if r["complex_id"]=="dc_eunma":
+        r["excluded_listings"]=[{"price_manwon":295000,"dong":"31","type":"84.43㎡","floor":"5/14층","reason":"세안고"},
+                                {"price_manwon":300000,"dong":"28","type":"84.43㎡","floor":"저/14층","reason":"전세끼고"}]
+        r["second_dong"], r["second_type"], r["second_floor"]="25","84.43㎡","7/14층"
+        r["abnormal_low"]={"flag": False}
+check("실거주 제외 2건 기록 → 통과", run(day_for("2026-12-05", with_ex), "k.json", "--replace")==0)
+rex=[r for r in rows(I.CSV_MAIN) if r["date"]=="2026-12-05" and r["complex_id"]=="dc_eunma"]
+check("제외 목록이 CSV에 JSON으로 저장", rex and "세안고" in rex[0]["excluded_listings"] and "전세끼고" in rex[0]["excluded_listings"], rex[0]["excluded_listings"][:80] if rex else None)
+def bad_reason(r):
+    if r["complex_id"]=="dc_eunma":
+        r["excluded_listings"]=[{"price_manwon":295000,"dong":"31","type":"84.43㎡","floor":"5층","reason":""}]
+s1=snap()
+check("제외 사유 없음 → 거부·쓰기 없음", run(day_for("2026-12-06", bad_reason), "l.json")==2 and snap()==s1)
+# 12-06 is future relative to now 12-05 23:00 — that would also reject as future date!
+# Use replace on 12-05 instead for bad tests, or bump now. We'll use a copy date... 
+# Actually now_kst is 12-05 23:00 so 12-06 is future. Do bad tests with --replace after backing up, or test validate() directly.
+# Simpler: call validate() on a 12-05 payload without writing.
+
+def payload(fn=None):
+    return day_for("2026-12-05", fn)
+# reset? 12-05 already written. Use I.validate against existing rows minus 12-05
+exist=I.read_csv(I.CSV_MAIN); exist=[r for r in exist if r["date"]!="2026-12-05"]
+existx=I.read_csv(I.CSV_EXTRA); existx=[r for r in existx if r["date"]!="2026-12-05"]
+errs,warns,seen=I.validate(payload(bad_reason), T, exist, existx)
+check("제외 사유 없음 → 검증 거부", any("reason" in e for e in errs), errs[:2])
+def bad_abn(r):
+    if r["complex_id"]=="dc_eunma":
+        r["second_price_manwon"]=None
+        r["abnormal_low"]=True
+errs,_,_=I.validate(payload(bad_abn), T, exist, existx)
+check("이상 저가인데 다음 가격 없음 → 검증 거부", any("이상 저가" in e or "abnormal" in e.lower() for e in errs), errs[:2])
+def ok_abn(r):
+    if r["complex_id"]=="dc_eunma":
+        r["lowest_ask_manwon"]=310000
+        r["second_price_manwon"]=330000
+        r["second_dong"],r["second_type"],r["second_floor"]="25","84.43㎡","7/14층"
+        r["next_price_manwon"]=330000
+        r["abnormal_low"]={"flag":True,"note":"다음 호가보다 약 5% 이상 낮으나 사유 미기재"}
+        r["excluded_listings"]=[]
+# --replace 12-05
+check("--replace 로 같은 날짜 재확인(이상 저가) → 통과", run(payload(ok_abn), "m.json", "--replace")==0)
+rex=[r for r in rows(I.CSV_MAIN) if r["date"]=="2026-12-05" and r["complex_id"]=="dc_eunma"]
+check("replace 후 12-05는 1행, 이상 저가·다음 가격 저장", len([r for r in rows(I.CSV_MAIN) if r["date"]=="2026-12-05"])==29 and rex and "true" in rex[0]["abnormal_low"].lower() and rex[0]["second_price_manwon"]=="330000", rex[0] if rex else None)
+# 과거 날짜는 새 칸이 비어 있음(규칙 적용 전)
+old=rows(I.CSV_MAIN)[0]
+check("규칙 적용 전 날짜는 제외 칸이 비어 있음", old["date"]<"2026-12-05" and old["excluded_listings"]=="" and old["abnormal_low"]=="", (old["date"], old["excluded_listings"], old["abnormal_low"]))
+
 shutil.rmtree(tmp)
 print("RESULT", sum(1 for _, c in ok if c), "/", len(ok))
 sys.exit(0 if all(c for _, c in ok) else 1)

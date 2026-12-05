@@ -8,23 +8,52 @@ U.RAW = os.path.join(tmp, "raw"); U.DATA = os.path.join(tmp, "data"); os.makedir
 U.OUT_JSON = os.path.join(U.DATA, "complexes_data.json"); U.STATUS = os.path.join(U.DATA, "complexes_status.json")
 U.OUT_HTML = os.path.join(HERE, "fixture_complexes.html")
 shutil.copy(os.path.join(ROOT, "data", "asking_prices.csv"), os.path.join(U.DATA, "asking_prices.csv")); U.ASK = os.path.join(U.DATA, "asking_prices.csv")
-# 네이버 일일 호가(가상 2일): 12-03은 실제 시드, 12-02는 테스트용으로 만든 값(선경 −2억 최대 하락, 5단지 −1억, 시범 −0.5억)
-import csv as _csv
+# 네이버 일일 호가(가상 2일): 12-03은 규칙 적용 전(선경 37억 등), 12-05는 실거주 규칙 적용일(같은 시드 가격 + 제외·이상 저가 예시)
+import csv as _csv, json as _json
 U.NAVER_CSV = os.path.join(U.DATA, "naver_asks_daily.csv"); U.NAVER_X_CSV = os.path.join(U.DATA, "naver_asks_daily_extra.csv")
-_real = list(_csv.DictReader(open(os.path.join(ROOT, "data", "naver_asks_daily.csv"), encoding="utf-8-sig")))
-_real = [r for r in _real if r["date"] == "2026-12-03"]
+_allnv = list(_csv.DictReader(open(os.path.join(ROOT, "data", "naver_asks_daily.csv"), encoding="utf-8-sig")))
+_real = [r for r in _allnv if r["date"] == "2026-12-03"]
+_new05 = [r for r in _allnv if r["date"] == "2026-12-05" and r["complex_id"] in ("dj_hs_riverxi", "dj_sd_roypark")]
+_cols = list(dict.fromkeys(list(_real[0].keys()) + ["second_dong","second_type","second_floor","excluded_listings","abnormal_low"]))
 _bump = {"dc_sunkyung": 20000, "gp_jugong5": 10000, "yd_sibum": 5000}
-_prev = []
+_prev, _cur = [], []
 for r in _real:
-    q = dict(r); q["date"] = "2026-12-02"; q["read_at"] = "2026-12-02 10:00 KST"; q["notes"] = "테스트용 가상 전일 값"
+    q = dict(r); q["date"] = "2026-12-03"; q["read_at"] = "2026-12-03 13:53 KST"; q["notes"] = "테스트용 규칙 적용 전 값"
     if q["lowest_ask_manwon"]:
         q["lowest_ask_manwon"] = str(int(q["lowest_ask_manwon"]) + _bump.get(q["complex_id"], 0))
         if q["second_price_manwon"]: q["second_price_manwon"] = str(max(int(q["second_price_manwon"]), int(q["lowest_ask_manwon"])))
     q["header_count"] = str(int(q["header_count"]) + (3 if q["complex_id"] == "dc_eunma" else 0))
+    q["excluded_listings"] = q["abnormal_low"] = ""
     _prev.append(q)
+    n = dict(r); n["date"] = "2026-12-05"; n["read_at"] = "2026-12-05 15:00 KST"; n["notes"] = "테스트용 실거주 규칙 적용"
+    n["excluded_listings"] = "[]"; n["abnormal_low"] = "false"
+    if n["complex_id"] == "dc_eunma":
+        n["header_count"] = str(int(n["header_count"]) + 2)
+        n["excluded_listings"] = _json.dumps([
+            {"price_manwon": 295000, "dong": "31", "type": "84.43㎡", "floor": "5/14층", "reason": "세안고"},
+            {"price_manwon": 300000, "dong": "28", "type": "84.43㎡", "floor": "저/14층", "reason": "전세끼고"},
+        ], ensure_ascii=False)
+        n["second_price_manwon"] = "330000"
+        n["second_dong"], n["second_type"], n["second_floor"] = "25", "84.43㎡", "7/14층"
+        n["abnormal_low"] = _json.dumps({"flag": True, "price_manwon": int(n["lowest_ask_manwon"]), "dong": n.get("lowest_dong") or "", "type": n.get("lowest_type") or "", "floor": n.get("lowest_floor") or "", "note": "다음 호가보다 약 5% 이상 낮으나 사유 미기재"}, ensure_ascii=False)
+    _cur.append(n)
+for r in _new05:
+    n = dict(r); n["date"] = "2026-12-05"; n["read_at"] = "2026-12-05 15:00 KST"; n["notes"] = "테스트용 실거주 규칙 적용"
+    n.setdefault("excluded_listings", n.get("excluded_listings") or "[]")
+    n.setdefault("abnormal_low", n.get("abnormal_low") or "false")
+    _cur.append(n)
 with open(U.NAVER_CSV, "w", encoding="utf-8", newline="") as f:
-    w = _csv.DictWriter(f, fieldnames=list(_real[0].keys())); w.writeheader(); w.writerows(_prev + _real)
-shutil.copy(os.path.join(ROOT, "data", "naver_asks_daily_extra.csv"), U.NAVER_X_CSV)
+    w = _csv.DictWriter(f, fieldnames=_cols, extrasaction="ignore"); w.writeheader(); w.writerows(_prev + _cur)
+# extras: 12-03 규칙 전 + 12-05 규칙 적용(값은 시드 복사)
+_xr = list(_csv.DictReader(open(os.path.join(ROOT, "data", "naver_asks_daily_extra.csv"), encoding="utf-8-sig")))
+_xr = [r for r in _xr if r["date"] == "2026-12-03"]
+_xcols = list(dict.fromkeys(list(_xr[0].keys()) + ["second_dong","second_type","second_floor","excluded_listings","abnormal_low"]))
+_xout=[]
+for r in _xr:
+    a=dict(r); a["excluded_listings"]=a["abnormal_low"]=""; _xout.append(a)
+    b=dict(r); b["date"]="2026-12-05"; b["read_at"]="2026-12-05 15:00 KST"; b["excluded_listings"]="[]"; b["abnormal_low"]="false"; _xout.append(b)
+with open(U.NAVER_X_CSV, "w", encoding="utf-8", newline="") as f:
+    w=_csv.DictWriter(f, fieldnames=_xcols, extrasaction="ignore"); w.writeheader(); w.writerows(_xout)
 cfg = json.load(open(U.CFG, encoding="utf-8"))
 random.seed(7)
 def item(nm, umd, area, price, y, m, d, fl, cancel=False):
@@ -54,6 +83,11 @@ put("11680", 2025, 6, itd("은마", "대치동", 84.43, 345678, 2025, 6, 17, 7, 
 put("11680", 2025, 7, itd("은마", "대치동", 84.43, 356789, 2025, 7, 3, 9, "28", cancel=True))       # 해제 + 같은 조건 유효 → 둘 다 유지
 put("11680", 2025, 7, itd("은마", "대치동", 84.43, 356789, 2025, 7, 3, 9, "28"))
 # 낮은 층 표시 검증용(가상): 반포자이 2층 거래가 최근 거래
+put("11590", 2025, 9, item("흑석리버파크자이", "흑석동", 84.94, 220000, 2025, 9, 6, 10))
+put("11590", 2026, 8, item("흑석리버파크자이", "흑석동", 84.96, 240000, 2026, 8, 7, 1))
+put("11590", 2026, 10, item("흑석리버파크자이", "흑석동", 84.94, 262500, 2026, 10, 3, 9))
+put("11590", 2026, 8, item("래미안로이파크", "사당동", 84.98, 229000, 2026, 8, 10, 16))
+put("11590", 2026, 11, item("래미안로이파크", "사당동", 84.98, 218000, 2026, 11, 19, 5))
 put("11650", 2026, 9, item("반포자이", "반포동", 84.94, 400000, 2026, 9, 10, 2))
 # 표본 적음: 목동7 32평 1건
 put("11470", 2026, 8, item("목동신시가지7", "목동", 89.05, 305000, 2026, 8, 12, 6))
@@ -100,14 +134,19 @@ mp = C["mp_raepu"]["parts"]
 check("여러 단지 합산 → 단지별 건수·중위", [(p[0], p[1], p[2]) for p in mp] == [("마포래미안푸르지오1단지", 1, 200000), ("마포래미안푸르지오4단지", 2, 215000)])
 check("단일 단지는 parts 없음", C["bp_onebailey"]["parts"] == [])
 N = {c["id"]: c.get("naver") or [] for c in D["complexes"]}
-check("네이버 일일 호가: 27개 단지 모두 2일치", len(N) == 27 and all(len(v) == 2 for v in N.values()))
-check("네이버 meta(기준 시각·일수)", D["meta"]["naver_days"] == 2 and D["meta"]["naver_last_date"] == "2026-12-03" and D["meta"]["naver_last_read"].endswith("KST"))
-check("네이버 전일 대비 계산 자료(선경 37억→35억)", [x["p"] for x in N["dc_sunkyung"]] == [370000, 350000])
+ready=[k for k,v in N.items() if v]
+check("네이버 일일 호가: 기존 27개 2일치, 흑석·사당은 12-05부터 1건", len(ready)==29 and all(len(N[k])==2 for k in ready if k not in ("dj_hs_riverxi","dj_sd_roypark")) and len(N.get("dj_hs_riverxi") or [])==1 and len(N.get("dj_sd_roypark") or [])==1)
+check("네이버 meta(기준 시각·일수·규칙 시작일)", D["meta"]["naver_days"]==2 and D["meta"]["naver_last_date"]=="2026-12-05" and D["meta"]["naver_last_read"].endswith("KST") and D["meta"].get("naver_rule_from")=="2026-12-05")
+check("네이버 전일 대비 계산 자료(선경 37억→35억)", [x["p"] for x in N["dc_sunkyung"]]==[370000, 350000])
+check("규칙 적용 첫날·가격이 바뀌면 기준 변경 표시(선경)", N["dc_sunkyung"][-1].get("basis") is True and N["dc_sunkyung"][-1].get("rule") is True)
+check("같은 가격이면 기준 변경이 아님(은마 최저 동일)", N["dc_eunma"][-1].get("basis") is not True and N["dc_eunma"][0]["p"]==N["dc_eunma"][-1]["p"])
+check("은마: 세안고 등 2건 제외·이상 저가 기록", len(N["dc_eunma"][-1].get("excl") or [])==2 and N["dc_eunma"][-1].get("abn",{}).get("flag") and N["dc_eunma"][-1]["p2"]==330000)
 check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"] for k in ("dj_nobility", "dj_parkxi")))
+check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_riverxi"]["deals"] and C["dj_sd_roypark"]["deals"] and N["dj_hs_riverxi"] and N["dj_sd_roypark"])
 check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
       and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
-check("네이버 링크 = 필터된 fin.land 목록", all(c["naver_url"].startswith("https://fin.land.naver.com/") for c in D["complexes"]))
-check("메모는 최신 행에만 포함(용량)", all("note" not in v[0] and "note" in v[-1] for v in N.values()))
+check("네이버 링크 = 필터된 fin.land 목록(29개 모두)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]))
+check("메모는 최신 행에만 포함(용량)", all((len(v)==1 or "note" not in v[0]) and "note" in v[-1] for v in N.values() if v))
 before = open(U.OUT_HTML, encoding="utf-8").read()
 _good_nv = open(U.NAVER_CSV, "rb").read()
 open(U.NAVER_CSV, "ab").write(_good_nv.splitlines(True)[-1])          # 마지막 행 중복

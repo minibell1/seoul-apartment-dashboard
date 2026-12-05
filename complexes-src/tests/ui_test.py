@@ -19,13 +19,13 @@ async def run():
         st = await pg.text_content("#stamps")
         ck("네이버 호가 기준 시각 표시(KST)", "네이버 호가 기준: " + META["naver_last_read"] in st and META["naver_last_read"].endswith("KST"), st[-40:])
         hd = await pg.text_content("#sum thead")
-        ck("요약 표 열: 네이버 최저 호가·전일 대비·매물 수", all(x in hd for x in ("네이버 최저 호가", "전일 대비", "매물 수")), hd[:80])
+        ck("요약 표 열: 실거주 가능 최저 호가·전일 대비·매물 수", all(x in hd for x in ("실거주 가능 최저 호가", "전일 대비", "매물 수")), hd[:80])
         er = await pg.locator('#sum tbody tr[data-id="dc_eunma"]').text_content()
         ck("은마 요약: 네이버 최저가·매물 수·최저가 매물 수", eokS(NV["dc_eunma"][-1]["p"]) in er and ("%d건" % NV["dc_eunma"][-1]["n"]) in er and ("최저가 %d건" % NV["dc_eunma"][-1]["k"]) in er, er[:90])
         kp = await pg.text_content("#kpis")
-        ck("은마 KPI: 최신 네이버 값·매물·최저가 건수", "네이버 최저 호가" in kp and eokS(NV["dc_eunma"][-1]["p"]) in kp and "매물 %d" % NV["dc_eunma"][-1]["n"] in kp, kp[:120])
+        ck("은마 KPI: 실거주 가능 최저 호가·매물·최저가 건수", "실거주 가능 최저 호가" in kp and eokS(NV["dc_eunma"][-1]["p"]) in kp and "매물 %d" % NV["dc_eunma"][-1]["n"] in kp, kp[:160])
         ft = await pg.text_content("#notes") if await pg.locator("#notes").count() else await pg.text_content("body")
-        ck("각주: 호가=매도 희망가(거래가 아님) · 네이버 목록 · 묶음 1건", "매도 희망가" in ft and "거래가가 아니에요" in ft and "거래가 아님" in ft and "네이버부동산(fin.land)" in ft and "1건" in ft)
+        ck("각주: 호가=매도 희망가 · 실거주 제외 · 이상 저가 · 묶음 1건", "매도 희망가" in ft and "거래가가 아니에요" in ft and "실거주" in ft and "세안고" in ft and "이상 저가" in ft and "기준 변경" in ft and "1건" in ft)
         await pg.screenshot(path=f"{SC}/{PFX}d_01_first.png")
         await pg.screenshot(path=f"{SC}/{PFX}d_02_full.png", full_page=True)
         await pg.locator(".chartcard").scroll_into_view_if_needed(); await pg.evaluate("window.scrollBy(0,-10)")
@@ -60,11 +60,18 @@ async def run():
         n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 5개)", n == 5, n)
         await pg.click('#regseg button[data-r="전체"]')
         await pg.click('#sum th[data-k="askChg"]'); first = await pg.locator("#sum tbody tr").first.get_attribute("data-id")
-        if META["naver_days"] >= 2:
+        sk = await pg.locator('#sum tbody tr[data-id="dc_sunkyung"]').text_content()
+        em = await pg.locator('#sum tbody tr[data-id="dc_eunma"]').text_content()
+        skp=[x.get("p") for x in (NV.get("dc_sunkyung") or [])]
+        if NV.get("dc_sunkyung") and NV["dc_sunkyung"][-1].get("basis"):
+            ck("규칙 적용 첫날 가격 변동은 전일 대비 '기준 변경'(등락으로 안 봄)", "기준 변경" in sk, sk[:80])
+        elif skp==[370000, 350000]:
             ck("전일 대비 정렬(가장 많이 내린 단지 먼저 = 선경)", first == "dc_sunkyung", first)
-            ck("전일 대비 값 표시(선경 −2억)", "−2억" in (await pg.locator('#sum tbody tr[data-id="dc_sunkyung"]').text_content()))
-        else:
-            ck("1일차: 전일 대비 대신 '2일째부터'", "2일째부터" in (await pg.locator('#sum tbody tr[data-id="dc_eunma"]').text_content()))
+            ck("전일 대비 값 표시(선경 −2억)", "−2억" in sk)
+        elif META["naver_days"] < 2:
+            ck("1일차: 전일 대비 대신 '2일째부터'", "2일째부터" in em)
+        if NV.get("dc_eunma") and (NV["dc_eunma"][-1].get("excl") or NV["dc_eunma"][-1].get("abn")):
+            ck("은마 요약: 세안고 제외·이상 저가 표시", "세안고" in em and "제외" in em and "이상 저가" in em, em[:120])
         await pg.click('#sum th[data-k="order"]')
         await pg.click('#sum tbody tr[data-id="bp_onebailey"]'); await pg.wait_for_timeout(150)
         ck("행 클릭 → 상세 전환", (await pg.text_content("#cxname")) == "래미안원베일리")
@@ -151,6 +158,32 @@ async def run():
         await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_12_nobility.png")
         await pg.evaluate("window.__cx.select('dj_parkxi')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
         await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_13_parkxi.png")
+        await pg.click('#regseg button[data-r="동작(흑석)"]'); await pg.wait_for_timeout(150)
+        ids2 = await pg.evaluate("[...document.querySelectorAll('#sum tbody tr[data-id]')].map(r=>r.dataset.id)")
+        ck("동작(흑석) 권역 필터 → 흑석리버파크자이 1개", ids2==["dj_hs_riverxi"], ids2)
+        hx = await pg.locator('#sum tbody tr[data-id="dj_hs_riverxi"]').text_content()
+        if NV.get("dj_hs_riverxi") and NV["dj_hs_riverxi"][-1].get("p"):
+            ck("흑석리버파크자이 호가 표시", eokS(NV["dj_hs_riverxi"][-1]["p"]) in hx and "수집 예정" not in hx, hx[:80])
+        else:
+            ck("흑석리버파크자이 호가는 수집 예정(기록 없음)", "수집 예정" in hx, hx[:80])
+        await pg.evaluate("window.__cx.select('dj_hs_riverxi')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
+        kp2 = await pg.text_content("#kpis")
+        if NV.get("dj_hs_riverxi") and NV["dj_hs_riverxi"][-1].get("p"):
+            ck("흑석리버파크자이: 실거래·호가 KPI", (await pg.text_content("#cxname"))=="흑석리버파크자이" and eokS(NV["dj_hs_riverxi"][-1]["p"]) in kp2 and "수집 예정" not in kp2, kp2[:120])
+        else:
+            ck("흑석리버파크자이: 실거래는 있고 호가 KPI는 수집 전", (await pg.text_content("#cxname"))=="흑석리버파크자이" and ("수집 예정" in kp2 or "기록 없음" in kp2))
+        await pg.click('#regseg button[data-r="동작(사당)"]'); await pg.wait_for_timeout(150)
+        ids3 = await pg.evaluate("[...document.querySelectorAll('#sum tbody tr[data-id]')].map(r=>r.dataset.id)")
+        ck("동작(사당) 권역 필터 → 래미안로이파크 1개", ids3==["dj_sd_roypark"], ids3)
+        rx = await pg.locator('#sum tbody tr[data-id="dj_sd_roypark"]').text_content()
+        if NV.get("dj_sd_roypark") and NV["dj_sd_roypark"][-1].get("p"):
+            ck("래미안로이파크 호가 표시", eokS(NV["dj_sd_roypark"][-1]["p"]) in rx and "수집 예정" not in rx, rx[:80])
+        else:
+            ck("래미안로이파크 호가는 수집 예정(기록 없음)", "수집 예정" in rx, rx[:80])
+        await pg.evaluate("window.__cx.select('dj_sd_roypark')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
+        ck("래미안로이파크: 3개월 거래 1건이면 '최근 1건'", "최근 1건" in (await pg.text_content("#detail")) or "최근 1건" in (await pg.text_content("#kpis")))
+        await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_16_roypark.png")
+
         await pg.click('#regseg button[data-r="전체"]'); await pg.wait_for_timeout(100)
         # --- 네이버 일일 호가 · 출처 분리 · n=1 · 낮은 층/신고 진행 월 ---
         await pg.evaluate("window.__cx.select('bp_sbp2')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
@@ -159,7 +192,7 @@ async def run():
         ck("차트: 네이버 선과 블로그 선이 따로(각 1개)", nl == 1 and bl == 1, (nl, bl))
         ck("차트: 네이버 점 수 = 네이버 기록 일수", await pg.locator("#chart .nv-pt").count() == len([x for x in NV["bp_sbp2"] if x["p"] is not None]))
         lg = await pg.text_content(".legend") if await pg.locator(".legend").count() else await pg.text_content(".chartcard")
-        ck("범례: 네이버(일별)·블로그 인용(과거) 구분", "네이버 최저 호가(일별)" in lg and "블로그 인용 호가(과거)" in lg)
+        ck("범례: 실거주 가능 최저 호가(일별)·블로그 인용(과거) 구분", "실거주 가능 최저 호가(일별)" in lg and "블로그 인용 호가(과거)" in lg)
         mt = await pg.text_content("#cxmeta"); kp = await pg.text_content("#kpis")
         ck("신반포2차: 30평 92.2㎡는 참고 메모로만", "참고 · 30평 전용 92.2㎡" in mt and "본 시리즈와 별도" in mt and "44억" in kp and "44.5억" not in kp, mt[-80:])
         at = await pg.text_content("#asktbl")
