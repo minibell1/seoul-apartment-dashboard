@@ -231,6 +231,42 @@ async def run():
         if lagc:
             await pg.evaluate(f"window.__cx.select('{lagc[0]['id']}')"); await pg.wait_for_timeout(200); await pg.mouse.move(2, 2)
             ck("신고기한 안 끝난 달의 계약이면 '신고 진행 중인 달' 표시", "신고 진행 중인 달" in (await pg.text_content("#kpis")), lagc[0]["id"])
+        # ---- 59㎡ 보기 전환 ----
+        await pg.goto("file://" + HTML + "#dc_eunma"); await pg.wait_for_timeout(300)
+        CXS = DATA["complexes"]; S59 = [c for c in CXS if c.get("s59")]; N59 = [c for c in CXS if not c.get("s59")]
+        vis84 = [c for c in CXS if not c.get("suggested")]; vis59 = [c for c in S59 if not c.get("suggested")]
+        ck("대표단지 31곳(한가람·강촌 포함)", len(CXS) == 31 and {"ys_hangaram", "ys_gangchon"} <= {c["id"] for c in CXS}, len(CXS))
+        ck("기본 보기는 대표 평형(84 중심)", await pg.evaluate("window.__cx.view()") == "84" and await pg.locator("#viewseg button.on").get_attribute("data-v") == "84")
+        ck("84 보기 행 수 = 비제안 단지 수", await pg.locator("#sum tbody tr").count() == len(vis84), len(vis84))
+        ck("59 보기 버튼에 단지 수 표시", str(len(vis59)) + "개" in (await pg.text_content("#n59")), await pg.text_content("#n59"))
+        await pg.click('#viewseg button[data-v="59"]'); await pg.wait_for_timeout(300)
+        ck("59 보기: 행 수 = 59 있는 단지 수", await pg.locator("#sum tbody tr").count() == len(vis59), (await pg.locator("#sum tbody tr").count(), len(vis59)))
+        nt = await pg.text_content("#v59note")
+        ck("59 보기: '59 없음' 단지 안내", "59 없음" in nt and all(c["name"] in nt for c in N59 if not c.get("suggested")), nt[:60])
+        cnt0 = [await pg.locator(f'#sum tbody tr[data-id="{c["id"]}"]').count() for c in N59]
+        ck("59 보기: 없는 단지는 표에 없음", sum(cnt0) == 0, cnt0)
+        st = await pg.text_content("#stamps")
+        ck("59 보기: 주간 호가 스탬프", "59㎡ 호가 기준(주간)" in st, st[-60:])
+        hd = await pg.text_content("#sum thead")
+        ck("59 보기: '직전 읽기 대비' 열", "직전 읽기 대비" in hd and "전일 대비" not in hd, hd[:90])
+        ck("59 보기: URL ?view=59 유지", "view=59" in await pg.evaluate("location.search"))
+        sel = await pg.evaluate("window.__cx.S.sel"); c0 = [c for c in S59 if c["id"] == sel]
+        ck("59 보기: 선택 단지가 59 있는 단지", len(c0) == 1, sel)
+        if c0:
+            ck("59 보기: 상세 차트·KPI 렌더", await pg.locator("#chart").count() == 1 and "최근" in (await pg.text_content("#kpis")), (await pg.text_content("#kpis"))[:50])
+            nrow = await pg.locator("#dlbody tr").count(); ck("59 보기: 거래 목록 표시", nrow >= 1, nrow)
+        for c in S59[:3]:
+            await pg.evaluate(f"window.__cx.select('{c['id']}')"); await pg.wait_for_timeout(120)
+        await pg.screenshot(path=f"{SC}/{PFX}d_05_view59.png")
+        await pg.click('#viewseg button[data-v="84"]'); await pg.wait_for_timeout(300)
+        st = await pg.text_content("#stamps")
+        ck("84 복귀: 행 수·스탬프·열 이름", await pg.locator("#sum tbody tr").count() == len(vis84) and "네이버 호가 기준: " in st and "전일 대비" in (await pg.text_content("#sum thead")) and not (await pg.text_content("#v59note")), st[-40:])
+        ck("84 복귀: 한가람·강촌 행 표시", await pg.locator('#sum tbody tr[data-id="ys_hangaram"]').count() == 1 and await pg.locator('#sum tbody tr[data-id="ys_gangchon"]').count() == 1)
+        pg2 = await ctx.new_page()
+        await pg2.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
+        await pg2.goto("file://" + HTML + "?view=59"); await pg2.wait_for_timeout(400)
+        ck("?view=59 로 바로 59 보기", await pg2.evaluate("window.__cx.view()") == "59" and await pg2.locator("#sum tbody tr").count() == len(vis59))
+        await pg2.close()
         ck("리뷰 반영 후에도 콘솔 오류 없음", not errs, errs[:2])
         await ctx.close()
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)

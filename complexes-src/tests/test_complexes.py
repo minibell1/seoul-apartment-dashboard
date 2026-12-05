@@ -59,6 +59,12 @@ for r in _xr:
     b=dict(r); b["date"]="2026-12-05"; b["read_at"]="2026-12-05 15:00 KST"; b["excluded_listings"]="[]"; b["abnormal_low"]="false"; _xout.append(b)
 with open(U.NAVER_X_CSV, "w", encoding="utf-8", newline="") as f:
     w=_csv.DictWriter(f, fieldnames=_xcols, extrasaction="ignore"); w.writeheader(); w.writerows(_xout)
+U.NAVER59_CSV = os.path.join(U.DATA, "naver_weekly59.csv")
+_w59 = {c: "" for c in _cols}
+_w59.update({"date": "2026-12-05", "complex_id": "bp_onebailey", "header_count": "4", "lowest_ask_manwon": "300000", "lowest_dong": "109", "lowest_type": "80㎡ (전용59.96)", "lowest_floor": "중/20층",
+             "count_at_lowest": "1", "second_price_manwon": "305000", "excluded_listings": "[]", "abnormal_low": "false", "source": "네이버부동산(fin.land)", "read_at": "2026-12-05 16:30 KST", "notes": "테스트용 59 주간"})
+with open(U.NAVER59_CSV, "w", encoding="utf-8", newline="") as f:
+    w = _csv.DictWriter(f, fieldnames=_cols, extrasaction="ignore"); w.writeheader(); w.writerow(_w59)
 cfg = json.load(open(U.CFG, encoding="utf-8"))
 random.seed(7)
 def item(nm, umd, area, price, y, m, d, fl, cancel=False):
@@ -100,6 +106,18 @@ put("11470", 2026, 8, item("목동신시가지7", "목동", 89.05, 305000, 2026,
 put("11440", 2025, 3, item("마포래미안푸르지오1단지", "아현동", 84.59, 200000, 2025, 3, 3, 8))
 put("11440", 2025, 4, item("마포래미안푸르지오4단지", "아현동", 84.39, 210000, 2025, 4, 4, 9))
 put("11440", 2025, 5, item("마포래미안푸르지오4단지", "아현동", 84.39, 220000, 2025, 5, 5, 10))
+# 59㎡대·한가람·강촌(가상): 59 밴드 55~62, 84 밴드와 겹치지 않아야 함
+for (y_, m_, d_, pr_, fl_, cx_) in ((2025, 3, 5, 250000, 8, False), (2026, 6, 9, 290000, 12, False), (2026, 10, 2, 300000, 20, False), (2026, 10, 15, 999000, 7, True)):
+    put("11650", y_, m_, item("래미안원베일리", "반포동", 59.96, pr_, y_, m_, d_, fl_, cx_))
+put("11650", 2026, 10, item("래미안원베일리", "반포동", 49.5, 100000, 2026, 10, 3, 5))           # 59 밴드 밖(49.5)
+put("11650", 2026, 10, item("래미안원베일리", "반포동", 62.5, 110000, 2026, 10, 4, 5))           # 59 밴드 밖(62.5)
+put("11680", 2026, 10, item("은마", "대치동", 76.79, 150000, 2026, 10, 3, 5))                    # 은마는 59 없음
+put("11170", 2026, 10, item("한가람", "이촌동", 84.89, 330000, 2026, 10, 12, 10))
+put("11170", 2026, 11, item("한가람", "이촌동", 84.96, 345000, 2026, 11, 8, 15))
+put("11170", 2026, 11, item("한가람", "이촌동", 59.88, 230000, 2026, 11, 9, 7))
+put("11170", 2026, 11, item("한가람", "서빙고동", 84.89, 111222, 2026, 11, 9, 7))                # 다른 법정동 제외
+put("11170", 2026, 10, item("강촌", "이촌동", 84.77, 310000, 2026, 10, 20, 9))
+put("11170", 2026, 9, item("강촌", "이촌동", 84.85, 305000, 2026, 9, 20, 3))
 for (l, ym), its in files.items():
     json.dump({"lawd": l, "ym": ym, "totalCount": len(its), "fetched_at": "2026-11-29T03:00:00", "items": its}, open(os.path.join(U.RAW, "%s_%s.json" % (l, ym)), "w"), ensure_ascii=False)
 ok = []
@@ -156,7 +174,20 @@ check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"]
 check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_riverxi"]["deals"] and C["dj_sd_roypark"]["deals"] and N["dj_hs_riverxi"] and N["dj_sd_roypark"])
 check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
       and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
-check("네이버 링크 = 필터된 fin.land 목록(29개 모두)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]))
+check("네이버 링크 = 필터된 fin.land 목록(31개 모두)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]))
+# ---- 한가람·강촌, 59㎡대 보기 ----
+check("대표단지 31곳 · 한가람(#30)·강촌(#31)은 용산·성동", len(D["complexes"])==31 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
+hg, gc = C["ys_hangaram"], C["ys_gangchon"]
+check("한가람 84: 이촌동만(서빙고동 제외)·84~85.99만", len(hg["deals"])==2 and all(84 <= d[3] <= 85.99 for d in hg["deals"]) and all(d[1]!=111222 for d in hg["deals"]))
+check("강촌 84: 2건 · 호가 없음(픽스처 CSV에 없음)", len(gc["deals"])==2 and not gc["naver"])
+ob = C["bp_onebailey"]; so = ob["s59"]
+check("원베일리 s59: 55~62만(49.5·62.5 제외), 해제 거래는 목록에만", so and all(55 <= d[3] <= 62 for d in so["deals"]) and len(so["deals"])==4 and sum(1 for d in so["deals"] if d[4])==1)
+check("원베일리 84 시리즈는 59 거래와 섞이지 않음", len(ob["deals"])==2 and all(84 <= d[3] <= 85.99 for d in ob["deals"]))
+check("59 해제 거래(999000)는 월 중위·통계에서 제외", all(m[1] < 999000 for m in so["monthly"]) and so["stats"]["last"]=="2026-10-02")
+check("한가람 s59: 59.88 1건", C["ys_hangaram"]["s59"] and len(C["ys_hangaram"]["s59"]["deals"])==1 and C["ys_hangaram"]["s59"]["sizes"]==[[59.88, 1]])
+check("59 거래 없는 단지(은마·강촌)는 s59 없음", C["dc_eunma"].get("s59") is None and C["ys_gangchon"].get("s59") is None)
+check("59 주간 호가: 원베일리 s59.naver 1행·메타 59 기준일", so["naver"] and so["naver"][-1]["p"]==300000 and D["meta"]["naver59_last_date"]=="2026-12-05" and D["meta"]["naver59_rows"]==1)
+check("59 호가가 84 호가·meta.naver_days를 바꾸지 않음", all(r["d"] != "2026-12-05" or r["p"] != 300000 for r in ob["naver"]) and D["meta"]["naver_last_date"]=="2026-12-05")
 check("메모는 최신 행에만 포함(용량)", all((len(v)==1 or "note" not in v[0]) and "note" in v[-1] for v in N.values() if v))
 before = open(U.OUT_HTML, encoding="utf-8").read()
 _good_nv = open(U.NAVER_CSV, "rb").read()

@@ -1,0 +1,224 @@
+[
+ {
+  "complex_id": "ys_hangaram",
+  "naver_id": 867,
+  "naver_name": "한가람",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAHADYA7AF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIIBGWwsrbFl3LCQAOwBzDy8AOQBXFGMsOh8AFgBaAFYg%2BxCsAGUkApi4rDNZACUuAGEAUTxfIrqwMTA6YkS6SJJjG1giOkSsEQBdIA",
+  "types": [
+   "111.3A㎡ (84.89A)",
+   "111.39B㎡ (84.96B)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAHADYA7AF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0ds7UrsYAykiGEH4BWBqyAEpcAMIAonj2cdlgIiIAukA",
+  "types_59": [
+   "85.12㎡ (59.88)"
+  ]
+ },
+ {
+  "complex_id": "ys_gangchon",
+  "naver_id": 761,
+  "naver_name": "강촌",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ADYAjAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIJDbCytsWXcsJAA7AHMPLwA5AFcUYyw6HwAWAFoAZkyAJkD7YKwAZSQi6NisM1kAJS4AYQBRPF8ShrAxMDpiBLoIkmMbWCI6BKwRAF0gA",
+  "types": [
+   "110.17C㎡ (84.9C)",
+   "110.76A㎡ (84.77A)",
+   "110.86B㎡ (84.85B)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ADYAjAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCQ-Vp3ZZlrEgB2Acys2AOQBXFFUsOjsnahdjAGUkQwhffywNWQAlLgBhAFE8e1issBERAF0gA",
+  "types_59": [
+   "84.06㎡ (59.12)"
+  ]
+ },
+ {
+  "complex_id": "bp_onebailey",
+  "naver_id": 142155,
+  "naver_name": "래미안원베일리",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjABYATHwCsogL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonIQBaAGZ3U08sAGUkFMDgrB1FACUuAGEAUTxnNKKwCQkAXSA",
+  "types_59": [
+   "80.38B㎡ (59.96B)",
+   "80.63A㎡ (59.96A)"
+  ]
+ },
+ {
+  "complex_id": "bp_acro",
+  "naver_id": 107613,
+  "naver_name": "아크로리버파크",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYA7ADY%2BAZgC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6Z3EBAFpxPgSUgCYkjzMvLABlJGygkKxdJQAlLgBhAFE8F1zKsElJAF0gA",
+  "types_59": [
+   "78.68D㎡ (59.98D)",
+   "79.24E㎡ (59.98E)",
+   "80.21A㎡ (59.97A)",
+   "80.25C㎡ (59.95C)",
+   "80.54B㎡ (59.98B)"
+  ]
+ },
+ {
+  "complex_id": "bp_banpoxi",
+  "naver_id": 22853,
+  "naver_name": "반포자이",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwAcAVgDMAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIIBGI7v3YFNrEgB2AOa29gByAK4oGlh0jnwAtG7UHmYAykgmEIHBWNoKAEpcAMIAonhOKYVg4uIAukA",
+  "types_59": [
+   "84.23B㎡ (59.97B)",
+   "84.74A㎡ (59.98A)"
+  ]
+ },
+ {
+  "complex_id": "gp_jugong5",
+  "naver_id": 1298,
+  "naver_name": "개포주공5단지",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjACYAnAA4AvtSZZ6CABYAFeoxaxwpAEZww9IhATYq2urv1YAKg0JmAnmiwqwAQT6Gde7POtYkAOwDmNnYAcgCuKOpYdA4CrsbuWADKSHH%2BgVha8gBKXADCAKJ4jgk5YGJiALpAA",
+  "types_59": [
+   "85.39㎡ (61.19)"
+  ]
+ },
+ {
+  "complex_id": "dc_raepal",
+  "naver_id": 180280,
+  "naver_name": "래미안대치팰리스",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ADACZhAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIJ8ju-dgU2sSAHYBzW3sAOQBXFA0sOkcRAFoAZjcTDywAZSRkgKCsbQUAJS4AYQBRPCdUwrBxcQBdIA",
+  "types_59": [
+   "88B㎡ (59.99B)",
+   "88.15A㎡ (59.99A)"
+  ]
+ },
+ {
+  "complex_id": "js_els",
+  "naver_id": 22627,
+  "naver_name": "잠실엘스",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsfAOwBfakyz0EACwAK9Ri1jhSAIzhh6RCAmxVtdXfqwAVBoTMBPNFhVgAggEZDOvdnnWsSAHYBzGzsAOQBXFHUsOgdXandTAGUkYwgAoKwteQAlLgBhAFE8RwTcsDExAF0gA",
+  "types_59": [
+   "84.75㎡ (59.96)"
+  ]
+ },
+ {
+  "complex_id": "js_ricenz",
+  "naver_id": 22746,
+  "naver_name": "리센츠",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsAFgBsAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIIBGI7v3YFNrEgB2AOa29gByAK4oGlh0jsIAtKJxgnEAnHEArHEAHO4mnlgAykh5gcFY2goASlwAwgCieE4FNWDi4gC6QA",
+  "types_59": [
+   "82.1A㎡ (59.99A)",
+   "82.1C㎡ (59.99C)",
+   "82.13D㎡ (59.99D)",
+   "82.16F㎡ (59.99F)",
+   "82.32B㎡ (59.99B)",
+   "82.47E㎡ (59.99E)"
+  ]
+ },
+ {
+  "complex_id": "js_helio",
+  "naver_id": 111515,
+  "naver_name": "헬리오시티",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAICsfQQF9qTLPQQALAAr1GLWOFIAjOGHpEICbFS10derABUGhUwE80WZWACCfA9t3Y5VrEgB2Ac2u2AHIArihqWHT2AOwuRm5YAMpIcX4BWJpyAEpcAMIAongOCTlgoqIAukA",
+  "types_59": [
+   "84.1A㎡ (59.96A)"
+  ]
+ },
+ {
+  "complex_id": "js_foreon",
+  "naver_id": 155817,
+  "naver_name": "올림픽파크포레온",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAFYBADj4B2AL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonABYAWgF4gDZ4sXjhd1NPLABlJGzA4KwdRQAlLgBhAFE8Z1zKsAkJAF0gA",
+  "types_59": [
+   "85.28A㎡ (59.99A)",
+   "85.38B㎡ (59.98B)",
+   "85.41D㎡ (59.96D)",
+   "85.47C㎡ (59.96C)",
+   "85.55E㎡ (59.98E)"
+  ]
+ },
+ {
+  "complex_id": "mp_raepu",
+  "naver_id": 104917,
+  "naver_name": "마포래미안푸르지오",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYALAE4%2BAdgC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6Zz4AWgAmeIBmeIBWeKF4vnSPMy8sAGUkAqCQrF0lACUuAGEAUTwXIrqwSUkAXSA",
+  "types_59": [
+   "80.16A㎡ (59.96A)",
+   "80.18B㎡ (59.94B)",
+   "80.19C㎡ (59.92C)",
+   "80.4F㎡ (59.92F)",
+   "80.63E㎡ (59.97E)",
+   "81.17D㎡ (59.9D)"
+  ]
+ },
+ {
+  "complex_id": "yd_sibum",
+  "naver_id": 749,
+  "naver_name": "시범",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ABYAnAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0ds7UrsYAykiGEH4BWBqyAEpcAMIAonj2cdlgIiIAukA",
+  "types_59": [
+   "60.96㎡ (60.96)"
+  ]
+ },
+ {
+  "complex_id": "md_7",
+  "naver_id": 659,
+  "naver_name": "목동신시가지7단지",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAFYAnAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0do4ADC6GblgAykjxfgFYGrIAShwAwgCiePaJuWAiIgC6QA",
+  "types_59": [
+   "72.19㎡ (59.39)"
+  ]
+ },
+ {
+  "complex_id": "dj_nobility",
+  "naver_id": 113097,
+  "naver_name": "e편한세상상도노빌리티",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwDMABgCcAdgC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6Zz4AWgAmeNEPMy8sAGUkdKCQrF0lACUuAGEAUTwXTNKwSUkAXSA",
+  "types_59": [
+   "84.63A㎡ (59.78A)",
+   "84.69C㎡ (59.59C)",
+   "84.92B㎡ (59.91B)"
+  ]
+ },
+ {
+  "complex_id": "dj_parkxi",
+  "naver_id": 109124,
+  "naver_name": "상도파크자이",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYAnHwBMAFgC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6ZwAOMElJAF0gA",
+  "types_59": [
+   "81.63㎡ (59.97)"
+  ]
+ },
+ {
+  "complex_id": "dj_hs_riverxi",
+  "naver_id": 131685,
+  "naver_name": "흑석자이",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAGY%2BANgAcAVgC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6Zz4AWgAmeIF4gBYPMy8sAGUkLKCQrF0lACUuAGEAUTwXHIqwSUkAXSA",
+  "types_59": [
+   "82.24C2㎡ (59.64C2)",
+   "82.27C1㎡ (59.93C1)",
+   "82.3B㎡ (59.76B)",
+   "82.57A㎡ (59.98A)"
+  ]
+ },
+ {
+  "complex_id": "dj_sd_roypark",
+  "naver_id": 111467,
+  "naver_name": "래미안로이파크",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAIAsANgDsAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIJ8ju-dgU2sSAHYBzW3sAOQBXFA0sOkc%2BAFoAJjcTDywAZSRkgKCsbQUAJS4AYQBRPCdUwrBxcQBdIA",
+  "types_59": [
+   "80.37A㎡ (59.98A)",
+   "81.5B㎡ (59.98B)"
+  ]
+ },
+ {
+  "complex_id": "sg_gc_summit",
+  "naver_id": 121427,
+  "naver_name": "과천센트럴파크푸르지오써밋",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjACY%2BAFgEB2AL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonPgBaAXdTTywAZSRkwOCsHUUAJS4AYQBRPGdUwrAJCQBdIA",
+  "types_59": [
+   "85.8A㎡ (59.92A)",
+   "85.94T㎡ (59.87T)"
+  ]
+ },
+ {
+  "complex_id": "sg_gd_gracium",
+  "naver_id": 113907,
+  "naver_name": "고덕그라시움",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwDMATgAMAdgC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6Zz4AWgAmeMF4gBYPMy8sAGUkLKCQrF0lACUuAGEAUTwXHIqwSUkAXSA",
+  "types_59": [
+   "82.36D㎡ (59.05D)",
+   "82.4C㎡ (59.02C)",
+   "82.55A㎡ (59.78A)",
+   "82.59B㎡ (59.5B)"
+  ]
+ }
+]
