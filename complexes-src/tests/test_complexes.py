@@ -27,11 +27,16 @@ for r in _real:
     _prev.append(q)
     n = dict(r); n["date"] = "2026-12-05"; n["read_at"] = "2026-12-05 15:00 KST"; n["notes"] = "테스트용 실거주 규칙 적용"
     n["excluded_listings"] = "[]"; n["abnormal_low"] = "false"
+    if n["complex_id"] == "dc_sunkyung":
+        # 오늘 최저(35억)보다 싼 세안고가 있어 규칙 변경이 최저에 영향을 줌 → 기준 변경
+        n["excluded_listings"] = _json.dumps([
+            {"price_manwon": 330000, "dong": "3", "type": "84.43㎡", "floor": "저/15층", "reason": "세안고"},
+        ], ensure_ascii=False)
     if n["complex_id"] == "dc_eunma":
         n["header_count"] = str(int(n["header_count"]) + 2)
         n["excluded_listings"] = _json.dumps([
             {"price_manwon": 295000, "dong": "31", "type": "84.43㎡", "floor": "5/14층", "reason": "세안고"},
-            {"price_manwon": 300000, "dong": "28", "type": "84.43㎡", "floor": "저/14층", "reason": "전세끼고"},
+            {"price_manwon": 300000, "dong": "28", "type": "84.43㎡", "floor": "저/14층", "reason": "세끼고"},
         ], ensure_ascii=False)
         n["second_price_manwon"] = "330000"
         n["second_dong"], n["second_type"], n["second_floor"] = "25", "84.43㎡", "7/14층"
@@ -138,8 +143,14 @@ ready=[k for k,v in N.items() if v]
 check("네이버 일일 호가: 기존 27개 2일치, 흑석·사당은 12-05부터 1건", len(ready)==29 and all(len(N[k])==2 for k in ready if k not in ("dj_hs_riverxi","dj_sd_roypark")) and len(N.get("dj_hs_riverxi") or [])==1 and len(N.get("dj_sd_roypark") or [])==1)
 check("네이버 meta(기준 시각·일수·규칙 시작일)", D["meta"]["naver_days"]==2 and D["meta"]["naver_last_date"]=="2026-12-05" and D["meta"]["naver_last_read"].endswith("KST") and D["meta"].get("naver_rule_from")=="2026-12-05")
 check("네이버 전일 대비 계산 자료(선경 37억→35억)", [x["p"] for x in N["dc_sunkyung"]]==[370000, 350000])
-check("규칙 적용 첫날·가격이 바뀌면 기준 변경 표시(선경)", N["dc_sunkyung"][-1].get("basis") is True and N["dc_sunkyung"][-1].get("rule") is True)
+check("규칙 적용 첫날·오늘 최저보다 싼 제외가 있으면 기준 변경(선경)", N["dc_sunkyung"][-1].get("basis") is True and N["dc_sunkyung"][-1].get("rule") is True and (N["dc_sunkyung"][-1].get("excl") or [])[0]["price_manwon"] < N["dc_sunkyung"][-1]["p"])
 check("같은 가격이면 기준 변경이 아님(은마 최저 동일)", N["dc_eunma"][-1].get("basis") is not True and N["dc_eunma"][0]["p"]==N["dc_eunma"][-1]["p"])
+# 여의도 시범은 12-03만 5천만 원 올려 두어 가격이 바뀌지만 제외가 없음 → 실제 등락
+check("규칙 적용 첫날이어도 제외가 없으면 실제 등락(시범)", N["yd_sibum"][-1].get("rule") is True and N["yd_sibum"][0]["p"]!=N["yd_sibum"][-1]["p"] and N["yd_sibum"][-1].get("basis") is not True and not (N["yd_sibum"][-1].get("excl") or []))
+check("제외가 오늘 최저보다 싸면 최저에 영향", U.exclusions_affect_lowest(488000, [{"price_manwon": 470000}]) is True)
+check("제외가 오늘 최저와 같거나 더 비싸면 최저에 영향 없음(원베일리형)", U.exclusions_affect_lowest(488000, [{"price_manwon": 490000}, {"price_manwon": 510000}]) is False)
+check("제외가 없으면 최저에 영향 없음", U.exclusions_affect_lowest(440000, []) is False)
+check("실거주 가능 매물이 없고 제외만 있으면 영향 있음", U.exclusions_affect_lowest(None, [{"price_manwon": 400000}]) is True)
 check("은마: 세안고 등 2건 제외·이상 저가 기록", len(N["dc_eunma"][-1].get("excl") or [])==2 and N["dc_eunma"][-1].get("abn",{}).get("flag") and N["dc_eunma"][-1]["p2"]==330000)
 check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"] for k in ("dj_nobility", "dj_parkxi")))
 check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_riverxi"]["deals"] and C["dj_sd_roypark"]["deals"] and N["dj_hs_riverxi"] and N["dj_sd_roypark"])

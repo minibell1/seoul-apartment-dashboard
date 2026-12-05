@@ -157,6 +157,13 @@ check("replace 후 12-05는 1행, 이상 저가·다음 가격 저장", len([r f
 old=rows(I.CSV_MAIN)[0]
 check("규칙 적용 전 날짜는 제외 칸이 비어 있음", old["date"]<"2026-12-05" and old["excluded_listings"]=="" and old["abnormal_low"]=="", (old["date"], old["excluded_listings"], old["abnormal_low"]))
 
+# 이상 저가 5% 경계: (다음-최저)*100 >= 다음*5 이면 표시. 정확히 5%는 포함.
+# 다음 37억(370000)일 때 5% = 18500만원이므로 최저 351500이면 경계, 351501이면 미만.
+check("정확히 5% 낮으면 이상 저가", I.is_abnormal_gap(351500, 370000) is True)
+check("경계 바로 아래(5% 미만)는 이상 저가 아님", I.is_abnormal_gap(351501, 370000) is False)
+check("5%보다 더 낮으면 이상 저가(35억 vs 37억)", I.is_abnormal_gap(350000, 370000) is True)
+check("같은 가격·더 높은 최저·잘못된 값은 이상 저가 아님", I.is_abnormal_gap(370000, 370000) is False and I.is_abnormal_gap(380000, 370000) is False and I.is_abnormal_gap(None, 370000) is False)
+
 shutil.rmtree(tmp)
 print("RESULT", sum(1 for _, c in ok if c), "/", len(ok))
 sys.exit(0 if all(c for _, c in ok) else 1)
