@@ -29,8 +29,10 @@ OUT_HTML = os.path.join(HERE, "complexes.html")
 STATUS = os.path.join(DATA, "complexes_status.json")
 NAVER_CSV = os.path.join(DATA, "naver_asks_daily.csv")          # 네이버부동산 일일 최저 호가(추가 전용, ingest_naver.py)
 NAVER_X_CSV = os.path.join(DATA, "naver_asks_daily_extra.csv")  # 참고용 다른 평형 읽기(본 시리즈와 섞지 않음)
+NAVER59_CSV = os.path.join(DATA, "naver_weekly59.csv")          # 59㎡ 주간 최저 호가(금요일, ingest_naver.py --weekly59)
 NAVER_TGT = os.path.join(HERE, "naver_targets.json")
 NAVER_RULE_FROM = "2026-12-05"   # 실거주 제외·이상 저가 규칙을 적용한 첫날
+AREA59 = (55.0, 62.0)             # 59㎡ 보기에 쓰는 전용면적 범위(설정 area59로 덮어씀)
 
 def exclusions_affect_lowest(p, excl):
     """규칙 변경일에 '기준 변경'으로 볼지: 제외 매물이 오늘 실거주 최저가를 바꿨는지.
@@ -226,8 +228,9 @@ def _int(v):
     v = (v or "").strip().replace(",", "")
     return int(v) if re.fullmatch(r"\d+", v) else None
 
-def read_naver(known_ids):
-    """naver_asks_daily(.csv/_extra.csv) → {complex_id: [일별 행]}, {complex_id: {key: 최신 참고 행}}"""
+def read_naver(known_ids, main_csv=None):
+    """naver_asks_daily(.csv/_extra.csv) → {complex_id: [일별 행]}, {complex_id: {key: 최신 참고 행}}
+    main_csv를 주면(59㎡ 주간 CSV) 그 파일만 읽고 참고 읽기는 없다."""
     def rows(path):
         if not os.path.exists(path):
             return []
@@ -267,12 +270,13 @@ def read_naver(known_ids):
         return o
     main, extra = {}, {}
     seen = set()
-    for r in sorted(rows(NAVER_CSV), key=lambda r: (r["date"], r["complex_id"])):
+    csvp = main_csv or NAVER_CSV
+    for r in sorted(rows(csvp), key=lambda r: (r["date"], r["complex_id"])):
         cid = r["complex_id"]
         if cid not in known_ids or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
-            raise ValueError("naver_asks_daily.csv: 잘못된 행 %s %s" % (r.get("date"), cid))
+            raise ValueError("%s: 잘못된 행 %s %s" % (os.path.basename(csvp), r.get("date"), cid))
         if (r["date"], cid) in seen:
-            raise ValueError("naver_asks_daily.csv: 같은 날짜·단지 중복 %s %s" % (r["date"], cid))
+            raise ValueError("%s: 같은 날짜·단지 중복 %s %s" % (os.path.basename(csvp), r["date"], cid))
         seen.add((r["date"], cid))
         main.setdefault(cid, []).append(r)
     out = {cid: [row(r, i == len(L) - 1) for i, r in enumerate(L)] for cid, L in main.items()}
@@ -285,11 +289,66 @@ def read_naver(known_ids):
             o["basis"] = bool(moved and rule_start and exclusions_affect_lowest(o.get("p"), o.get("excl")))
             prev = o
     tg = {t["complex_id"]: t for t in json.load(open(NAVER_TGT, encoding="utf-8"))["targets"]} if os.path.exists(NAVER_TGT) else {}
-    for r in sorted(rows(NAVER_X_CSV), key=lambda r: (r["date"], r["complex_id"])):
+    for r in (sorted(rows(NAVER_X_CSV), key=lambda r: (r["date"], r["complex_id"])) if not main_csv else []):
         cid, k = r["complex_id"], r["extra_key"]
         lab = next((x["label"] for x in tg.get(cid, {}).get("extra_reads", []) if x["key"] == k), k)
         extra.setdefault(cid, {})[k] = dict(row(r, True), label=lab)
     return out, extra, tg
+
+
+def make_series(raw_deals, done_ym):
+    """한 평형대(84 또는 59)의 실거래 목록 → 화면용 묶음(deals·monthly·stats·parts). 중복 신고 제거 포함."""
+    deals = sorted(raw_deals, key=lambda d: (d["d"], d["p"], d["f"] if d["f"] is not None else -99, d["dong"], d["x"]))
+    deals, dups = dedup_valid(deals)
+    valid = [d for d in deals if not d["x"]]
+    months = {}
+    for d in valid:
+        months.setdefault(d["d"][:7], []).append(d["p"])
+    med = [[m, int(round(statistics.median(v))), len(v)] for m, v in sorted(months.items())]
+    latest = valid[-1] if valid else None
+    cut = end = None
+    if valid:
+        end = min(latest["d"][:7], done_ym)
+        cut = ym_add(end, -2)
+    rec3 = [d["p"] for d in valid if cut and cut <= d["d"][:7] <= end]
+    n24 = sum(1 for d in valid if d["d"] >= "2024-01-01")
+    parts = []
+    pn = {}
+    for d in valid:
+        pn.setdefault(norm(d["n"]), d["n"])
+    if len(pn) > 1:
+        for key in sorted(pn):
+            nm = pn[key]
+            v24 = [d for d in valid if norm(d["n"]) == key and d["d"] >= "2024-01-01"]
+            parts.append([nm, len(v24), int(round(statistics.median([d["p"] for d in v24]))) if v24 else None,
+                          v24[-1]["d"] if v24 else None, v24[-1]["p"] if v24 else None])
+    out = {"deals": [[d["d"], d["p"], d["f"], d["a"], d["x"], d["xd"], d["g"], d["dong"], d["n"]] for d in deals],
+           "monthly": med,
+           "stats": {"n": len(valid), "n_cancel": len(deals) - len(valid),
+                     "first": valid[0]["d"] if valid else None, "last": latest["d"] if latest else None,
+                     "recent3_median": int(round(statistics.median(rec3))) if rec3 else None, "recent3_from": cut,
+                     "recent3_to": end, "recent3_n": len(rec3), "n_since2024": n24, "n_dup": len(dups)},
+           "parts": parts}
+    return out, valid, deals, dups
+
+def area_label59(sizes):
+    v = sorted(a for a, _ in sizes)
+    return "전용 %g㎡" % v[0] if v[0] == v[-1] else "전용 %g~%g㎡" % (v[0], v[-1])
+
+def build_s59(c, deals59, done_ym, nv59, nurl59):
+    """59㎡ 보기용 묶음. 거래가 하나도 없으면 None(= '59 없음')."""
+    if not deals59:
+        return None, [], []
+    ser, valid, alld, dups = make_series(deals59, done_ym)
+    if not valid and not alld:
+        return None, [], []
+    cnt = {}
+    for d in valid:
+        cnt[d["a"]] = cnt.get(d["a"], 0) + 1
+    sizes = sorted([a, n] for a, n in cnt.items()) or sorted([a, 0] for a in {d["a"] for d in alld})
+    out = {"area": [AREA59[0], AREA59[1]], "sizes": sizes, "label": area_label59(sizes), "area_note": "", "naver_url": nurl59}
+    out.update(ser); out["naver"] = nv59
+    return out, valid, dups
 
 def build_data(cfg):
     by_lawd, months_have, fetched_at = load_raw()
@@ -305,10 +364,15 @@ def build_data(cfg):
     asof = prev_meta.get("asof") if cache else (fetched_at or now())[:10]
     asof = asof or now()[:10]
     done_ym = complete_through(asof)
+    global AREA59
+    if cfg.get("area59"):
+        AREA59 = (float(cfg["area59"][0]), float(cfg["area59"][1]))
     naver, naver_x, ntg = read_naver({c["id"] for c in cfg["complexes"]})
+    naver59, _x59, _t59 = read_naver({c["id"] for c in cfg["complexes"]}, NAVER59_CSV)
     asking = read_asking(ASK, {c["id"] for c in cfg["complexes"]}) if os.path.exists(ASK) else []
     complexes, report = [], {}
     latest_any = None
+    latest59 = None
     for c in cfg["complexes"]:
         nv = naver.get(c["id"], [])
         nurl = ntg.get(c["id"], {}).get("filtered_url") or c.get("naver_url")
@@ -317,16 +381,19 @@ def build_data(cfg):
             lt = pc["stats"].get("last")
             if lt and (latest_any is None or lt > latest_any):
                 latest_any = lt
+            s59c = pc.get("s59")
+            if s59c:
+                s59c = dict(s59c, naver=naver59.get(c["id"], []), naver_url=ntg.get(c["id"], {}).get("filtered_url_59") or None)
             complexes.append(dict(pc, name=c["name"], region=c["region"], gu=c["gu"], label=c["pyeong_label"], note=c.get("note", ""),
                                   area_note=c.get("area_note", ""), suggested=bool(c.get("suggested")), naver_url=nurl,
                                   asking=[{k: v for k, v in r.items() if k != "id"} for r in asking if r["id"] == c["id"]],
-                                  naver=nv, naver_extra=naver_x.get(c["id"], {})))
+                                  naver=nv, naver_extra=naver_x.get(c["id"], {}), s59=s59c))
             report[c["id"]] = prev_report.get(c["id"], {"name": c["name"], "from_cache": True})
             continue
         names = {norm(n) for n in c["apt_names"]}
         umd = c.get("umd", "").strip()
         files = by_lawd.get(c["lawd_cd"], [])
-        deals, name_hist, area_hist, umd_names = [], {}, {}, {}
+        deals, name_hist, area_hist, umd_names, deals59 = [], {}, {}, {}, []
         for j in files:
             for it in j["items"]:
                 if umd and it.get("umdNm", "").strip() != umd:
@@ -342,13 +409,9 @@ def build_data(cfg):
                 area_hist[k] = area_hist.get(k, 0) + 1
                 if c["area_min"] <= d["a"] <= c["area_max"]:
                     deals.append(d); name_hist[nm] = name_hist.get(nm, 0) + 1
-        deals.sort(key=lambda d: (d["d"], d["p"], d["f"] if d["f"] is not None else -99, d["dong"], d["x"]))
-        deals, dups = dedup_valid(deals)
-        valid = [d for d in deals if not d["x"]]
-        months = {}
-        for d in valid:
-            months.setdefault(d["d"][:7], []).append(d["p"])
-        med = [[m, int(round(statistics.median(v))), len(v)] for m, v in sorted(months.items())]
+                elif AREA59[0] <= d["a"] <= AREA59[1]:
+                    deals59.append(d)
+        ser, valid, deals, dups = make_series(deals, done_ym)
         latest = valid[-1] if valid else None
         if latest and (latest_any is None or latest["d"] > latest_any):
             latest_any = latest["d"]
@@ -356,45 +419,26 @@ def build_data(cfg):
         for d in valid:
             if d["d"] >= "2024-01-01" and (peak is None or d["p"] > peak["p"]):
                 peak = d
-        # 최근 3개월 중위: 신고기한(30일)이 끝나지 않은 달은 빼고, 마지막 거래월과 완결월 중 이른 달까지 3개월
-        cut = end = None
-        if valid:
-            end = min(latest["d"][:7], done_ym)
-            cut = ym_add(end, -2)
-        rec3 = [d["p"] for d in valid if cut and cut <= d["d"][:7] <= end]
-        n24 = sum(1 for d in valid if d["d"] >= "2024-01-01")
-        # 국토부 단지명이 여러 개(예: 마포래미안푸르지오 1~4단지)면 단지별로 나눠 보여 준다(2024년 이후)
-        parts = []
-        pn = {}
-        for d in valid:
-            pn.setdefault(norm(d["n"]), d["n"])   # 공백 차이만 있는 이름은 같은 단지
-        if len(pn) > 1:
-            for key in sorted(pn):
-                nm = pn[key]
-                v24 = [d for d in valid if norm(d["n"]) == key and d["d"] >= "2024-01-01"]
-                parts.append([nm, len(v24), int(round(statistics.median([d["p"] for d in v24]))) if v24 else None,
-                              v24[-1]["d"] if v24 else None, v24[-1]["p"] if v24 else None])
+        s59, valid59, dups59 = build_s59(c, deals59, done_ym, naver59.get(c["id"], []), ntg.get(c["id"], {}).get("filtered_url_59") or None)
+        if valid59 and (latest59 is None or valid59[-1]["d"] > latest59):
+            latest59 = valid59[-1]["d"]
         ask = [r for r in asking if r["id"] == c["id"]]
         complexes.append({
             "id": c["id"], "name": c["name"], "region": c["region"], "gu": c["gu"], "umd": umd, "lawd": c["lawd_cd"],
             "label": c["pyeong_label"], "blog_label": c.get("blog_label", ""), "area": [c["area_min"], c["area_max"]],
             "area_verified": bool(c.get("area_verified")), "area_note": c.get("area_note", ""),
             "suggested": bool(c.get("suggested")), "note": c.get("note", ""), "naver_url": nurl,
-            "deals": [[d["d"], d["p"], d["f"], d["a"], d["x"], d["xd"], d["g"], d["dong"], d["n"]] for d in deals],
-            "monthly": med,
-            "stats": {"n": len(valid), "n_cancel": len(deals) - len(valid),
-                      "first": valid[0]["d"] if valid else None, "last": latest["d"] if latest else None,
-                      "recent3_median": int(round(statistics.median(rec3))) if rec3 else None, "recent3_from": cut,
-                      "recent3_to": end, "recent3_n": len(rec3), "n_since2024": n24, "n_dup": len(dups)},
-            "parts": parts,
+            "deals": ser["deals"], "monthly": ser["monthly"], "stats": ser["stats"], "parts": ser["parts"],
             "asking": [{k: v for k, v in r.items() if k != "id"} for r in ask],
-            "naver": nv, "naver_extra": naver_x.get(c["id"], {}),
+            "naver": nv, "naver_extra": naver_x.get(c["id"], {}), "s59": s59,
         })
         report[c["id"]] = {"name": c["name"], "matched": len(deals) + len(dups), "valid": len(valid),
                            "dup_removed": len(dups),
                            "dup_examples": [[d["d"], d["p"], d["f"], d["a"], d["dong"], d["n"]] for d in dups[:8]],
                            "names_matched": name_hist, "area_hist_all_bands": dict(sorted(area_hist.items())),
-                           "umd_top_names": dict(sorted(umd_names.items(), key=lambda kv: -kv[1])[:25]) if not deals else {}}
+                           "umd_top_names": dict(sorted(umd_names.items(), key=lambda kv: -kv[1])[:25]) if not deals else {},
+                           "s59": ({"sizes": s59["sizes"], "valid": s59["stats"]["n"], "cancelled": s59["stats"]["n_cancel"], "dup_removed": s59["stats"]["n_dup"],
+                                    "last": s59["stats"]["last"]} if s59 else None)}
     allm = sorted({m for v in months_have.values() for m in v})
     nall = [r for L in naver.values() for r in L]
     meta = {"built_at": now(), "asof": asof, "complete_through": done_ym, "lag_days": LAG_DAYS, "small_n": SMALL_N,
@@ -407,6 +451,14 @@ def build_data(cfg):
             "naver_days": len({r["d"] for r in nall}), "naver_rows": len(nall),
             "naver_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 사람이 브라우저로 확인(매매·해당 평형·낮은 가격순, 2026-12-05부터 실거주 가능 최저 호가)",
             "naver_rule_from": NAVER_RULE_FROM,
+            "area59": [AREA59[0], AREA59[1]],
+            "latest_contract59": latest59 if not cache else prev_meta.get("latest_contract59"),
+            "naver59_last_read": max((r["at"] for L in naver59.values() for r in L if r["at"]), default=None),
+            "naver59_last_date": max((r["d"] for L in naver59.values() for r in L), default=None),
+            "naver59_first_date": min((r["d"] for L in naver59.values() for r in L), default=None),
+            "naver59_days": len({r["d"] for L in naver59.values() for r in L}),
+            "naver59_rows": sum(len(L) for L in naver59.values()),
+            "naver59_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 59㎡대, 사람이 브라우저로 주 1회(금요일) 확인(매매·낮은 가격순, 실거주 가능 최저 호가)",
             "molit_from_cache": bool(cache),
             "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
             "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
@@ -426,6 +478,23 @@ def validate(data):
         nd = [a["d"] for a in c.get("naver", [])]
         assert nd == sorted(nd) and len(nd) == len(set(nd)), c["id"]
         for a in c.get("naver", []):
+            assert a["p"] is None or 30000 <= a["p"] <= 3000000, (c["id"], a)
+            for e in a.get("excl") or []:
+                assert 30000 <= e.get("price_manwon", e.get("p", 0)) <= 3000000, (c["id"], e)
+            if a.get("p2") is not None:
+                assert 30000 <= a["p2"] <= 3000000 and (a["p"] is None or a["p2"] >= a["p"]), (c["id"], a)
+
+def validate59(data):
+    for c in data["complexes"]:
+        s = c.get("s59")
+        if not s:
+            continue
+        for d in s["deals"]:
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d[0]) and d[1] > 0, c["id"]
+            assert AREA59[0] <= d[3] <= AREA59[1], (c["id"], d)
+        nd = [a["d"] for a in s.get("naver", [])]
+        assert nd == sorted(nd) and len(nd) == len(set(nd)), c["id"]
+        for a in s.get("naver", []):
             assert a["p"] is None or 30000 <= a["p"] <= 3000000, (c["id"], a)
             for e in a.get("excl") or []:
                 assert 30000 <= e.get("price_manwon", e.get("p", 0)) <= 3000000, (c["id"], e)
@@ -458,7 +527,11 @@ def render_html(data):
                         [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "")
                          + "".join((e.get("reason") or "") + (e.get("dong") or "") + (e.get("type") or "") for e in (a.get("excl") or []))
                          + ((a.get("abn") or {}).get("note") or "") for a in c.get("naver", [])] +
-                        [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") for x in c.get("naver_extra", {}).values()]
+                        [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") for x in c.get("naver_extra", {}).values()] +
+                        [(c.get("s59") or {}).get("label", "")] +
+                        [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "")
+                         + "".join((e.get("reason") or "") + (e.get("dong") or "") + (e.get("type") or "") for e in (a.get("excl") or []))
+                         + ((a.get("abn") or {}).get("note") or "") for a in (c.get("s59") or {}).get("naver", [])]
                         for c in data["complexes"]], ensure_ascii=False)
     font = embed_font(tpl + names)
     return tpl.replace("/*__FONT__*/", font).replace("__DATA__", blob)
@@ -467,7 +540,7 @@ def cmd_build(cfg, fetch_res=None):
     prev = json.load(open(STATUS, encoding="utf-8")) if os.path.exists(STATUS) else {}
     try:
         data, report = build_data(cfg)
-        validate(data)
+        validate(data); validate59(data)
         had = sum((prev.get("counts") or {}).values())
         now_n = sum(c["stats"]["n"] for c in data["complexes"])
         if had and now_n < had * 0.5:

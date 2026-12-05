@@ -3,9 +3,11 @@
 단독 페이지 `complexes.html` (데이터·글꼴 내장, 오프라인 동작). 사이트 루트에 `complexes.html`로 두면 상단 "← 지역별 가격지수 대시보드"가 `./`로 연결.
 
 - `complexes_config.json` 단지 목록(이름·권역·시군구코드·법정동·국토부 단지명 후보·전용면적 범위·네이버 URL). 재생성: `tools_make_config.py`
-- `naver_targets.json` **네이버 일일 호가의 단일 기준**: 29개 단지 naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
+- `naver_targets.json` **네이버 일일 호가(84 중심)와 59㎡ 주간 호가의 단일 기준**: 31개 단지(한가람·강촌은 id·URL 확인 전까지 naver_pending) naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
 - `data/naver_asks_daily.csv` 네이버 일일 최저 호가(추가 전용, 하루 단지당 1행) · `data/naver_asks_daily_extra.csv` 참고용 다른 평형(본 시리즈와 섞지 않음) · `data/naver_daily/YYYY-MM-DD.json` 하루치 원본
-- `ingest_naver.py` 하루치 JSON 검증 → CSV 추가 → 빌드 → `data/naver_push_manifest.json`
+- `ingest_naver.py` 하루치 JSON 검증 → CSV 추가 → 빌드 → `data/naver_push_manifest.json` (59 주간은 `--weekly59`, 아래 '매주: 59㎡대')
+- `apply_naver_targets.py` 도우미가 찾은 네이버 id·필터 URL(84 `filtered_url`, 59 `filtered_url_59`)을 `naver_targets.json`에 검증하며 합침(`tools_make_naver_targets.py` 대신 사용)
+- `data/naver_weekly59.csv` 59㎡대 주간 최저 호가(추가 전용, 열은 일일 CSV와 같음, 항상 규칙 적용 후) · `data/naver_weekly59/YYYY-MM-DD.json` 주간 원본
 - `data/asking_prices.csv` 과거 호가(블로그 본문 명시값 47행 + 수동 기록). 화면에선 '블로그 인용(과거)' 점선으로 따로 표시
 - `raw_molit/<시군구>_<YYYYMM>.json` 국토부 API 원자료
 - `data/complexes_data.json`, `data/match_report.json`(매칭 점검), `data/complexes_status.json`
@@ -67,3 +69,13 @@ python3 update_complexes.py build                    # 호가 CSV만 바꿨을 �
 4. 박스에서 `TZ=Asia/Seoul python3 update_complexes.py build` 를 실행합니다. 실거래가 절반 넘게 줄면 빌드를 거부하고 기존 결과를 유지합니다.
 5. 테스트 3종을 돌립니다.
 6. `complexes.html`, `complexes-src/data/complexes_data.json`, `match_report.json`, `complexes_status.json`을 올립니다.
+
+## 59㎡대 보기(2026-12-05~, 사용자 요청): 84 중심, 가끔 59
+- 화면: 요약 위의 `대표 평형 (84 중심)` / `59㎡대 N개` 전환 버튼. 기본은 84. `?view=59` 로 바로 59 보기. 59 보기에서는 59㎡대 거래가 있는 단지만 보이고 없는 단지는 '59 없음'으로 이름만 안내합니다. 호가 열은 '직전 읽기 대비'(주간).
+- 59 밴드: 같은 단지명·법정동에서 전용 **55~62㎡**(`area59`, 84 밴드와 겹치지 않음). 정확한 전용은 단지 카드·`s59.sizes`에 표시. 해제·중복 신고·월 중위·표본 규칙은 84와 같고, 데이터는 `complexes_data.json`의 단지별 `s59`(없으면 null)에 있습니다. 84 값과 `latest_contract`는 59 때문에 바뀌지 않습니다(`latest_contract59`는 따로).
+- 갱신 주기: **84 호가 매일 · 59 실거래(국토부 매주 빌드에 같이 반영) · 59 호가 주 1회(금요일 루틴)**.
+- 59 호가 읽기: `naver_targets.json`의 `recipe_59`가 기준(84와 같은 실거주 제외·이상 저가 규칙, 평형만 59㎡대). `has59`인 단지만, `filtered_url_59`(없으면 `naver_pending_59`) 목록을 열어 `data/naver_weekly59/YYYY-MM-DD.json`(형식은 일일과 같고 extras 없음, `weekly59_output`)에 씁니다. 59 타입이 네이버에 없거나 0건이면 `header_count=0`·가격 null.
+- 반영: `TZ=Asia/Seoul python3 ingest_naver.py --weekly59 data/naver_weekly59/YYYY-MM-DD.json [--replace] [--dry-run]` → `data/naver_weekly59.csv`에 추가 → 빌드 → `data/naver_weekly59_push_manifest.json`(3파일: `complexes.html`, `complexes-src/data/naver_weekly59.csv`, `complexes-src/data/naver_weekly59/<date>.json`).
+- 게시: 매일 게시 목록은 4파일 그대로. 금요일엔 일일 4파일 + 59 주간 3파일에서 중복(`complexes.html`)을 빼 6파일이라 `push_files`를 2번(4+2) 부릅니다(한 번에 `$file` 최대 4개).
+- 새 단지·새 URL 반영: 도우미가 찾은 값은 `data/naver_new_targets_YYYY-MM-DDb.json`(배열: `complex_id, naver_id, naver_name, filtered_url, types, filtered_url_59, types_59`)에 쓰고 `python3 apply_naver_targets.py <파일> [--dry-run]`. 잘못된 주소(fin.land 아님·`tradeTypes=A1` 없음)·59 대상 아닌 단지는 거부하고 파일을 건드리지 않습니다.
+- 새 84 단지(한가람·강촌)는 `required_from`(2026-12-06) 전에는 일일 읽기에 없어도 통과합니다. 2026-12-05 파일에 이 둘의 읽기를 합쳐 `--replace`로 다시 넣으면 12-05부터 기록됩니다.

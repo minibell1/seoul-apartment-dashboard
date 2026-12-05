@@ -3,6 +3,7 @@
 
   python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json            # 검증 → 추가 → 빌드
   python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json --dry-run  # 검증만
+  python3 ingest_naver.py --weekly59 data/naver_weekly59/YYYY-MM-DD.json  # 59㎡대 주간 읽기(금요일). 같은 검증·같은 실거주 제외 규칙, 별도 CSV
   옵션: --no-build, --replace(같은 날짜 재확인), --accept-outlier <complex_id>(사람이 화면을 다시 확인한 뒤에만, 여러 번 가능)
 
 검증(하나라도 실패하면 아무것도 쓰지 않음, 종료 코드 2):
@@ -24,6 +25,7 @@ TARGETS = os.path.join(HERE, "naver_targets.json")
 DATA = os.path.join(HERE, "data")
 CSV_MAIN = os.path.join(DATA, "naver_asks_daily.csv")
 CSV_EXTRA = os.path.join(DATA, "naver_asks_daily_extra.csv")
+CSV59 = os.path.join(DATA, "naver_weekly59.csv")
 DEALS_JSON = os.path.join(DATA, "complexes_data.json")
 SOURCE = "네이버부동산(fin.land)"
 COLS = ["date", "complex_id", "header_count", "lowest_ask_manwon", "lowest_dong", "lowest_type", "lowest_floor",
@@ -66,15 +68,30 @@ def last_values(rows, key_fn):
             last[key_fn(r)] = (r["date"], int(r["lowest_ask_manwon"]))
     return last
 
-def latest_deals():
+def latest_deals(series84=True):
+    """단지별 최근 유효 실거래(날짜, 만원). series84=False면 59㎡대(s59) 거래."""
     if not os.path.exists(DEALS_JSON):
         return {}
     out = {}
     for c in json.load(open(DEALS_JSON, encoding="utf-8"))["complexes"]:
-        v = [d for d in c.get("deals", []) if not d[4]]
+        src = c if series84 else (c.get("s59") or {})
+        v = [d for d in src.get("deals", []) if not d[4]]
         if v:
             out[c["id"]] = (v[-1][0], v[-1][1])
     return out
+
+def targets59(targets):
+    """naver_targets.json → 59㎡ 주간 읽기용 대상(has59=true인 단지만). 필드를 84 검증 로직과 같은 모양으로 바꿈."""
+    out = []
+    for t in targets["targets"]:
+        if not t.get("has59"):
+            continue
+        out.append({"complex_id": t["complex_id"], "name": t.get("name"),
+                    "naver_id": t.get("naver_id") if t.get("filtered_url_59") else "",
+                    "filtered_url": t.get("filtered_url_59") or "",
+                    "naver_pending": bool(t.get("naver_pending_59") and not t.get("filtered_url_59")),
+                    "required_from": t.get("required_from_59"), "extra_reads": []})
+    return {"targets": out}
 
 def eok(m):
     return "%s억" % (("%.2f" % (m / 10000)).rstrip("0").rstrip("."))
@@ -207,7 +224,7 @@ def check_fields(tag, r, errs, warns, prev, deal, accept, require_rule=False):
         elif what == "직전 기록" and abs(ratio - 1) > 0.15:
             warns.append("%s: 직전 기록 대비 %+.1f%% (%s → %s) — 큰 변동, 화면 확인 권장" % (tag, (ratio - 1) * 100, eok(ref[1]), eok(p)))
 
-def validate(day, targets, main_rows, extra_rows, accept=()):
+def validate(day, targets, main_rows, extra_rows, accept=(), series84=True):
     errs, warns = [], []
     date = day.get("date") if isinstance(day, dict) else None
     if not isinstance(date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
@@ -219,6 +236,8 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
     nk = now_kst()
     if dd.date() > nk.date():
         errs.append("미래 날짜 %s (지금 %s KST)" % (date, nk.strftime("%Y-%m-%d %H:%M")))
+    if not series84 and date < RULE_FROM:
+        errs.append("59㎡ 주간 읽기는 %s부터(실거주 제외 규칙이 처음부터 적용)" % RULE_FROM)
     reads = day.get("reads")
     if not isinstance(reads, list):
         return errs + ["reads가 목록이 아님"], warns, None
@@ -256,7 +275,7 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
         errs.append("이미 %s에 기록된 단지 %d개(추가 전용): %s" % (date, len(dup), ", ".join(dup)))
     prev_main = last_values([r for r in main_rows if r["date"] < date], lambda r: r["complex_id"])
     prev_x = last_values([r for r in extra_rows if r["date"] < date], lambda r: (r["complex_id"], r["extra_key"]))
-    deals = latest_deals()
+    deals = latest_deals(series84)
     limit = nk + timedelta(minutes=10)
     for cid, r in seen.items():
         ra = r.get("read_at")
@@ -268,7 +287,7 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
                 errs.append("%s: read_at 날짜 %s ≠ 파일 날짜 %s" % (cid, m.group(1), date))
             if datetime.strptime(ra[:16], "%Y-%m-%d %H:%M") > limit:
                 errs.append("%s: read_at %s가 지금(%s KST)보다 늦음 — 실제 읽은 시각만 적기" % (cid, ra, nk.strftime("%H:%M")))
-        check_fields(cid, r, errs, warns, prev_main.get(cid), deals.get(cid), cid in accept, require_rule=(date >= RULE_FROM))
+        check_fields(cid, r, errs, warns, prev_main.get(cid), deals.get(cid), cid in accept, require_rule=(date >= RULE_FROM or not series84))
         xs = r.get("extras") or {}
         want = {x["key"] for x in tmap[cid].get("extra_reads", [])}
         for k in xs:
@@ -348,9 +367,59 @@ def append_rows(path, cols, rows, post_rule=False):
         f.write(old + buf.getvalue())
     os.replace(tmp, path)
 
+def main59(a, targets, day):
+    """59㎡대 주간 읽기: 검증(84와 같은 규칙) → data/naver_weekly59.csv 추가 → 빌드 → 게시 목록(3파일)."""
+    t59 = targets59(targets)
+    ensure_cols(CSV59, COLS)
+    main_rows = read_csv(CSV59)
+    date_early = day.get("date") if isinstance(day, dict) else None
+    if a.replace and date_early:
+        main_rows = [r for r in main_rows if r.get("date") != date_early]
+    errs, warns, seen = validate(day, t59, main_rows, [], set(a.accept_outlier), series84=False)
+    for w_ in warns:
+        print("주의:", w_)
+    if errs:
+        print("거부: %d건 — 아무것도 쓰지 않았어요." % len(errs))
+        for e in errs:
+            print("  -", e)
+        return 2
+    date = day["date"]
+    order = [t["complex_id"] for t in t59["targets"] if t["complex_id"] in seen]
+    rows = [{**{c: seen[cid].get(c) for c in COLS if c not in ("date", "complex_id", "source")}, "date": date, "complex_id": cid, "source": SOURCE}
+            for cid in order]
+    print("검증 통과(59㎡ 주간): %s · %d개 단지%s" % (date, len(rows), " (--replace)" if a.replace else ""))
+    if a.dry_run:
+        return 0
+    if a.replace:
+        write_all(CSV59, COLS, main_rows + rows)
+    else:
+        append_rows(CSV59, COLS, rows, post_rule=True)
+    arch = os.path.join(DATA, "naver_weekly59", date + ".json")
+    if os.path.abspath(a.day_json) != os.path.abspath(arch):
+        os.makedirs(os.path.dirname(arch), exist_ok=True)
+        json.dump(day, open(arch, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("추가 완료:", os.path.relpath(CSV59, HERE), "+%d" % len(rows))
+    if a.no_build:
+        return 0
+    sys.path.insert(0, HERE)
+    import update_complexes as U
+    rc = U.cmd_build(json.load(open(U.CFG, encoding="utf-8")))
+    if rc not in (0,):
+        print("빌드 실패(rc=%d) — CSV는 추가됐고 기존 complexes.html은 그대로예요." % rc); return 3
+    man = {"date": date, "push_files": [
+        {"path": "complexes.html", "box_path": os.path.join(HERE, "complexes.html")},
+        {"path": "complexes-src/data/naver_weekly59.csv", "box_path": CSV59},
+        {"path": "complexes-src/data/naver_weekly59/%s.json" % date, "box_path": arch}],
+        "commit_message": "네이버 59㎡ 주간 호가 %s (%d개 단지)" % (date, len(rows)),
+        "note": "금요일에는 84㎡ 일일 게시 목록(4개)과 합쳐 중복(complexes.html)을 빼면 6개 → push_files 2회(4+2)."}
+    json.dump(man, open(os.path.join(DATA, "naver_weekly59_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("게시 목록: data/naver_weekly59_push_manifest.json ($file 3개)")
+    return 0
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("day_json")
+    ap.add_argument("--weekly59", action="store_true", help="59㎡대 주간 읽기 파일(data/naver_weekly59/YYYY-MM-DD.json)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--accept-outlier", action="append", default=[])
@@ -361,6 +430,8 @@ def main(argv=None):
         day = json.load(open(a.day_json, encoding="utf-8"))
     except Exception as e:
         print("읽기 실패:", e); return 2
+    if a.weekly59:
+        return main59(a, targets, day)
     ensure_cols(CSV_MAIN, COLS); ensure_cols(CSV_EXTRA, XCOLS)
     main_rows, extra_rows = read_csv(CSV_MAIN), read_csv(CSV_EXTRA)
     date_early = day.get("date") if isinstance(day, dict) else None
