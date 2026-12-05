@@ -1,9 +1,9 @@
 {
- "status": "UPDATED",
- "at": "2026-12-05 16:48",
- "data_hash": "f7bb936e223b9f94",
+ "status": "NO_CHANGE",
+ "at": "2026-12-05 17:13",
+ "data_hash": "b40138c8ad3ae29b",
  "meta": {
-  "built_at": "2026-12-05 16:48",
+  "built_at": "2026-12-05 17:13",
   "asof": "2026-12-05",
   "complete_through": "2026-10",
   "lag_days": 30,
@@ -49,7 +49,7 @@
   "naver59_first_date": "2026-12-05",
   "naver59_days": 1,
   "naver59_rows": 20,
-  "naver59_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 59㎡대, 사람이 브라우저로 주 1회(금요일) 확인(매매·낮은 가격순, 실거주 가능 최저 호가)",
+  "naver59_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 59㎡대, 사람이 브라우저로 매일 확인(매매·낮은 가격순, 실거주 가능 최저 호가). 실거래는 매주.",
   "molit_from_cache": false,
   "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
   "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
