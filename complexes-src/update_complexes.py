@@ -30,6 +30,7 @@ STATUS = os.path.join(DATA, "complexes_status.json")
 NAVER_CSV = os.path.join(DATA, "naver_asks_daily.csv")          # 네이버부동산 일일 최저 호가(추가 전용, ingest_naver.py)
 NAVER_X_CSV = os.path.join(DATA, "naver_asks_daily_extra.csv")  # 참고용 다른 평형 읽기(본 시리즈와 섞지 않음)
 NAVER_TGT = os.path.join(HERE, "naver_targets.json")
+NAVER_RULE_FROM = "2026-12-05"   # 실거주 제외·이상 저가 규칙을 적용한 첫날
 TEMPLATE = os.path.join(HERE, "src", "template.html")
 FONT_SRC = os.path.join(HERE, "..", "fonts", "PretendardVariable.woff2")
 FONT_CACHE = os.path.join(HERE, "src", "font-subset.woff2")
@@ -213,10 +214,35 @@ def read_naver(known_ids):
             return []
         with open(path, encoding="utf-8-sig", newline="") as f:
             return list(csv.DictReader(f))
+    def _json(v, default):
+        v = (v or "").strip()
+        if not v:
+            return default
+        try:
+            return json.loads(v)
+        except Exception:
+            raise ValueError("naver CSV JSON 칸을 해석할 수 없음: %s" % v[:80])
     def row(r, with_note):
         o = {"d": r["date"], "at": r.get("read_at", ""), "n": _int(r.get("header_count")), "p": _int(r.get("lowest_ask_manwon")),
              "dong": (r.get("lowest_dong") or "").strip(), "ty": (r.get("lowest_type") or "").strip(), "fl": (r.get("lowest_floor") or "").strip(),
-             "k": _int(r.get("count_at_lowest")), "p2": _int(r.get("second_price_manwon"))}
+             "k": _int(r.get("count_at_lowest")), "p2": _int(r.get("second_price_manwon") or r.get("next_price_manwon")),
+             "p2dong": (r.get("second_dong") or r.get("next_dong") or "").strip(),
+             "p2ty": (r.get("second_type") or r.get("next_type") or "").strip(),
+             "p2fl": (r.get("second_floor") or r.get("next_floor") or "").strip()}
+        raw_ex = (r.get("excluded_listings") or "").strip()
+        raw_ab = (r.get("abnormal_low") or "").strip()
+        o["rule"] = bool(raw_ex or raw_ab)   # 칸이 있으면(빈 목록 []·false 포함) 규칙 적용일
+        ex = _json(raw_ex, None)
+        o["excl"] = ex if isinstance(ex, list) else []
+        ab = _json(raw_ab, None) if raw_ab not in ("false", "False") else False
+        if ab is True:
+            ab = {"flag": True, "price_manwon": o["p"], "dong": o["dong"], "ty": o["ty"], "fl": o["fl"]}
+        if isinstance(ab, dict) and ab.get("flag"):
+            o["abn"] = {"flag": True, "p": ab.get("price_manwon") or o["p"], "dong": (ab.get("dong") or o["dong"] or "").strip(),
+                        "ty": (ab.get("type") or o["ty"] or "").strip(), "fl": (ab.get("floor") or o["fl"] or "").strip(),
+                        "note": (ab.get("note") or "").strip()}
+        else:
+            o["abn"] = None
         if with_note:
             o["note"] = (r.get("notes") or "").strip()
         return o
@@ -231,6 +257,12 @@ def read_naver(known_ids):
         seen.add((r["date"], cid))
         main.setdefault(cid, []).append(r)
     out = {cid: [row(r, i == len(L) - 1) for i, r in enumerate(L)] for cid, L in main.items()}
+    for L in out.values():
+        prev = None
+        for o in L:
+            moved = prev is not None and o.get("p") != prev.get("p")
+            o["basis"] = bool(moved and o.get("rule") and o["d"] >= NAVER_RULE_FROM and prev["d"] < NAVER_RULE_FROM)
+            prev = o
     tg = {t["complex_id"]: t for t in json.load(open(NAVER_TGT, encoding="utf-8"))["targets"]} if os.path.exists(NAVER_TGT) else {}
     for r in sorted(rows(NAVER_X_CSV), key=lambda r: (r["date"], r["complex_id"])):
         cid, k = r["complex_id"], r["extra_key"]
@@ -352,7 +384,8 @@ def build_data(cfg):
             "naver_last_date": max((r["d"] for r in nall), default=None),
             "naver_first_date": min((r["d"] for r in nall), default=None),
             "naver_days": len({r["d"] for r in nall}), "naver_rows": len(nall),
-            "naver_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 사람이 브라우저로 확인(매매·해당 평형·낮은 가격순)",
+            "naver_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 사람이 브라우저로 확인(매매·해당 평형·낮은 가격순, 2026-12-05부터 실거주 가능 최저 호가)",
+            "naver_rule_from": NAVER_RULE_FROM,
             "molit_from_cache": bool(cache),
             "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
             "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
@@ -373,6 +406,10 @@ def validate(data):
         assert nd == sorted(nd) and len(nd) == len(set(nd)), c["id"]
         for a in c.get("naver", []):
             assert a["p"] is None or 30000 <= a["p"] <= 3000000, (c["id"], a)
+            for e in a.get("excl") or []:
+                assert 30000 <= e.get("price_manwon", e.get("p", 0)) <= 3000000, (c["id"], e)
+            if a.get("p2") is not None:
+                assert 30000 <= a["p2"] <= 3000000 and (a["p"] is None or a["p2"] >= a["p"]), (c["id"], a)
 
 def embed_font(text):
     try:
@@ -397,7 +434,9 @@ def render_html(data):
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     names = json.dumps([[c["name"], c["label"], c["region"], c["gu"], c["note"], c["area_note"]] +
                         [a.get("note", "") + a.get("floor", "") for a in c["asking"]] +
-                        [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "") for a in c.get("naver", [])] +
+                        [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "")
+                         + "".join((e.get("reason") or "") + (e.get("dong") or "") + (e.get("type") or "") for e in (a.get("excl") or []))
+                         + ((a.get("abn") or {}).get("note") or "") for a in c.get("naver", [])] +
                         [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") for x in c.get("naver_extra", {}).values()]
                         for c in data["complexes"]], ensure_ascii=False)
     font = embed_font(tpl + names)

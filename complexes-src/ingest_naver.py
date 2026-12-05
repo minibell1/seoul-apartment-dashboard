@@ -3,7 +3,7 @@
 
   python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json            # 검증 → 추가 → 빌드
   python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json --dry-run  # 검증만
-  옵션: --no-build, --accept-outlier <complex_id>(사람이 화면을 다시 확인한 뒤에만, 여러 번 가능)
+  옵션: --no-build, --replace(같은 날짜 재확인), --accept-outlier <complex_id>(사람이 화면을 다시 확인한 뒤에만, 여러 번 가능)
 
 검증(하나라도 실패하면 아무것도 쓰지 않음, 종료 코드 2):
   - naver_targets.json의 27개 단지가 빠짐없이·중복 없이 있음
@@ -12,6 +12,9 @@
   - 가격은 만원 정수, 3억~300억(30000~3000000). 억 단위로 적은 듯하면 안내
   - 10배 오류 방지: 직전 기록 대비 1/3배 미만·3배 초과면 거부, 최근 실거래 대비도 같은 기준
   - second_price ≥ lowest, count_at_lowest 1 이상·header_count 이하, 매물 0건이면 가격 null
+  - 2026-12-05부터: excluded_listings(목록, 없으면 []), abnormal_low(false 또는 객체) 필수.
+    실거주 가능 최저가만 가격 칸에 넣고, 세안고 등은 excluded_listings에 적음.
+  - 같은 날짜를 다시 넣을 때는 --replace (기존 그 날짜 행을 지우고 이 파일로 교체)
 """
 import argparse, csv, io, json, os, re, sys
 from datetime import datetime, timedelta, timezone
@@ -24,11 +27,17 @@ CSV_EXTRA = os.path.join(DATA, "naver_asks_daily_extra.csv")
 DEALS_JSON = os.path.join(DATA, "complexes_data.json")
 SOURCE = "네이버부동산(fin.land)"
 COLS = ["date", "complex_id", "header_count", "lowest_ask_manwon", "lowest_dong", "lowest_type", "lowest_floor",
-        "count_at_lowest", "second_price_manwon", "source", "read_at", "notes"]
+        "count_at_lowest", "second_price_manwon", "second_dong", "second_type", "second_floor",
+        "excluded_listings", "abnormal_low", "source", "read_at", "notes"]
 XCOLS = ["date", "complex_id", "extra_key", "header_count", "lowest_ask_manwon", "lowest_dong", "lowest_type", "lowest_floor",
-         "count_at_lowest", "second_price_manwon", "source", "read_at", "notes"]
+         "count_at_lowest", "second_price_manwon", "second_dong", "second_type", "second_floor",
+         "excluded_listings", "abnormal_low", "source", "read_at", "notes"]
 PMIN, PMAX = 30000, 3000000      # 3억 ~ 300억(만원)
 RATIO = 3.0                       # 직전 값·최근 실거래 대비 이 배수 밖이면 단위 오류 의심
+RULE_FROM = "2026-12-05"          # 실거주 제외·이상 저가 규칙을 적용한 첫날
+NEXT_ALIAS = (("next_price_manwon", "second_price_manwon"), ("next_dong", "second_dong"),
+              ("next_type", "second_type"), ("next_floor", "second_floor"))
+EXCL_KEYS = ("price_manwon", "dong", "type", "floor", "reason")
 KST = timezone(timedelta(hours=9))
 
 def now_kst():
@@ -60,29 +69,119 @@ def latest_deals():
 def eok(m):
     return "%s억" % (("%.2f" % (m / 10000)).rstrip("0").rstrip("."))
 
-def check_fields(tag, r, errs, warns, prev, deal, accept):
+def apply_aliases(tag, r, errs):
+    for a, b in NEXT_ALIAS:
+        if a in r and r[a] is not None:
+            if r.get(b) is not None and r[a] != r[b]:
+                errs.append("%s: %s와 %s 값이 다름(%r vs %r)" % (tag, a, b, r[a], r[b]))
+            else:
+                r[b] = r[a]
+
+def check_price(tag, label, p, errs):
+    if not isinstance(p, int) or isinstance(p, bool):
+        errs.append("%s: %s이 만원 정수가 아님(%r)" % (tag, label, p)); return False
+    if not (PMIN <= p <= PMAX):
+        hint = " — 억 단위로 적은 듯(만원으로: 45억=450000)" if 3 <= p <= 300 else (" — 원 단위로 적은 듯" if p > PMAX * 1000 else "")
+        errs.append("%s: %s %d만원이 범위(3억~300억) 밖%s" % (tag, label, p, hint)); return False
+    return True
+
+def check_excluded(tag, r, hc, errs, warns=None):
+    ex = r.get("excluded_listings", None)
+    if ex is None:
+        return None
+    if not isinstance(ex, list):
+        errs.append("%s: excluded_listings는 목록이어야 함(%r)" % (tag, type(ex).__name__)); return None
+    if hc is not None and len(ex) > hc:
+        # 머리글 매물 수는 묶음 카드 1건. 제외 목록은 그룹 안 개별 중개 매물을 적기도 하므로 경고만.
+        (warns if warns is not None else errs).append(
+            "%s: 제외 %d건이 매물 수(%s)보다 많음 — 묶음 안 개별 매물을 센 경우일 수 있음" % (tag, len(ex), hc)
+        )
+    for i, x in enumerate(ex, 1):
+        xt = "%s 제외%d" % (tag, i)
+        if not isinstance(x, dict):
+            errs.append("%s: 객체가 아님" % xt); continue
+        if not check_price(xt, "price_manwon", x.get("price_manwon"), errs):
+            continue
+        if not isinstance(x.get("reason"), str) or not x["reason"].strip():
+            errs.append("%s: reason(제외 사유)이 없음" % xt)
+        for f in ("dong", "type", "floor"):
+            if x.get(f) is not None and not isinstance(x.get(f), str):
+                errs.append("%s: %s는 문자열" % (xt, f))
+    return ex
+
+def check_abnormal(tag, r, p, p2, errs, warns):
+    v = r.get("abnormal_low", None)
+    if v is None:
+        return None
+    if v is False:
+        r["abnormal_low"] = False
+        return False
+    if v is True:
+        v = {"flag": True}
+    if not isinstance(v, dict) or v.get("flag") not in (True, False):
+        errs.append("%s: abnormal_low는 false 또는 {flag:bool, ...} 여야 함" % tag); return None
+    if not v["flag"]:
+        r["abnormal_low"] = False
+        return False
+    if p is None or p2 is None:
+        errs.append("%s: 이상 저가(abnormal_low)는 실거주 가능 최저가와 다음 가격이 있을 때만 표시" % tag)
+        return v
+    if v.get("price_manwon") is None:
+        v["price_manwon"] = p
+    elif v.get("price_manwon") != p:
+        errs.append("%s: abnormal_low.price_manwon(%r)이 실거주 가능 최저가(%r)와 다름" % (tag, v.get("price_manwon"), p))
+    for src, dst in (("lowest_dong", "dong"), ("lowest_type", "type"), ("lowest_floor", "floor")):
+        if v.get(dst) is None and r.get(src):
+            v[dst] = r.get(src)
+    if not v.get("note"):
+        v["note"] = "다음 호가보다 약 5% 이상 낮으나 사유 미기재"
+    if p2 and p and p2 > 0 and (p2 - p) / p2 < 0.04:
+        warns.append("%s: 이상 저가로 표시됐으나 다음 가격과의 차이가 약 4%% 미만(%s→%s) — 화면 재확인" % (tag, eok(p), eok(p2)))
+    r["abnormal_low"] = v
+    return v
+
+def check_fields(tag, r, errs, warns, prev, deal, accept, require_rule=False):
+    apply_aliases(tag, r, errs)
     hc = r.get("header_count")
     if not isinstance(hc, int) or isinstance(hc, bool) or hc < 0:
         errs.append("%s: header_count가 0 이상 정수가 아님(%r)" % (tag, hc)); return
     p = r.get("lowest_ask_manwon"); p2 = r.get("second_price_manwon"); k = r.get("count_at_lowest")
+    if require_rule:
+        if "excluded_listings" not in r or r.get("excluded_listings") is None:
+            errs.append("%s: 2026-12-05부터 excluded_listings 목록이 필요함(없으면 [])" % tag)
+        if "abnormal_low" not in r or r.get("abnormal_low") is None:
+            errs.append("%s: 2026-12-05부터 abnormal_low가 필요함(해당 없으면 false)" % tag)
+    ex = check_excluded(tag, r, hc, errs, warns)
+    if require_rule and ex is None and "excluded_listings" in r and r.get("excluded_listings") is not None:
+        pass
     if hc == 0:
         if p is not None:
             errs.append("%s: 매물 0건인데 최저가 %r" % (tag, p))
+        if ex:
+            errs.append("%s: 매물 0건인데 제외 목록이 있음" % tag)
+        check_abnormal(tag, r, p, p2, errs, warns)
         return
-    if not isinstance(p, int) or isinstance(p, bool):
-        errs.append("%s: lowest_ask_manwon이 만원 정수가 아님(%r)" % (tag, p)); return
-    if not (PMIN <= p <= PMAX):
-        hint = " — 억 단위로 적은 듯(만원으로: 45억=450000)" if 3 <= p <= 300 else (" — 원 단위로 적은 듯" if p > PMAX * 1000 else "")
-        errs.append("%s: 최저가 %d만원이 범위(3억~300억) 밖%s" % (tag, p, hint)); return
+    if p is None:
+        if not ex:
+            errs.append("%s: 최저가가 없는데 제외 목록도 없음(실거주 가능 매물이 0건이면 제외 카드를 모두 적기)" % tag)
+        check_abnormal(tag, r, p, p2, errs, warns)
+        return
+    if not check_price(tag, "lowest_ask_manwon", p, errs):
+        return
     if p2 is not None and (not isinstance(p2, int) or p2 < p):
         errs.append("%s: second_price_manwon(%r)이 최저가보다 작거나 정수가 아님" % (tag, p2))
     if p2 is not None and isinstance(p2, int) and p2 > p * RATIO:
         errs.append("%s: 두 번째 가격 %d이 최저가의 %.0f배 초과(단위 확인)" % (tag, p2, RATIO))
     if not isinstance(k, int) or k < 1 or k > hc:
         errs.append("%s: count_at_lowest(%r)는 1~header_count(%d) 정수여야 함" % (tag, k, hc))
-    for f in ("lowest_dong", "lowest_type", "lowest_floor"):
+    if ex is not None and isinstance(k, int) and k + len(ex) > hc:
+        warns.append("%s: 최저가 매물 %d + 제외 %d가 매물 수(%d)보다 많음 — 묶음 안 개별 매물을 센 경우일 수 있음" % (tag, k, len(ex), hc))
+    for f in ("lowest_dong", "lowest_type", "lowest_floor", "second_dong", "second_type", "second_floor"):
         if r.get(f) is not None and not isinstance(r.get(f), str):
             errs.append("%s: %s는 문자열" % (tag, f))
+    if p2 is not None and require_rule and not (r.get("second_dong") or r.get("second_type") or r.get("second_floor")):
+        warns.append("%s: 다음 가격(second_price)의 동·타입·층이 없음" % tag)
+    check_abnormal(tag, r, p, p2, errs, warns)
     ok = accept
     for what, ref in (("직전 기록", prev), ("최근 실거래", deal)):
         if not ref:
@@ -110,6 +209,16 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
     if not isinstance(reads, list):
         return errs + ["reads가 목록이 아님"], warns, None
     tmap = {t["complex_id"]: t for t in targets["targets"]}
+    def is_pending(t):
+        return bool(t.get("naver_pending") and not (t.get("filtered_url") or t.get("naver_id")))
+    def is_required(t):
+        if is_pending(t):
+            return False
+        rf = t.get("required_from")
+        return not (isinstance(rf, str) and date < rf)
+    required = {c for c, t in tmap.items() if is_required(t)}
+    pending = {c for c, t in tmap.items() if is_pending(t)}
+    not_yet = {c for c, t in tmap.items() if not is_pending(t) and not is_required(t)}
     seen = {}
     for i, r in enumerate(reads):
         cid = r.get("complex_id") if isinstance(r, dict) else None
@@ -118,9 +227,15 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
         if cid in seen:
             errs.append("%s: 같은 파일에 두 번" % cid); continue
         seen[cid] = r
-    miss = [c for c in tmap if c not in seen]
+    miss = [c for c in required if c not in seen]
     if miss:
-        errs.append("%d개 단지 누락(%d/%d): %s" % (len(miss), len(seen), len(tmap), ", ".join(miss)))
+        errs.append("%d개 단지 누락(%d/%d): %s" % (len(miss), len(seen), len(required), ", ".join(miss)))
+    skip_p = [c for c in pending if c not in seen]
+    if skip_p:
+        warns.append("네이버 id·URL이 아직 없는 단지 %d개는 이번 파일에 없어 건너뜀: %s (재확인 때 채우면 필수)" % (len(skip_p), ", ".join(skip_p)))
+    skip_n = [c for c in not_yet if c not in seen]
+    if skip_n:
+        warns.append("required_from 이전이라 이번 날짜에 없어도 되는 단지 %d개: %s" % (len(skip_n), ", ".join(skip_n)))
     have = {(r["date"], r["complex_id"]) for r in main_rows}
     dup = [c for c in seen if (date, c) in have]
     if dup:
@@ -139,7 +254,7 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
                 errs.append("%s: read_at 날짜 %s ≠ 파일 날짜 %s" % (cid, m.group(1), date))
             if datetime.strptime(ra[:16], "%Y-%m-%d %H:%M") > limit:
                 errs.append("%s: read_at %s가 지금(%s KST)보다 늦음 — 실제 읽은 시각만 적기" % (cid, ra, nk.strftime("%H:%M")))
-        check_fields(cid, r, errs, warns, prev_main.get(cid), deals.get(cid), cid in accept)
+        check_fields(cid, r, errs, warns, prev_main.get(cid), deals.get(cid), cid in accept, require_rule=(date >= RULE_FROM))
         xs = r.get("extras") or {}
         want = {x["key"] for x in tmap[cid].get("extra_reads", [])}
         for k in xs:
@@ -150,13 +265,59 @@ def validate(day, targets, main_rows, extra_rows, accept=()):
                 warns.append("%s: 참고 읽기 %s 없음(본 시리즈는 반영)" % (cid, k))
         for k, x in xs.items():
             if k in want:
-                check_fields("%s/%s" % (cid, k), x, errs, warns, prev_x.get((cid, k)), None, cid in accept)
+                check_fields("%s/%s" % (cid, k), x, errs, warns, prev_x.get((cid, k)), None, cid in accept, require_rule=(date >= RULE_FROM))
     return errs, warns, seen
 
 def fmt(v):
     return "" if v is None else str(v)
 
-def append_rows(path, cols, rows):
+def pack_value(col, v, post_rule):
+    if col == "excluded_listings":
+        if v is None or v == "":
+            return "[]" if post_rule else ""
+        if isinstance(v, str):
+            return v
+        return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    if col == "abnormal_low":
+        if v is None or v == "":
+            return "false" if post_rule else ""
+        if isinstance(v, str):
+            return v
+        if v is False:
+            return "false"
+        if v is True:
+            return json.dumps({"flag": True}, ensure_ascii=False, separators=(",", ":"))
+        return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    return fmt(v)
+
+def ensure_cols(path, cols):
+    if not os.path.exists(path):
+        return
+    rows = read_csv(path)
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        header = next(csv.reader(f), [])
+    if header == cols:
+        return
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, "") for c in cols})
+    os.replace(tmp, path)
+
+def write_all(path, cols, rows, post_rule_dates=()):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(cols)
+        for r in rows:
+            post = r.get("date", "") >= RULE_FROM or r.get("date", "") in post_rule_dates
+            w.writerow([pack_value(c, r.get(c), post) if c in ("excluded_listings", "abnormal_low") else fmt(r.get(c)) for c in cols])
+    os.replace(tmp, path)
+
+def append_rows(path, cols, rows, post_rule=False):
+    ensure_cols(path, cols)
     old = ""
     if os.path.exists(path):
         old = open(path, encoding="utf-8-sig", newline="").read()
@@ -165,7 +326,7 @@ def append_rows(path, cols, rows):
     if not old.strip():
         w.writerow(cols)
     for r in rows:
-        w.writerow([fmt(r.get(c)) for c in cols])
+        w.writerow([pack_value(c, r.get(c), post_rule) if c in ("excluded_listings", "abnormal_low") else fmt(r.get(c)) for c in cols])
     if old and not old.endswith("\n"):
         old += "\n"
     tmp = path + ".tmp"
@@ -179,13 +340,19 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--accept-outlier", action="append", default=[])
+    ap.add_argument("--replace", action="store_true", help="같은 날짜 행이 있으면 지우고 이 파일로 교체(재확인용)")
     a = ap.parse_args(argv)
     targets = json.load(open(TARGETS, encoding="utf-8"))
     try:
         day = json.load(open(a.day_json, encoding="utf-8"))
     except Exception as e:
         print("읽기 실패:", e); return 2
+    ensure_cols(CSV_MAIN, COLS); ensure_cols(CSV_EXTRA, XCOLS)
     main_rows, extra_rows = read_csv(CSV_MAIN), read_csv(CSV_EXTRA)
+    date_early = day.get("date") if isinstance(day, dict) else None
+    if a.replace and date_early:
+        main_rows = [r for r in main_rows if r.get("date") != date_early]
+        extra_rows = [r for r in extra_rows if r.get("date") != date_early]
     errs, warns, seen = validate(day, targets, main_rows, extra_rows, set(a.accept_outlier))
     for w_ in warns:
         print("주의:", w_)
@@ -195,7 +362,7 @@ def main(argv=None):
             print("  -", e)
         return 2
     date = day["date"]
-    order = [t["complex_id"] for t in targets["targets"]]
+    order = [t["complex_id"] for t in targets["targets"] if t["complex_id"] in seen]
     rows, xrows = [], []
     for cid in order:
         r = seen[cid]
@@ -203,12 +370,18 @@ def main(argv=None):
         for k, x in (r.get("extras") or {}).items():
             xrows.append({**{c: x.get(c) for c in XCOLS if c not in ("date", "complex_id", "extra_key", "source")},
                           "date": date, "complex_id": cid, "extra_key": k, "source": SOURCE, "read_at": x.get("read_at") or r.get("read_at")})
-    print("검증 통과: %s · %d개 단지 · 참고 읽기 %d건" % (date, len(rows), len(xrows)))
+    print("검증 통과: %s · %d개 단지 · 참고 읽기 %d건%s" % (date, len(rows), len(xrows), " (--replace)" if a.replace else ""))
     if a.dry_run:
         return 0
-    append_rows(CSV_MAIN, COLS, rows)
-    if xrows:
-        append_rows(CSV_EXTRA, XCOLS, xrows)
+    post = date >= RULE_FROM
+    if a.replace:
+        write_all(CSV_MAIN, COLS, main_rows + rows)
+        # extras: keep other dates, replace this date
+        write_all(CSV_EXTRA, XCOLS, extra_rows + xrows)
+    else:
+        append_rows(CSV_MAIN, COLS, rows, post_rule=post)
+        if xrows:
+            append_rows(CSV_EXTRA, XCOLS, xrows, post_rule=post)
     arch = os.path.join(DATA, "naver_daily", date + ".json")
     if os.path.abspath(a.day_json) != os.path.abspath(arch):
         os.makedirs(os.path.dirname(arch), exist_ok=True)
@@ -226,7 +399,7 @@ def main(argv=None):
         {"path": "complexes-src/data/naver_asks_daily.csv", "box_path": CSV_MAIN},
         {"path": "complexes-src/data/naver_asks_daily_extra.csv", "box_path": CSV_EXTRA},
         {"path": "complexes-src/data/naver_daily/%s.json" % date, "box_path": arch}],
-        "commit_message": "네이버 호가 %s (27개 단지)" % date}
+        "commit_message": "네이버 호가 %s (%d개 단지)" % (date, len(rows))}
     json.dump(man, open(os.path.join(DATA, "naver_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("게시 목록: data/naver_push_manifest.json (push_files 1회, $file 4개)")
     return 0
