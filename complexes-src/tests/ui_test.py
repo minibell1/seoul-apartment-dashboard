@@ -72,6 +72,20 @@ async def run():
             ck("1일차: 전일 대비 대신 '2일째부터'", "2일째부터" in em)
         if NV.get("dc_eunma") and (NV["dc_eunma"][-1].get("excl") or NV["dc_eunma"][-1].get("abn")):
             ck("은마 요약: 세안고 제외·이상 저가 표시", "세안고" in em and "제외" in em and "이상 저가" in em, em[:120])
+        # 세끼고도 요약에서 세안고로 묶이는지(픽스처 은마 제외 사유에 세끼고)
+        if NV.get("dc_eunma") and any("세끼고" in str((x or {}).get("reason") or "") for x in (NV["dc_eunma"][-1].get("excl") or [])):
+            ck("세끼고는 제외 요약에서 세안고로 표시", "세안고" in em and "세끼고" not in em, em[:120])
+        def sgn_m(m):
+            v=round(abs(m)/10000, 2); return ("+" if m>0 else "−")+("%g"%v)+"억"
+        for cid, label in (("apgu_hd101314","현대"),("dc_eunma","은마"),("js_foreon","포레온"),("dj_nobility","노빌리티"),("bp_onebailey","원베일리"),("yd_sibum","시범")):
+            L=NV.get(cid) or []
+            if len(L)<2 or L[-1].get("p") is None or L[-2].get("p") is None or L[-1]["p"]==L[-2]["p"]:
+                continue
+            tx=await pg.locator('#sum tbody tr[data-id="%s"]'%cid).text_content(); ch=L[-1]["p"]-L[-2]["p"]
+            if L[-1].get("basis"):
+                ck(label+" : 제외가 최저에 영향을 주면 기준 변경", "기준 변경" in tx, tx[:120])
+            else:
+                ck(label+" : 제외가 최저를 바꾸지 않으면 실제 등락", "기준 변경" not in tx and sgn_m(ch) in tx, tx[:120])
         await pg.click('#sum th[data-k="order"]')
         await pg.click('#sum tbody tr[data-id="bp_onebailey"]'); await pg.wait_for_timeout(150)
         ck("행 클릭 → 상세 전환", (await pg.text_content("#cxname")) == "래미안원베일리")
