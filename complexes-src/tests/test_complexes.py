@@ -59,10 +59,10 @@ for r in _xr:
     b=dict(r); b["date"]="2026-12-05"; b["read_at"]="2026-12-05 15:00 KST"; b["excluded_listings"]="[]"; b["abnormal_low"]="false"; _xout.append(b)
 with open(U.NAVER_X_CSV, "w", encoding="utf-8", newline="") as f:
     w=_csv.DictWriter(f, fieldnames=_xcols, extrasaction="ignore"); w.writeheader(); w.writerows(_xout)
-U.NAVER59_CSV = os.path.join(U.DATA, "naver_weekly59.csv")
+U.NAVER59_CSV = os.path.join(U.DATA, "naver_asks_daily59.csv")
 _w59 = {c: "" for c in _cols}
 _w59.update({"date": "2026-12-05", "complex_id": "bp_onebailey", "header_count": "4", "lowest_ask_manwon": "300000", "lowest_dong": "109", "lowest_type": "80㎡ (전용59.96)", "lowest_floor": "중/20층",
-             "count_at_lowest": "1", "second_price_manwon": "305000", "excluded_listings": "[]", "abnormal_low": "false", "source": "네이버부동산(fin.land)", "read_at": "2026-12-05 16:30 KST", "notes": "테스트용 59 주간"})
+             "count_at_lowest": "1", "second_price_manwon": "305000", "excluded_listings": "[]", "abnormal_low": "false", "source": "네이버부동산(fin.land)", "read_at": "2026-12-05 16:30 KST", "notes": "테스트용 59 일일"})
 with open(U.NAVER59_CSV, "w", encoding="utf-8", newline="") as f:
     w = _csv.DictWriter(f, fieldnames=_cols, extrasaction="ignore"); w.writeheader(); w.writerow(_w59)
 cfg = json.load(open(U.CFG, encoding="utf-8"))
@@ -186,7 +186,8 @@ check("원베일리 84 시리즈는 59 거래와 섞이지 않음", len(ob["deal
 check("59 해제 거래(999000)는 월 중위·통계에서 제외", all(m[1] < 999000 for m in so["monthly"]) and so["stats"]["last"]=="2026-10-02")
 check("한가람 s59: 59.88 1건", C["ys_hangaram"]["s59"] and len(C["ys_hangaram"]["s59"]["deals"])==1 and C["ys_hangaram"]["s59"]["sizes"]==[[59.88, 1]])
 check("59 거래 없는 단지(은마·강촌)는 s59 없음", C["dc_eunma"].get("s59") is None and C["ys_gangchon"].get("s59") is None)
-check("59 주간 호가: 원베일리 s59.naver 1행·메타 59 기준일", so["naver"] and so["naver"][-1]["p"]==300000 and D["meta"]["naver59_last_date"]=="2026-12-05" and D["meta"]["naver59_rows"]==1)
+check("59 일일 호가: 원베일리 s59.naver 1행·메타 59 기준일", so["naver"] and so["naver"][-1]["p"]==300000 and D["meta"]["naver59_last_date"]=="2026-12-05" and D["meta"]["naver59_rows"]==1)
+check("59 호가 출처는 매일·실거래는 매주", "매일" in D["meta"]["naver59_source"] and "매주" in D["meta"]["naver59_source"] and "주 1회" not in D["meta"]["naver59_source"])
 check("59 호가가 84 호가·meta.naver_days를 바꾸지 않음", all(r["d"] != "2026-12-05" or r["p"] != 300000 for r in ob["naver"]) and D["meta"]["naver_last_date"]=="2026-12-05")
 check("메모는 최신 행에만 포함(용량)", all((len(v)==1 or "note" not in v[0]) and "note" in v[-1] for v in N.values() if v))
 before = open(U.OUT_HTML, encoding="utf-8").read()

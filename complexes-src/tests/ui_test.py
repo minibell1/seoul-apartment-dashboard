@@ -246,9 +246,9 @@ async def run():
         cnt0 = [await pg.locator(f'#sum tbody tr[data-id="{c["id"]}"]').count() for c in N59]
         ck("59 보기: 없는 단지는 표에 없음", sum(cnt0) == 0, cnt0)
         st = await pg.text_content("#stamps")
-        ck("59 보기: 주간 호가 스탬프", "59㎡ 호가 기준(주간)" in st, st[-60:])
+        ck("59 보기: 일일 호가 스탬프", "네이버 59㎡ 호가 기준: " in st and "주간" not in st, st[-80:])
         hd = await pg.text_content("#sum thead")
-        ck("59 보기: '직전 읽기 대비' 열", "직전 읽기 대비" in hd and "전일 대비" not in hd, hd[:90])
+        ck("59 보기: '전일 대비' 열", "전일 대비" in hd and "직전 읽기 대비" not in hd, hd[:90])
         ck("59 보기: URL ?view=59 유지", "view=59" in await pg.evaluate("location.search"))
         sel = await pg.evaluate("window.__cx.S.sel"); c0 = [c for c in S59 if c["id"] == sel]
         ck("59 보기: 선택 단지가 59 있는 단지", len(c0) == 1, sel)
@@ -267,6 +267,13 @@ async def run():
         await pg2.goto("file://" + HTML + "?view=59"); await pg2.wait_for_timeout(400)
         ck("?view=59 로 바로 59 보기", await pg2.evaluate("window.__cx.view()") == "59" and await pg2.locator("#sum tbody tr").count() == len(vis59))
         await pg2.close()
+        ck("갭투 추천은 갭투자로 분류(세안고에 묶지 않음)", await pg.evaluate("window.__cx.exclKind('갭투 추천 매물')")=="갭투자" and await pg.evaluate("window.__cx.exclKind('전세안고(6억)')")=="세안고" and await pg.evaluate("window.__cx.exclKind('세끼고')")=="세안고")
+        etxt = await pg.evaluate("window.__cx.exclTxt({excl:[{reason:'전세안고(6억 전세안고 매수)',price_manwon:220000},{reason:'전세안고 28년4월(6억)',price_manwon:220000},{reason:'6억 전세 중(임차 승계)',price_manwon:220000},{reason:'갭투 추천 매물',price_manwon:225000}]})")
+        ck("제외 표시는 사유별로 건수를 보여 줌(세안고 등 으로 묶지 않음)", "갭투자 1건" in etxt and "세안고 3건" in etxt and "등" not in etxt, etxt)
+        if any(c["id"]=="ys_hangaram" for c in S59) and any((c.get("s59") or {}).get("naver") for c in DATA["complexes"] if c["id"]=="ys_hangaram"):
+            await pg.evaluate("window.__cx.setView('59')"); await pg.evaluate("window.__cx.select('ys_hangaram')"); await pg.wait_for_timeout(200)
+            body59 = (await pg.text_content("#sum tbody")) + (await pg.text_content("#kpis") or "") + (await pg.text_content("#detail") or "")
+            ck("한가람 59 제외 안내에 갭투자", "갭투자" in body59, body59[body59.find("갭"):body59.find("갭")+40] if "갭" in body59 else body59[:80])
         ck("리뷰 반영 후에도 콘솔 오류 없음", not errs, errs[:2])
         await ctx.close()
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)

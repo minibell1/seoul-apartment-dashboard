@@ -55,7 +55,7 @@ n_pend=sum(1 for t in T["targets"] if t.get("naver_pending") and not (t.get("fil
 n_from=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-05")
 n_from6=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-06")
 check("대상 31개 단지 · URL 31(한가람 867·강촌 761 포함) · pending 없음 · 흑석·사당은 12-05부터, 한가람·강촌은 12-06부터 필수", len(T["targets"])==31 and n_ready==31 and n_pend==0 and n_from==2 and n_from6==2 and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("ys_hangaram","ys_gangchon")}=={"ys_hangaram":"867","ys_gangchon":"761"} and bool(T.get("recipe")) and "excluded_listings" in str(T.get("daily_output")))
-check("59 설정: has59 20개, recipe_59·weekly59_output·ingest59 있음", sum(1 for t in T["targets"] if t.get("has59"))==20 and bool(T.get("recipe_59")) and "naver_weekly59" in str(T.get("weekly59_output")) and "--weekly59" in str(T.get("ingest59")))
+check("59 설정: has59 20개, recipe_59·daily59_output·ingest59 있음", sum(1 for t in T["targets"] if t.get("has59"))==20 and bool(T.get("recipe_59")) and "naver_daily59" in str(T.get("daily59_output")) and "--daily59" in str(T.get("ingest59")) and T.get("weekly59_output",{}).get("alias_of")=="daily59_output")
 # 1) 정상 시드
 check("정상 시드 → 통과(rc 0)", run(seed, "a.json") == 0)
 R = rows(I.CSV_MAIN)
@@ -166,7 +166,7 @@ check("경계 바로 아래(5% 미만)는 이상 저가 아님", I.is_abnormal_g
 check("5%보다 더 낮으면 이상 저가(35억 vs 37억)", I.is_abnormal_gap(350000, 370000) is True)
 check("같은 가격·더 높은 최저·잘못된 값은 이상 저가 아님", I.is_abnormal_gap(370000, 370000) is False and I.is_abnormal_gap(380000, 370000) is False and I.is_abnormal_gap(None, 370000) is False)
 
-# ---- 59㎡ 주간 읽기(--weekly59) ----
+# ---- 59㎡ 일일 호가(--daily59; --weekly59는 같은 동작) ----
 I.CSV59 = os.path.join(tmp, "naver_weekly59.csv")
 DJ = json.load(open(I.DEALS_JSON, encoding="utf-8"))
 C59 = [c for c in DJ["complexes"] if c.get("s59")]
@@ -191,9 +191,13 @@ s84 = snap()
 check("59 대상 20개 · 모두 URL 있음(pending 없음)", len(I.targets59(T)["targets"])==20 and all(t.get("filtered_url") and not t.get("naver_pending") for t in I.targets59(T)["targets"]))
 rc = I.main([write(day59(), "w59a.json"), "--weekly59", "--no-build", "--dry-run"])
 check("59 dry-run → 통과·쓰기 없음", rc == 0 and not os.path.exists(I.CSV59))
+rc = I.main([write(day59(), "w59a2.json"), "--daily59", "--no-build", "--dry-run"])
+check("59 --daily59 dry-run도 통과", rc == 0 and not os.path.exists(I.CSV59))
 rc = I.main([write(day59(), "w59b.json"), "--weekly59", "--no-build"])
 R59 = rows(I.CSV59)
-check("59 주간 읽기 정상 → CSV59 3행·84 CSV는 그대로", rc == 0 and len(R59) == 3 and snap() == s84 and list(R59[0].keys()) == I.COLS, len(R59))
+check("59 일일 호가 정상(--weekly59 호환) → CSV59 3행·84 CSV는 그대로", rc == 0 and len(R59) == 3 and snap() == s84 and list(R59[0].keys()) == I.COLS, len(R59))
+prod_arch=os.path.join(ROOT,"data","naver_daily59","2026-12-05.json")
+check("테스트 쓰기가 저장소 59 원본을 덮지 않음", os.path.getsize(prod_arch)>10000)
 check("59 CSV: 규칙 적용 칸(제외 [] · 이상 저가 false)", all(r["excluded_listings"] == "[]" and r["abnormal_low"] == "false" for r in R59))
 check("59 같은 날짜 다시 → 거부·쓰기 없음", I.main([write(day59(), "w59c.json"), "--weekly59", "--no-build"]) == 2 and rows(I.CSV59) == R59)
 check("59 --replace 로 재확인 통과", I.main([write(day59(), "w59d.json"), "--weekly59", "--no-build", "--replace"]) == 0 and len(rows(I.CSV59)) == 3)
@@ -224,6 +228,16 @@ check("apply: 한가람 84·59 URL 반영 → pending 해제", not e and th["fil
 # 이미 있는 84 URL은 덮어쓰지 않음
 TT3 = copy.deepcopy(T); old84 = [t for t in TT3["targets"] if t["complex_id"]=="dc_eunma"][0]["filtered_url"]
 e, lg, _w = A.apply([{"complex_id": "dc_eunma", "naver_id": "236", "filtered_url": GOOD, "types": ["x"]}], TT3)
+# md_7·상도파크자이 59 URL 정렬 토큰
+t7=[t for t in T["targets"] if t["complex_id"]=="md_7"][0]
+tp=[t for t in T["targets"] if t["complex_id"]=="dj_parkxi"][0]
+from lzstring import LZString
+import urllib.parse
+def layer_raw(u):
+    tok=urllib.parse.parse_qs(urllib.parse.urlparse(u).query)["layer"][0]
+    return LZString().decompressFromEncodedURIComponent(tok)
+check("md_7 59 URL 정렬은 PRICE_ASC", "PRICE_ASC" in (layer_raw(t7["filtered_url_59"]) or "") and "PRmplCE" not in (layer_raw(t7["filtered_url_59"]) or ""))
+check("dj_parkxi 59 URL에 PRICE_ASC가 들어 있음", "PRICE_ASC" in (layer_raw(tp["filtered_url_59"]) or "") and "109124" in (layer_raw(tp["filtered_url_59"]) or ""))
 check("apply: 기존 84 URL은 유지", not e and [t for t in TT3["targets"] if t["complex_id"]=="dc_eunma"][0]["filtered_url"]==old84 and "유지" in ";".join(lg))
 TT2 = copy.deepcopy(T)
 e1, _, _w1 = A.apply([{"complex_id": "ys_hangaram", "naver_id": "1", "filtered_url": "https://new.land.naver.com/x", "types": ["a"]}], TT2)
