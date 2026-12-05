@@ -12,6 +12,8 @@
   "여의도",
   "목동",
   "동작(상도)",
+  "동작(흑석)",
+  "동작(사당)",
   "수도권(제안)"
  ],
  "complexes": [
@@ -498,6 +500,46 @@
    "suggested": false,
    "naver_url": null,
    "note": "사용자 요청 추가(2026-12-02). 블로그 인용 호가 없음 · 네이버 일일 호가는 2026-12-03부터"
+  },
+  {
+   "id": "dj_hs_riverxi",
+   "name": "흑석리버파크자이",
+   "region": "동작(흑석)",
+   "gu": "동작구",
+   "lawd_cd": "11590",
+   "umd": "흑석동",
+   "apt_names": [
+    "흑석리버파크자이"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(34평형)",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "실거래 확인: 국토부 단지명 '흑석리버파크자이'(사용자 '흑석 자이'). 84㎡ 타입 전용 84.94·84.96·84.99㎡. 자료상 첫 거래 2025-09(신축).",
+   "suggested": false,
+   "naver_url": null,
+   "note": "사용자 요청 추가(2026-12-05). 블로그 인용 호가 없음 · 네이버 id·목록 URL은 오늘 재확인 때 채움"
+  },
+  {
+   "id": "dj_sd_roypark",
+   "name": "래미안로이파크",
+   "region": "동작(사당)",
+   "gu": "동작구",
+   "lawd_cd": "11590",
+   "umd": "사당동",
+   "apt_names": [
+    "래미안로이파크"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(34평형)",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "실거래 확인: 국토부 단지명 '래미안로이파크'(사용자 '사당 로이파크'). 84㎡ 타입 전용 84.98㎡만.",
+   "suggested": false,
+   "naver_url": null,
+   "note": "사용자 요청 추가(2026-12-05). 블로그 인용 호가 없음 · 네이버 id·목록 URL은 오늘 재확인 때 채움"
   },
   {
    "id": "sg_bd_parkview",

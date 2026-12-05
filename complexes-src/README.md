@@ -3,14 +3,14 @@
 단독 페이지 `complexes.html` (데이터·글꼴 내장, 오프라인 동작). 사이트 루트에 `complexes.html`로 두면 상단 "← 지역별 가격지수 대시보드"가 `./`로 연결.
 
 - `complexes_config.json` 단지 목록(이름·권역·시군구코드·법정동·국토부 단지명 후보·전용면적 범위·네이버 URL). 재생성: `tools_make_config.py`
-- `naver_targets.json` **네이버 일일 호가의 단일 기준**: 27개 단지 naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. 재생성: `tools_make_naver_targets.py`
+- `naver_targets.json` **네이버 일일 호가의 단일 기준**: 29개 단지 naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
 - `data/naver_asks_daily.csv` 네이버 일일 최저 호가(추가 전용, 하루 단지당 1행) · `data/naver_asks_daily_extra.csv` 참고용 다른 평형(본 시리즈와 섞지 않음) · `data/naver_daily/YYYY-MM-DD.json` 하루치 원본
 - `ingest_naver.py` 하루치 JSON 검증 → CSV 추가 → 빌드 → `data/naver_push_manifest.json`
 - `data/asking_prices.csv` 과거 호가(블로그 본문 명시값 47행 + 수동 기록). 화면에선 '블로그 인용(과거)' 점선으로 따로 표시
 - `raw_molit/<시군구>_<YYYYMM>.json` 국토부 API 원자료
 - `data/complexes_data.json`, `data/match_report.json`(매칭 점검), `data/complexes_status.json`
 - `update_complexes.py`(fetch/build/update), `molit_fetch.py`, `src/template.html`
-- `tests/`: `test_complexes.py`(빌드 32) · `test_ingest_naver.py`(일일 입력 19) · `ui_test.py`(화면, 가상 71 / 실제 70). `tests/fixture_complexes.html`은 가상 자료 — 게시 금지.
+- `tests/`: `test_complexes.py` · `test_ingest_naver.py` · `ui_test.py`. `tests/fixture_complexes.html`은 가상 자료 — 게시 금지.
 
 갱신(국내 네트워크 필요, 박스에선 data.go.kr TLS 차단):
 ```
@@ -45,15 +45,20 @@ python3 update_complexes.py build                    # 호가 CSV만 바꿨을 �
 - 블로그 호가는 없음. 2026-12-03부터 네이버 일일 호가로 채움.
 - 주간 갱신(`update_complexes.py`)은 설정의 시군구 목록을 쓰므로 11590도 자동 포함.
 
-## 매일: 네이버 호가(2026-12-03~)
-1. `naver_targets.json`을 읽고, 단지마다 `filtered_url`(매매·해당 평형·낮은 가격순)을 브라우저로 엽니다. 비공개 API는 쓰지 않습니다. 읽는 법은 `recipe`에 있어요: 상단 '매물 N', 첫 카드 가격·동·타입·층, 그 가격의 카드 수(여러 중개사 묶음은 1건), 두 번째 가격. `extra_reads`(신반포2차 30평 92.2㎡, 목동7 공급 약 90㎡)도 따로 읽습니다.
-2. 결과를 `data/naver_daily/YYYY-MM-DD.json`에 씁니다(형식은 `naver_targets.json`의 `daily_output`과 같고, 예시는 `data/naver_daily/2026-12-03.json`). 가격은 **만원 정수**(45억 = 450000)이고 `read_at`은 실제로 읽은 시각(`YYYY-MM-DD HH:MM KST`)입니다.
-3. `TZ=Asia/Seoul python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json` 을 실행합니다.
-   - 27개 단지가 모두 있는지, 같은 날짜가 이미 있는지, 만원 범위(3억~300억), 직전 값이나 최근 실거래와 3배 넘게 차이 나는지(10배 단위 오류), 두 번째 가격 ≥ 최저가인지, 1 ≤ 최저가 매물 수 ≤ 매물 수인지, read_at이 미래가 아닌지를 검사합니다. 하나라도 걸리면 **아무것도 쓰지 않고** 종료 코드 2로 끝납니다.
-   - 화면에서 다시 확인해 정말 맞는 큰 변동이면 `--accept-outlier <complex_id>`를 붙입니다.
-   - `--dry-run`은 검사만 합니다.
-4. 통과하면 CSV에 추가하고 `complexes.html`을 다시 빌드한 뒤 `data/naver_push_manifest.json`을 씁니다. 그 파일에 있는 4개(`complexes.html`, `complexes-src/data/naver_asks_daily.csv`, `…_extra.csv`, `complexes-src/data/naver_daily/<date>.json`)를 커밋 한 번(`$file` 4개)으로 올리고 Pages 실행을 확인합니다.
+## 동작 단지(상도·흑석·사당)
+- 상도(2026-12-02): 상도노빌리티(`e편한세상상도노빌리티`), 상도파크자이. 권역 '동작(상도)'.
+- 흑석·사당(2026-12-05, 사용자 요청): 국토부 단지명 **흑석리버파크자이**(흑석동, 전용 84.94·84.96·84.99㎡), **래미안로이파크**(사당동, 전용 84.98㎡). 권역 '동작(흑석)'·'동작(사당)'. 네이버 목록은 같은 날 확인(흑석자이 id 131685, 로이파크 id 111467). `required_from: 2026-12-05`이라 그 전 날짜를 다시 넣을 때는 없어도 됩니다.
+
+## 매일: 네이버 호가(2026-12-03~, 2026-12-05부터 실거주 제외)
+1. `naver_targets.json`을 읽고, 단지마다 `filtered_url`(매매·해당 평형·낮은 가격순)을 브라우저로 엽니다. 비공개 API는 쓰지 않습니다. `naver_pending`인 단지는 먼저 단지 검색으로 `naver_id`·`filtered_url`·`types`를 채웁니다(`recipe`의 '단지 찾기').
+2. 읽는 법은 `recipe`와 `daily_output`이 기준입니다. 요약: 상단 '매물 N', 실거주 가능 매물 가운데 최저가·동·타입·층, 그 가격의 카드 수(묶음은 1건), 다음 가격과 그 카드의 동·타입·층. 세안고·전세끼고·입주 불가·지분·경매 등 **적힌 조건**이 있으면 `excluded_listings`에 적고 최저·다음 가격에서는 빼요. 가격이 낮다는 이유만으로 빼지 않아요. 빼고 난 최저가가 다음 가격보다 대략 5% 이상 낮은데 사유가 없으면 제외하지 않고 `abnormal_low`로 표시합니다. `extra_reads`도 같은 규칙입니다.
+3. 결과를 `data/naver_daily/YYYY-MM-DD.json`에 씁니다(형식은 `naver_targets.json`의 `daily_output`. 예: `example_read`, 과거 예시는 `data/naver_daily/2026-12-03.json`). 가격은 **만원 정수**(45억 = 450000)이고 `read_at`은 실제로 읽은 시각(`YYYY-MM-DD HH:MM KST`)입니다. 2026-12-05부터 `excluded_listings`(없으면 [])와 `abnormal_low`(없으면 false)는 필수입니다. 그 전 날짜에 이 칸이 없으면 제외 없음으로 읽습니다.
+4. `TZ=Asia/Seoul python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json` 을 실행합니다. 같은 날짜를 다시 넣을 때는 `--replace`.
+   - 필수 단지(`naver_pending`이 아니고, `required_from`이 있으면 그 날짜부터)가 모두 있는지, 같은 날짜가 이미 있는지, 만원 범위(3억~300억), 직전 값이나 최근 실거래와 3배 넘게 차이 나는지, 두 번째 가격 ≥ 최저가인지, 제외 사유가 있는지, 이상 저가면 다음 가격이 있는지, read_at이 미래가 아닌지를 검사합니다. 하나라도 걸리면 **아무것도 쓰지 않고** 종료 코드 2로 끝납니다. 머리글 매물 수(묶음 카드)보다 제외 건수(그룹 안 개별 매물)가 많으면 경고만 합니다.
+   - 화면에서 다시 확인해 정말 맞는 큰 변동이면 `--accept-outlier <complex_id>`를 붙입니다. `--dry-run`은 검사만 합니다.
+5. 통과하면 CSV에 추가하고 `complexes.html`을 다시 빌드한 뒤 `data/naver_push_manifest.json`을 씁니다. 그 파일에 있는 4개(`complexes.html`, `complexes-src/data/naver_asks_daily.csv`, `…_extra.csv`, `complexes-src/data/naver_daily/<date>.json`)를 커밋 한 번(`$file` 4개)으로 올리고 Pages 실행을 확인합니다. 제외 목록은 별도 파일이 아니라 일일 CSV 칸(`excluded_listings`, `abnormal_low`)에 들어갑니다.
 - 박스가 초기화됐다면 `complexes-src/`를 복구하고 글꼴만 받으면 됩니다(raw_molit 없이 저장소의 `data/complexes_data.json` 실거래를 씀).
+- 규칙 적용 전날과 첫날을 비교한 전일 대비는 '기준 변경'으로만 표시하고 등락으로 보지 않습니다. 이상 저가가 있으면 다음 호가의 전일 대비도 함께 봅니다.
 
 ## 매주: 국토부 실거래
 1. 맥 `~/.grokbox/seoul-dashboard/complexes`에서 `python3 update_complexes.py fetch --key-file .molit.key --workers 1` 을 실행합니다(빠진 달과 최근 3개월을 다시 받음). 키는 출력하지 않고 박스·저장소에 복사하지 않습니다.
