@@ -1,9 +1,9 @@
 {
  "status": "NO_CHANGE",
- "at": "2026-12-05 17:13",
+ "at": "2026-12-05 17:27",
  "data_hash": "b40138c8ad3ae29b",
  "meta": {
-  "built_at": "2026-12-05 17:13",
+  "built_at": "2026-12-05 17:27",
   "asof": "2026-12-05",
   "complete_through": "2026-10",
   "lag_days": 30,
