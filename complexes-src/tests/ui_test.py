@@ -249,6 +249,8 @@ async def run():
         ck("59 보기: 일일 호가 스탬프", "네이버 59㎡ 호가 기준: " in st and "주간" not in st, st[-80:])
         hd = await pg.text_content("#sum thead")
         ck("59 보기: '전일 대비' 열", "전일 대비" in hd and "직전 읽기 대비" not in hd, hd[:90])
+        ft59 = await pg.text_content("#foot")
+        ck("59 보기 바닥글은 naver59_source", "59㎡대" in ft59 and "매일" in ft59 and "실거래는 매주" in ft59, ft59[:80])
         ck("59 보기: URL ?view=59 유지", "view=59" in await pg.evaluate("location.search"))
         sel = await pg.evaluate("window.__cx.S.sel"); c0 = [c for c in S59 if c["id"] == sel]
         ck("59 보기: 선택 단지가 59 있는 단지", len(c0) == 1, sel)
@@ -261,6 +263,8 @@ async def run():
         await pg.click('#viewseg button[data-v="84"]'); await pg.wait_for_timeout(300)
         st = await pg.text_content("#stamps")
         ck("84 복귀: 행 수·스탬프·열 이름", await pg.locator("#sum tbody tr").count() == len(vis84) and "네이버 호가 기준: " in st and "전일 대비" in (await pg.text_content("#sum thead")) and not (await pg.text_content("#v59note")), st[-40:])
+        ft84 = await pg.text_content("#foot")
+        ck("84 보기 바닥글은 84 호가 출처(59 문구 없음)", "59㎡대" not in ft84 and "네이버부동산" in ft84, ft84[:80])
         ck("84 복귀: 한가람·강촌 행 표시", await pg.locator('#sum tbody tr[data-id="ys_hangaram"]').count() == 1 and await pg.locator('#sum tbody tr[data-id="ys_gangchon"]').count() == 1)
         pg2 = await ctx.new_page()
         await pg2.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())

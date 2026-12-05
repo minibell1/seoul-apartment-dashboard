@@ -198,9 +198,16 @@ R59 = rows(I.CSV59)
 check("59 일일 호가 정상(--weekly59 호환) → CSV59 3행·84 CSV는 그대로", rc == 0 and len(R59) == 3 and snap() == s84 and list(R59[0].keys()) == I.COLS, len(R59))
 prod_arch=os.path.join(ROOT,"data","naver_daily59","2026-12-05.json")
 check("테스트 쓰기가 저장소 59 원본을 덮지 않음", os.path.getsize(prod_arch)>10000)
+import notes_log as NL
+nlog=os.path.join(tmp,"notes_log.csv")
+check("59 ingest가 notes_log.csv를 씀", os.path.exists(nlog) and open(nlog,encoding="utf-8-sig").readline().startswith("date,"))
+# 수동 한 줄 넣은 뒤 --replace 해도 남는지
+NL.append_manual("2026-12-05","2026-12-05 17:00 KST","md_7","목동7","59","url_fix","테스트 유지",path=nlog)
+before=len(NL.read_log(nlog))
 check("59 CSV: 규칙 적용 칸(제외 [] · 이상 저가 false)", all(r["excluded_listings"] == "[]" and r["abnormal_low"] == "false" for r in R59))
 check("59 같은 날짜 다시 → 거부·쓰기 없음", I.main([write(day59(), "w59c.json"), "--weekly59", "--no-build"]) == 2 and rows(I.CSV59) == R59)
 check("59 --replace 로 재확인 통과", I.main([write(day59(), "w59d.json"), "--weekly59", "--no-build", "--replace"]) == 0 and len(rows(I.CSV59)) == 3)
+check("59 --replace 후에도 수동 특이사항은 남음", any(r.get("detail")=="테스트 유지" and r.get("source")=="manual" for r in NL.read_log(nlog)))
 check("59 URL 있는 단지 누락 → 거부", I.main([write(day59(ids=pick[:2]), "w59e.json"), "--weekly59", "--no-build", "--replace"]) == 2 and len(rows(I.CSV59)) == 3)
 no59 = [c["id"] for c in DJ["complexes"] if not c.get("s59")][0]
 dx = day59(); dx["reads"].append({**read59(pick[0]), "complex_id": no59})

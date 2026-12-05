@@ -338,7 +338,7 @@ function header(){
   b.push('최근 30일 계약분은 신고기한(계약 후 30일) 때문에 아직 다 들어오지 않았어요. 호가는 매도 희망가(거래가 아님)이고 네이버부동산 매물 목록을 사람이 매일 확인한 값이라 공식 통계가 아니에요.');
   $("banner").innerHTML=b.join("<br>");
   $("srcmolit").href=META.source_molit_url||"#";
-  $("foot").innerHTML='자료: '+esc(META.source_molit)+' · 호가: '+esc(META.naver_source||'네이버부동산')+' · 과거 호가: 블로그 인용 · 페이지 생성 '+esc(META.built_at)+' · 단지 설정 '+CX.length+'개';
+  $("foot").innerHTML='자료: '+esc(META.source_molit)+' · 호가: '+esc((V==="59"?META.naver59_source:META.naver_source)||'네이버부동산')+' · 과거 호가: 블로그 인용 · 페이지 생성 '+esc(META.built_at)+' · 단지 설정 '+CX.length+'개';
 }
 var REG=["전체"].concat(META.regions.filter(function(r){return r!=="수도권(제안)";}));
 function list(){
