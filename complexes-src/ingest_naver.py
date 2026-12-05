@@ -34,6 +34,16 @@ XCOLS = ["date", "complex_id", "extra_key", "header_count", "lowest_ask_manwon",
          "excluded_listings", "abnormal_low", "source", "read_at", "notes"]
 PMIN, PMAX = 30000, 3000000      # 3억 ~ 300억(만원)
 RATIO = 3.0                       # 직전 값·최근 실거래 대비 이 배수 밖이면 단위 오류 의심
+ABN_RATIO = 5                     # 이상 저가: 실거주 최저가가 다음 가격보다 이 % 이상 낮음(경계 포함)
+
+def is_abnormal_gap(p, p2):
+    """최저가 p가 다음 가격 p2보다 ABN_RATIO% 이상 낮으면 True. 정확히 5%는 포함, 그 미만은 제외(정수 계산)."""
+    if not isinstance(p, int) or isinstance(p, bool) or not isinstance(p2, int) or isinstance(p2, bool):
+        return False
+    if p2 <= 0 or p < 0 or p >= p2:
+        return False
+    return (p2 - p) * 100 >= p2 * ABN_RATIO
+
 RULE_FROM = "2026-12-05"          # 실거주 제외·이상 저가 규칙을 적용한 첫날
 NEXT_ALIAS = (("next_price_manwon", "second_price_manwon"), ("next_dong", "second_dong"),
               ("next_type", "second_type"), ("next_floor", "second_floor"))
@@ -115,6 +125,8 @@ def check_abnormal(tag, r, p, p2, errs, warns):
         return None
     if v is False:
         r["abnormal_low"] = False
+        if p is not None and p2 is not None and is_abnormal_gap(p, p2):
+            warns.append("%s: 실거주 최저가가 다음 가격보다 5%% 이상 낮은데 이상 저가 표시가 없음(%s→%s)" % (tag, eok(p), eok(p2)))
         return False
     if v is True:
         v = {"flag": True}
@@ -122,6 +134,8 @@ def check_abnormal(tag, r, p, p2, errs, warns):
         errs.append("%s: abnormal_low는 false 또는 {flag:bool, ...} 여야 함" % tag); return None
     if not v["flag"]:
         r["abnormal_low"] = False
+        if p is not None and p2 is not None and is_abnormal_gap(p, p2):
+            warns.append("%s: 실거주 최저가가 다음 가격보다 5%% 이상 낮은데 이상 저가 표시가 없음(%s→%s)" % (tag, eok(p), eok(p2)))
         return False
     if p is None or p2 is None:
         errs.append("%s: 이상 저가(abnormal_low)는 실거주 가능 최저가와 다음 가격이 있을 때만 표시" % tag)
@@ -135,8 +149,8 @@ def check_abnormal(tag, r, p, p2, errs, warns):
             v[dst] = r.get(src)
     if not v.get("note"):
         v["note"] = "다음 호가보다 약 5% 이상 낮으나 사유 미기재"
-    if p2 and p and p2 > 0 and (p2 - p) / p2 < 0.04:
-        warns.append("%s: 이상 저가로 표시됐으나 다음 가격과의 차이가 약 4%% 미만(%s→%s) — 화면 재확인" % (tag, eok(p), eok(p2)))
+    if p is not None and p2 is not None and not is_abnormal_gap(p, p2):
+        errs.append("%s: 이상 저가로 표시됐으나 다음 가격과의 차이가 5%% 미만(%s→%s)" % (tag, eok(p), eok(p2)))
     r["abnormal_low"] = v
     return v
 

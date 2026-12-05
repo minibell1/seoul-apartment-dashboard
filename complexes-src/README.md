@@ -58,7 +58,7 @@ python3 update_complexes.py build                    # 호가 CSV만 바꿨을 �
    - 화면에서 다시 확인해 정말 맞는 큰 변동이면 `--accept-outlier <complex_id>`를 붙입니다. `--dry-run`은 검사만 합니다.
 5. 통과하면 CSV에 추가하고 `complexes.html`을 다시 빌드한 뒤 `data/naver_push_manifest.json`을 씁니다. 그 파일에 있는 4개(`complexes.html`, `complexes-src/data/naver_asks_daily.csv`, `…_extra.csv`, `complexes-src/data/naver_daily/<date>.json`)를 커밋 한 번(`$file` 4개)으로 올리고 Pages 실행을 확인합니다. 제외 목록은 별도 파일이 아니라 일일 CSV 칸(`excluded_listings`, `abnormal_low`)에 들어갑니다.
 - 박스가 초기화됐다면 `complexes-src/`를 복구하고 글꼴만 받으면 됩니다(raw_molit 없이 저장소의 `data/complexes_data.json` 실거래를 씀).
-- 규칙 적용 전날과 첫날을 비교한 전일 대비는 '기준 변경'으로만 표시하고 등락으로 보지 않습니다. 이상 저가가 있으면 다음 호가의 전일 대비도 함께 봅니다.
+- 규칙 적용 전날과 첫날을 비교할 때, 제외 매물이 오늘 최저가보다 싸서 최저를 바꾼 경우에만 전일 대비를 '기준 변경'으로 표시합니다. 제외가 없거나 오늘 최저보다 낮지 않으면 실제 등락입니다. 이상 저가가 있으면 다음 호가의 전일 대비도 함께 봅니다.
 
 ## 매주: 국토부 실거래
 1. 맥 `~/.grokbox/seoul-dashboard/complexes`에서 `python3 update_complexes.py fetch --key-file .molit.key --workers 1` 을 실행합니다(빠진 달과 최근 3개월을 다시 받음). 키는 출력하지 않고 박스·저장소에 복사하지 않습니다.

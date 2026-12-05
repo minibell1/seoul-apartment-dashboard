@@ -31,6 +31,25 @@ NAVER_CSV = os.path.join(DATA, "naver_asks_daily.csv")          # 네이버부�
 NAVER_X_CSV = os.path.join(DATA, "naver_asks_daily_extra.csv")  # 참고용 다른 평형 읽기(본 시리즈와 섞지 않음)
 NAVER_TGT = os.path.join(HERE, "naver_targets.json")
 NAVER_RULE_FROM = "2026-12-05"   # 실거주 제외·이상 저가 규칙을 적용한 첫날
+
+def exclusions_affect_lowest(p, excl):
+    """규칙 변경일에 '기준 변경'으로 볼지: 제외 매물이 오늘 실거주 최저가를 바꿨는지.
+    오늘 최저보다 싼 제외가가 있거나, 실거주 가능 매물이 하나도 없으면 True.
+    이전 날 최저와 같거나 그보다 비싸기만 한 제외(오늘 최저보다 낮지 않음)는 해당 없음.
+    """
+    prices = []
+    for e in excl or []:
+        if not isinstance(e, dict):
+            continue
+        v = e.get("price_manwon")
+        if v is None:
+            v = e.get("p")
+        if isinstance(v, int) and not isinstance(v, bool):
+            prices.append(v)
+    if p is None:
+        return bool(prices)
+    return any(ep < p for ep in prices)
+
 TEMPLATE = os.path.join(HERE, "src", "template.html")
 FONT_SRC = os.path.join(HERE, "..", "fonts", "PretendardVariable.woff2")
 FONT_CACHE = os.path.join(HERE, "src", "font-subset.woff2")
@@ -261,7 +280,9 @@ def read_naver(known_ids):
         prev = None
         for o in L:
             moved = prev is not None and o.get("p") != prev.get("p")
-            o["basis"] = bool(moved and o.get("rule") and o["d"] >= NAVER_RULE_FROM and prev["d"] < NAVER_RULE_FROM)
+            # 규칙 적용 첫날이라도, 제외가 오늘 최저를 바꾸지 않았으면 실제 등락으로 본다(이후 규칙 변경일에도 동일).
+            rule_start = bool(o.get("rule") and prev is not None and o["d"] >= NAVER_RULE_FROM and prev["d"] < NAVER_RULE_FROM)
+            o["basis"] = bool(moved and rule_start and exclusions_affect_lowest(o.get("p"), o.get("excl")))
             prev = o
     tg = {t["complex_id"]: t for t in json.load(open(NAVER_TGT, encoding="utf-8"))["targets"]} if os.path.exists(NAVER_TGT) else {}
     for r in sorted(rows(NAVER_X_CSV), key=lambda r: (r["date"], r["complex_id"])):
