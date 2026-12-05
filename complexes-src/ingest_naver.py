@@ -36,9 +36,27 @@ def resolve_csv59():
     테스트가 CSV59를 다른 곳으로 바꿔 둔 경우에는 그 경로만 쓴다."""
     if os.path.exists(CSV59):
         return CSV59
+
+def write_notes(date, size, reads, history_rows, targets, replace=False):
+    """성공한 읽기만 특이사항 로그에 남긴다. 경로는 DATA/notes_log.csv(테스트는 DATA를 바꾸면 따라감)."""
+    import notes_log as NL
+    names = {t["complex_id"]: t.get("name") or t["complex_id"] for t in targets.get("targets") or []}
+    path = os.path.join(DATA, "notes_log.csv")
+    n, tot = NL.append_from_ingest(date, size, reads, history_rows, names, replace=replace, path=path)
+    print("특이사항: %s %s㎡ %d건 기록%s" % (date, size, n, "" if n == tot else " (중복 %d건 생략)" % (tot - n)))
+    return path
     if CSV59 == CSV59_CANON and os.path.exists(CSV59_LEGACY):
         return CSV59_LEGACY
     return CSV59
+
+def write_notes(date, size, reads, history_rows, targets, replace=False):
+    """성공한 읽기만 특이사항 로그에 남긴다. 경로는 DATA/notes_log.csv(테스트는 DATA를 바꾸면 따라감)."""
+    import notes_log as NL
+    names = {t["complex_id"]: t.get("name") or t["complex_id"] for t in targets.get("targets") or []}
+    path = os.path.join(DATA, "notes_log.csv")
+    n, tot = NL.append_from_ingest(date, size, reads, history_rows, names, replace=replace, path=path)
+    print("특이사항: %s %s㎡ %d건 기록%s" % (date, size, n, "" if n == tot else " (중복 %d건 생략)" % (tot - n)))
+    return path
 
 DEALS_JSON = os.path.join(DATA, "complexes_data.json")
 SOURCE = "네이버부동산(fin.land)"
@@ -422,6 +440,7 @@ def main59(a, targets, day):
     # 예전 경로에 원본이 없고 입력도 거기가 아니면 호환용으로 복사하지 않음(새 경로가 기준).
     # 입력이 예전 경로여도 새 경로에 이미 썼으면 충분.
     print("추가 완료:", os.path.relpath(CSV59, HERE), "+%d" % len(rows))
+    write_notes(date, "59", [seen[cid] for cid in order], main_rows, t59, replace=a.replace)
     if a.no_build:
         return 0
     sys.path.insert(0, HERE)
@@ -429,14 +448,16 @@ def main59(a, targets, day):
     rc = U.cmd_build(json.load(open(U.CFG, encoding="utf-8")))
     if rc not in (0,):
         print("빌드 실패(rc=%d) — CSV는 추가됐고 기존 complexes.html은 그대로예요." % rc); return 3
+    notes = os.path.join(DATA, "notes_log.csv")
     man = {"date": date, "push_files": [
         {"path": "complexes.html", "box_path": os.path.join(HERE, "complexes.html")},
         {"path": "complexes-src/data/naver_asks_daily59.csv", "box_path": CSV59},
-        {"path": "complexes-src/data/naver_daily59/%s.json" % date, "box_path": arch}],
+        {"path": "complexes-src/data/naver_daily59/%s.json" % date, "box_path": arch},
+        {"path": "complexes-src/data/notes_log.csv", "box_path": notes}],
         "commit_message": "네이버 59㎡ 호가 %s (%d개 단지)" % (date, len(rows)),
-        "note": "매일 84 일일 4파일과 합치면 중복(complexes.html)을 빼 6개 → push_files 2회(4+2). 1회차: complexes.html, naver_asks_daily.csv, naver_asks_daily_extra.csv, naver_daily/<date>.json. 2회차: naver_asks_daily59.csv, naver_daily59/<date>.json."}
+        "note": "매일 84 일일 4파일과 합치면 중복(complexes.html)을 빼 7개 → push_files 2회(4+3). 1회차: complexes.html, naver_asks_daily.csv, naver_asks_daily_extra.csv, naver_daily/<date>.json. 2회차: naver_asks_daily59.csv, naver_daily59/<date>.json, notes_log.csv."}
     json.dump(man, open(os.path.join(DATA, "naver_daily59_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("게시 목록: data/naver_daily59_push_manifest.json ($file 3개)")
+    print("게시 목록: data/naver_daily59_push_manifest.json ($file 4개, 59만 다시 올릴 때). 매일 84와 합치면 7파일 → 4+3.")
     return 0
 
 def main(argv=None):
@@ -496,6 +517,7 @@ def main(argv=None):
         os.makedirs(os.path.dirname(arch), exist_ok=True)
         json.dump(day, open(arch, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("추가 완료:", os.path.relpath(CSV_MAIN, HERE), "+%d" % len(rows), "|", os.path.relpath(CSV_EXTRA, HERE), "+%d" % len(xrows))
+    write_notes(date, "84", [seen[cid] for cid in order], main_rows, targets, replace=a.replace)
     if a.no_build:
         return 0
     sys.path.insert(0, HERE)
@@ -510,7 +532,7 @@ def main(argv=None):
         {"path": "complexes-src/data/naver_daily/%s.json" % date, "box_path": arch}],
         "commit_message": "네이버 호가 %s (%d개 단지)" % (date, len(rows))}
     json.dump(man, open(os.path.join(DATA, "naver_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("게시 목록: data/naver_push_manifest.json (push_files 1회, $file 4개). 같은 날 59㎡ 호가도 있으면 두 목록을 합쳐 6파일 → 4+2.")
+    print("게시 목록: data/naver_push_manifest.json (push_files 1회, $file 4개). 같은 날 59㎡ 호가·특이사항 로그가 있으면 합쳐 7파일 → 4+3.")
     return 0
 
 if __name__ == "__main__":

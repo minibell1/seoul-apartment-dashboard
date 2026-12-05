@@ -7,6 +7,7 @@
 - `data/naver_asks_daily.csv` 네이버 일일 최저 호가(추가 전용, 하루 단지당 1행) · `data/naver_asks_daily_extra.csv` 참고용 다른 평형(본 시리즈와 섞지 않음) · `data/naver_daily/YYYY-MM-DD.json` 하루치 원본
 - `ingest_naver.py` 하루치 JSON 검증 → CSV 추가 → 빌드 → `data/naver_push_manifest.json` (59㎡ 호가는 `--daily59`, 아래 '매일: 59㎡대 호가')
 - `apply_naver_targets.py` 도우미가 찾은 네이버 id·필터 URL(84 `filtered_url`, 59 `filtered_url_59`)을 `naver_targets.json`에 검증하며 합침(`tools_make_naver_targets.py` 대신 사용)
+- `data/notes_log.csv` 특이사항 기록(추가 전용). ingest가 제외·이상 저가·전일 5% 이상 변동·기록 최저를 자동으로 남기고, 수동은 `python3 add_note.py --complex md_7 --size 59 --type url_fix --detail "..."` (`notes_log.py --backfill YYYY-MM-DD`로 그날 자동 행을 다시 씀).
 - `data/naver_asks_daily59.csv` 59㎡대 일일 최저 호가(추가 전용, 열은 84 일일 CSV와 같음, 84 기록과 섞지 않음) · `data/naver_daily59/YYYY-MM-DD.json` 하루치 원본. 예전 이름 `data/naver_weekly59.csv`·`data/naver_weekly59/`는 새 파일이 없을 때만 읽고, `--weekly59`는 `--daily59`와 같음.
 - `data/asking_prices.csv` 과거 호가(블로그 본문 명시값 47행 + 수동 기록). 화면에선 '블로그 인용(과거)' 점선으로 따로 표시
 - `raw_molit/<시군구>_<YYYYMM>.json` 국토부 API 원자료
@@ -62,7 +63,7 @@ python3 update_complexes.py build                    # 호가 CSV만 바꿨을 �
 - 박스가 초기화됐다면 `complexes-src/`를 복구하고 글꼴만 받으면 됩니다(raw_molit 없이 저장소의 `data/complexes_data.json` 실거래를 씀).
 - 규칙 적용 전날과 첫날을 비교할 때, 제외 매물이 오늘 최저가보다 싸서 최저를 바꾼 경우에만 전일 대비를 '기준 변경'으로 표시합니다. 제외가 없거나 오늘 최저보다 낮지 않으면 실제 등락입니다. 이상 저가가 있으면 다음 호가의 전일 대비도 함께 봅니다.
 
-## 매주: 국토부 실거래
+## 매주: 국토부 실거래(금요일 07:00 KST)
 1. 맥 `~/.grokbox/seoul-dashboard/complexes`에서 `python3 update_complexes.py fetch --key-file .molit.key --workers 1` 을 실행합니다(빠진 달과 최근 3개월을 다시 받음). 키는 출력하지 않고 박스·저장소에 복사하지 않습니다.
 2. 맥에서 `tar czf ~/.grokbox/seoul-dashboard/raw_molit.tgz -C ~/.grokbox/seoul-dashboard/complexes raw_molit` 을 실행합니다(키 제외).
 3. 그 파일을 CopyToBox로 박스에 옮기고 `complexes/`에 풉니다.
@@ -76,8 +77,10 @@ python3 update_complexes.py build                    # 호가 CSV만 바꿨을 �
 - 갱신 주기: **84 호가 매일 · 59 호가 매일 · 실거래(84·59 모두)는 국토부 자료를 매주(금요일 루틴) 빌드에 반영**.
 - 59 호가 읽기: `naver_targets.json`의 `recipe_59`가 기준(84와 같은 실거주 제외·이상 저가 규칙, 평형만 59㎡대). `has59`인 단지만, `filtered_url_59`(없으면 `naver_pending_59`) 목록을 열어 `data/naver_daily59/YYYY-MM-DD.json`(형식은 일일과 같고 extras 없음)에 씁니다. 59 타입이 네이버에 없거나 0건이면 `header_count=0`·가격 null. 첫 기록은 2026-12-05.
 - 반영: `TZ=Asia/Seoul python3 ingest_naver.py --daily59 data/naver_daily59/YYYY-MM-DD.json [--replace] [--dry-run]` → `data/naver_asks_daily59.csv`에 추가 → 빌드 → `data/naver_daily59_push_manifest.json`(3파일). `--weekly59`와 `data/naver_weekly59/`는 예전 이름이며 같은 동작을 합니다.
-- 매일 게시(84+59, 6파일, `push_files` 2회·한 번에 `$file` 최대 4개):
+- 매일 게시(84+59+특이사항, 7파일, `push_files` 2회·한 번에 `$file` 최대 4개):
   1회차(4): `complexes.html`, `complexes-src/data/naver_asks_daily.csv`, `complexes-src/data/naver_asks_daily_extra.csv`, `complexes-src/data/naver_daily/<date>.json`
-  2회차(2): `complexes-src/data/naver_asks_daily59.csv`, `complexes-src/data/naver_daily59/<date>.json`
+  2회차(3): `complexes-src/data/naver_asks_daily59.csv`, `complexes-src/data/naver_daily59/<date>.json`, `complexes-src/data/notes_log.csv`
+- 특이사항: 호가를 넣을 때 `data/notes_log.csv`에 자동 행이 쌓입니다(열: date, time_kst, complex_id, complex_name, size(84/59/all), type(excluded|abnormal_low|chg_5pct|new_low|url_fix|read_fail|data_note), detail, source(auto|manual), event_key). `--replace`는 그 날짜·평형의 자동 행만 다시 쓰고 수동 행은 남깁니다. 수동 추가: `python3 add_note.py --complex <id> --size 84|59|all --type <type> --detail "..."`.
+- 이 저장소의 `complexes-src/data/`(호가 CSV·하루치 JSON·notes_log)는 GitHub에 올라가지만, 박스 초기화에 대비해 Google Drive 등에도 주기적으로 복사해 두는 것이 좋습니다.
 - 새 단지·새 URL 반영: 도우미가 찾은 값은 `data/naver_new_targets_YYYY-MM-DDb.json`(배열: `complex_id, naver_id, naver_name, filtered_url, types, filtered_url_59, types_59`)에 쓰고 `python3 apply_naver_targets.py <파일> [--dry-run]`. 잘못된 주소(fin.land 아님·`tradeTypes=A1` 없음)·59 대상 아닌 단지는 거부하고 파일을 건드리지 않습니다.
 - 한가람·강촌의 84 읽기 `required_from`은 2026-12-06부터입니다(12-05 기록은 이미 들어가 있음).
