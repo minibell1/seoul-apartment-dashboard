@@ -943,6 +943,48 @@
    "abnormal_low": false,
    "read_at": "2026-12-05 10:57 KST",
    "notes": "24억 카드 3곳. 일부 '입주협의' 문구는 조건 불명확로 유지."
+  },
+  {
+   "complex_id": "ys_hangaram",
+   "header_count": 20,
+   "lowest_ask_manwon": 268000,
+   "lowest_dong": "206",
+   "lowest_type": "111B㎡ (전용84.96B)",
+   "lowest_floor": "저/21층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 270000,
+   "second_dong": "206",
+   "second_type": "111B㎡ (전용84.96B)",
+   "second_floor": "저/21층",
+   "next_price_manwon": 270000,
+   "next_dong": "206",
+   "next_type": "111B㎡ (전용84.96B)",
+   "next_floor": "저/21층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "read_at": "2026-12-05 16:13 KST",
+   "notes": "26.8억 206동 그룹13곳(조건 없음). 27억 203동 '27년5월입주 상태기본'은 약 5.5개월 후라 유지. 일부 '입주협의'(세입자 언급 없음)는 조건 불명확로 유지. 그룹 일부 미확장."
+  },
+  {
+   "complex_id": "ys_gangchon",
+   "header_count": 16,
+   "lowest_ask_manwon": 272000,
+   "lowest_dong": "104",
+   "lowest_type": "110A㎡ (전용84.77A)",
+   "lowest_floor": "중/22층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 273000,
+   "second_dong": "103",
+   "second_type": "110A㎡ (전용84.77A)",
+   "second_floor": "중/20층",
+   "next_price_manwon": 273000,
+   "next_dong": "103",
+   "next_type": "110A㎡ (전용84.77A)",
+   "next_floor": "중/20층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "read_at": "2026-12-05 16:14 KST",
+   "notes": "27.2억 104동 단독 카드 2개(하나는 '주인 거주, 입주 협의'로 세입자 언급 없음). 27.3억 103동 그룹22곳. 제외 조건 없음. 단지는 리모델링 추진 중(이주 임박 문구)이나 제외 사유 아님. Naver 84형 타입은 84.9C/84.77A/84.85B."
   }
  ]
 }
