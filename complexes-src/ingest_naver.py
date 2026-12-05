@@ -3,7 +3,7 @@
 
   python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json            # 검증 → 추가 → 빌드
   python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json --dry-run  # 검증만
-  python3 ingest_naver.py --weekly59 data/naver_weekly59/YYYY-MM-DD.json  # 59㎡대 주간 읽기(금요일). 같은 검증·같은 실거주 제외 규칙, 별도 CSV
+  python3 ingest_naver.py --daily59 data/naver_daily59/YYYY-MM-DD.json   # 59㎡대 일일 호가(84와 별도 CSV). --weekly59는 같은 동작의 옛 이름
   옵션: --no-build, --replace(같은 날짜 재확인), --accept-outlier <complex_id>(사람이 화면을 다시 확인한 뒤에만, 여러 번 가능)
 
 검증(하나라도 실패하면 아무것도 쓰지 않음, 종료 코드 2):
@@ -25,7 +25,21 @@ TARGETS = os.path.join(HERE, "naver_targets.json")
 DATA = os.path.join(HERE, "data")
 CSV_MAIN = os.path.join(DATA, "naver_asks_daily.csv")
 CSV_EXTRA = os.path.join(DATA, "naver_asks_daily_extra.csv")
-CSV59 = os.path.join(DATA, "naver_weekly59.csv")
+CSV59_CANON = os.path.join(DATA, "naver_asks_daily59.csv")
+CSV59_LEGACY = os.path.join(DATA, "naver_weekly59.csv")
+CSV59 = CSV59_CANON
+ARCH59_DIR = os.path.join(DATA, "naver_daily59")
+ARCH59_LEGACY_DIR = os.path.join(DATA, "naver_weekly59")
+
+def resolve_csv59():
+    """기본 경로(naver_asks_daily59.csv)를 쓰고, 아직 없으면 예전 naver_weekly59.csv를 읽는다.
+    테스트가 CSV59를 다른 곳으로 바꿔 둔 경우에는 그 경로만 쓴다."""
+    if os.path.exists(CSV59):
+        return CSV59
+    if CSV59 == CSV59_CANON and os.path.exists(CSV59_LEGACY):
+        return CSV59_LEGACY
+    return CSV59
+
 DEALS_JSON = os.path.join(DATA, "complexes_data.json")
 SOURCE = "네이버부동산(fin.land)"
 COLS = ["date", "complex_id", "header_count", "lowest_ask_manwon", "lowest_dong", "lowest_type", "lowest_floor",
@@ -81,7 +95,7 @@ def latest_deals(series84=True):
     return out
 
 def targets59(targets):
-    """naver_targets.json → 59㎡ 주간 읽기용 대상(has59=true인 단지만). 필드를 84 검증 로직과 같은 모양으로 바꿈."""
+    """naver_targets.json → 59㎡ 일일 호가 대상(has59=true인 단지만). 필드를 84 검증 로직과 같은 모양으로 바꿈."""
     out = []
     for t in targets["targets"]:
         if not t.get("has59"):
@@ -237,7 +251,7 @@ def validate(day, targets, main_rows, extra_rows, accept=(), series84=True):
     if dd.date() > nk.date():
         errs.append("미래 날짜 %s (지금 %s KST)" % (date, nk.strftime("%Y-%m-%d %H:%M")))
     if not series84 and date < RULE_FROM:
-        errs.append("59㎡ 주간 읽기는 %s부터(실거주 제외 규칙이 처음부터 적용)" % RULE_FROM)
+        errs.append("59㎡ 일일 호가는 %s부터(실거주 제외 규칙이 처음부터 적용)" % RULE_FROM)
     reads = day.get("reads")
     if not isinstance(reads, list):
         return errs + ["reads가 목록이 아님"], warns, None
@@ -368,8 +382,14 @@ def append_rows(path, cols, rows, post_rule=False):
     os.replace(tmp, path)
 
 def main59(a, targets, day):
-    """59㎡대 주간 읽기: 검증(84와 같은 규칙) → data/naver_weekly59.csv 추가 → 빌드 → 게시 목록(3파일)."""
+    """59㎡대 일일 호가: 검증(84와 같은 규칙) → data/naver_asks_daily59.csv 추가 → 빌드 → 게시 목록(3파일).
+    --weekly59와 data/naver_weekly59/ 경로는 그대로 받아 같은 일을 한다(호환)."""
     t59 = targets59(targets)
+    src_csv = resolve_csv59()
+    if src_csv == CSV59_LEGACY and CSV59 == CSV59_CANON and not os.path.exists(CSV59):
+        os.makedirs(os.path.dirname(CSV59), exist_ok=True)
+        import shutil
+        shutil.copy2(src_csv, CSV59)
     ensure_cols(CSV59, COLS)
     main_rows = read_csv(CSV59)
     date_early = day.get("date") if isinstance(day, dict) else None
@@ -387,17 +407,20 @@ def main59(a, targets, day):
     order = [t["complex_id"] for t in t59["targets"] if t["complex_id"] in seen]
     rows = [{**{c: seen[cid].get(c) for c in COLS if c not in ("date", "complex_id", "source")}, "date": date, "complex_id": cid, "source": SOURCE}
             for cid in order]
-    print("검증 통과(59㎡ 주간): %s · %d개 단지%s" % (date, len(rows), " (--replace)" if a.replace else ""))
+    print("검증 통과(59㎡ 일일): %s · %d개 단지%s" % (date, len(rows), " (--replace)" if a.replace else ""))
     if a.dry_run:
         return 0
     if a.replace:
         write_all(CSV59, COLS, main_rows + rows)
     else:
         append_rows(CSV59, COLS, rows, post_rule=True)
-    arch = os.path.join(DATA, "naver_weekly59", date + ".json")
+    arch_dir = os.path.join(DATA, "naver_daily59")
+    os.makedirs(arch_dir, exist_ok=True)
+    arch = os.path.join(arch_dir, date + ".json")
     if os.path.abspath(a.day_json) != os.path.abspath(arch):
-        os.makedirs(os.path.dirname(arch), exist_ok=True)
         json.dump(day, open(arch, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 예전 경로에 원본이 없고 입력도 거기가 아니면 호환용으로 복사하지 않음(새 경로가 기준).
+    # 입력이 예전 경로여도 새 경로에 이미 썼으면 충분.
     print("추가 완료:", os.path.relpath(CSV59, HERE), "+%d" % len(rows))
     if a.no_build:
         return 0
@@ -408,18 +431,19 @@ def main59(a, targets, day):
         print("빌드 실패(rc=%d) — CSV는 추가됐고 기존 complexes.html은 그대로예요." % rc); return 3
     man = {"date": date, "push_files": [
         {"path": "complexes.html", "box_path": os.path.join(HERE, "complexes.html")},
-        {"path": "complexes-src/data/naver_weekly59.csv", "box_path": CSV59},
-        {"path": "complexes-src/data/naver_weekly59/%s.json" % date, "box_path": arch}],
-        "commit_message": "네이버 59㎡ 주간 호가 %s (%d개 단지)" % (date, len(rows)),
-        "note": "금요일에는 84㎡ 일일 게시 목록(4개)과 합쳐 중복(complexes.html)을 빼면 6개 → push_files 2회(4+2)."}
-    json.dump(man, open(os.path.join(DATA, "naver_weekly59_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("게시 목록: data/naver_weekly59_push_manifest.json ($file 3개)")
+        {"path": "complexes-src/data/naver_asks_daily59.csv", "box_path": CSV59},
+        {"path": "complexes-src/data/naver_daily59/%s.json" % date, "box_path": arch}],
+        "commit_message": "네이버 59㎡ 호가 %s (%d개 단지)" % (date, len(rows)),
+        "note": "매일 84 일일 4파일과 합치면 중복(complexes.html)을 빼 6개 → push_files 2회(4+2). 1회차: complexes.html, naver_asks_daily.csv, naver_asks_daily_extra.csv, naver_daily/<date>.json. 2회차: naver_asks_daily59.csv, naver_daily59/<date>.json."}
+    json.dump(man, open(os.path.join(DATA, "naver_daily59_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("게시 목록: data/naver_daily59_push_manifest.json ($file 3개)")
     return 0
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("day_json")
-    ap.add_argument("--weekly59", action="store_true", help="59㎡대 주간 읽기 파일(data/naver_weekly59/YYYY-MM-DD.json)")
+    ap.add_argument("--daily59", action="store_true", help="59㎡대 일일 호가 파일(data/naver_daily59/YYYY-MM-DD.json)")
+    ap.add_argument("--weekly59", action="store_true", help="--daily59와 같음(예전 이름, 그대로 동작)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--accept-outlier", action="append", default=[])
@@ -430,7 +454,7 @@ def main(argv=None):
         day = json.load(open(a.day_json, encoding="utf-8"))
     except Exception as e:
         print("읽기 실패:", e); return 2
-    if a.weekly59:
+    if a.daily59 or a.weekly59:
         return main59(a, targets, day)
     ensure_cols(CSV_MAIN, COLS); ensure_cols(CSV_EXTRA, XCOLS)
     main_rows, extra_rows = read_csv(CSV_MAIN), read_csv(CSV_EXTRA)
@@ -486,7 +510,7 @@ def main(argv=None):
         {"path": "complexes-src/data/naver_daily/%s.json" % date, "box_path": arch}],
         "commit_message": "네이버 호가 %s (%d개 단지)" % (date, len(rows))}
     json.dump(man, open(os.path.join(DATA, "naver_push_manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("게시 목록: data/naver_push_manifest.json (push_files 1회, $file 4개)")
+    print("게시 목록: data/naver_push_manifest.json (push_files 1회, $file 4개). 같은 날 59㎡ 호가도 있으면 두 목록을 합쳐 6파일 → 4+2.")
     return 0
 
 if __name__ == "__main__":

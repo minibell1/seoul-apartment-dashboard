@@ -29,7 +29,9 @@ OUT_HTML = os.path.join(HERE, "complexes.html")
 STATUS = os.path.join(DATA, "complexes_status.json")
 NAVER_CSV = os.path.join(DATA, "naver_asks_daily.csv")          # 네이버부동산 일일 최저 호가(추가 전용, ingest_naver.py)
 NAVER_X_CSV = os.path.join(DATA, "naver_asks_daily_extra.csv")  # 참고용 다른 평형 읽기(본 시리즈와 섞지 않음)
-NAVER59_CSV = os.path.join(DATA, "naver_weekly59.csv")          # 59㎡ 주간 최저 호가(금요일, ingest_naver.py --weekly59)
+NAVER59_CSV = os.path.join(DATA, "naver_asks_daily59.csv")      # 59㎡ 일일 최저 호가(ingest_naver.py --daily59)
+NAVER59_CSV_LEGACY = os.path.join(DATA, "naver_weekly59.csv")  # 예전 이름, 새 파일이 없을 때만 읽음
+
 NAVER_TGT = os.path.join(HERE, "naver_targets.json")
 NAVER_RULE_FROM = "2026-12-05"   # 실거주 제외·이상 저가 규칙을 적용한 첫날
 AREA59 = (55.0, 62.0)             # 59㎡ 보기에 쓰는 전용면적 범위(설정 area59로 덮어씀)
@@ -368,7 +370,8 @@ def build_data(cfg):
     if cfg.get("area59"):
         AREA59 = (float(cfg["area59"][0]), float(cfg["area59"][1]))
     naver, naver_x, ntg = read_naver({c["id"] for c in cfg["complexes"]})
-    naver59, _x59, _t59 = read_naver({c["id"] for c in cfg["complexes"]}, NAVER59_CSV)
+    nv59p = NAVER59_CSV if os.path.exists(NAVER59_CSV) else (NAVER59_CSV_LEGACY if (NAVER59_CSV==os.path.join(DATA,"naver_asks_daily59.csv") and os.path.exists(NAVER59_CSV_LEGACY)) else NAVER59_CSV)
+    naver59, _x59, _t59 = read_naver({c["id"] for c in cfg["complexes"]}, nv59p)
     asking = read_asking(ASK, {c["id"] for c in cfg["complexes"]}) if os.path.exists(ASK) else []
     complexes, report = [], {}
     latest_any = None
@@ -458,7 +461,7 @@ def build_data(cfg):
             "naver59_first_date": min((r["d"] for L in naver59.values() for r in L), default=None),
             "naver59_days": len({r["d"] for L in naver59.values() for r in L}),
             "naver59_rows": sum(len(L) for L in naver59.values()),
-            "naver59_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 59㎡대, 사람이 브라우저로 주 1회(금요일) 확인(매매·낮은 가격순, 실거주 가능 최저 호가)",
+            "naver59_source": "네이버부동산(fin.land.naver.com) 단지 매물 목록 — 59㎡대, 사람이 브라우저로 매일 확인(매매·낮은 가격순, 실거주 가능 최저 호가). 실거래는 매주.",
             "molit_from_cache": bool(cache),
             "source_molit": "국토교통부 아파트 매매 실거래가 상세 자료(공공데이터포털 API 15126468)",
             "source_molit_url": "https://www.data.go.kr/data/15126468/openapi.do",
