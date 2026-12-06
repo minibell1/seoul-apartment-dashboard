@@ -173,7 +173,7 @@ def events_from_reads(date, size, reads, history_rows, names, now=None):
             bits = [kind]
             if px is not None:
                 bits.append(eok(px))
-            loc = " ".join(s for s in ((x.get("dong") or "") and (str(x.get("dong")) + "동"), x.get("floor") or "", x.get("type") or "") if s)
+            loc = " ".join(s for s in ((x.get("dong") or "") and (str(x.get("dong")) if str(x.get("dong")).endswith("동") else str(x.get("dong")) + "동"), x.get("floor") or "", x.get("type") or "") if s)
             if loc:
                 bits.append(loc)
             if reason:
