@@ -1,0 +1,85 @@
+[
+ {
+  "complex_id": "js_finetop",
+  "naver_id": "103139",
+  "naver_name": "래미안송파파인탑",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYAzHyEBOAL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonAHYAWgAOeLF3U08sAGUkdMDgrB1FACUuAGEAUTxnTNKwCQkAXSA",
+  "types": [
+   "111.06A㎡ (전용87.05A)",
+   "111.15B㎡ (전용87.01B)",
+   "111.64C㎡ (전용87.01C)"
+  ]
+ },
+ {
+  "complex_id": "js_olympic",
+  "naver_id": "634",
+  "naver_name": "올림픽선수기자촌",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAGYALAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0dkIuhm5YAMpIsX4BWBqyAEpcAMIAonj28dlgIiIAukA",
+  "types": [
+   "112.4㎡ (전용83.06)"
+  ]
+ },
+ {
+  "complex_id": "ys_sb_sindonga",
+  "naver_id": "757",
+  "naver_name": "신동아",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7AFY%2BAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVDXS06sAFQaFjATzRZFYAIIBGPZu3YZFrEgB2Ac0vWAOQBXFBUsOlsnahcjAGUkAwhffyx1GQAlLgBhAFE8O1issGFhAF0gA",
+  "types": [
+   "103.02㎡ (전용95.66)"
+  ]
+ },
+ {
+  "complex_id": "dj_hs_centrevil1",
+  "naver_id": "100304",
+  "naver_name": "흑석한강센트레빌1차",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYBAZgEAWAL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonMQBaYTiAVjiAJndTTywAZSRMwOCsHUUAJS4AYQBRPGds8rAJCQBdIA",
+  "types": [
+   "106.97C㎡ (전용84.91C)",
+   "107.79B㎡ (전용84.84B)",
+   "110.32D㎡ (전용84.89D)",
+   "111.79A㎡ (전용84.84A)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYBAZgEAWAL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonN2oPcwBlJFMIQOCsHUUAJS4AYQBRPGdEvLAJCQBdIA",
+  "types_59": [
+   "85.55A㎡ (전용59.95A)"
+  ]
+ },
+ {
+  "complex_id": "dj_hs_centrevil2",
+  "naver_id": "102641",
+  "naver_name": "흑석한강센트레빌2차",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYATADYALHwC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsSu1iQA7AHN7RwA5AFcULSw6ZwBOAFpBBIBmBLEEgHYEkQSAVgSADg8zLywAZSRSoJCsXSUAJS4AYQBRPBdy5rBJSQBdIA",
+  "types": [
+   "111.14G㎡ (전용84.95G)",
+   "111.19H㎡ (전용84.98H)",
+   "111.26A㎡ (전용84.94A)",
+   "111.29B㎡ (전용84.99B)",
+   "111.34E㎡ (전용84.97E)",
+   "111.38D㎡ (전용84.96D)",
+   "111.94C㎡ (전용84.98C)",
+   "112.48F㎡ (전용84.99F)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYATADYALHwC%2B1JlnoIAFgAV6jFrHCkARnDD0iEBNip66Bo1gAqDQpYCeaLOrABBPif2HsAZSRmIAHYA5vaOukoASlwAwgCieC7e0R7%2BFkp2WEjBoVgAcgCuKFpYdM5CALTukpIAukA",
+  "types_59": [
+   "80.03B㎡ (전용59.96B)",
+   "80.61A㎡ (전용59.95A)"
+  ]
+ },
+ {
+  "complex_id": "dj_hs_riverheim",
+  "naver_id": "113292",
+  "naver_name": "아크로리버하임",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwDMAJgCcwgL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonABYAWgBWeIA2eIB2d1NPLABlJGzA4KwdRQAlLgBhAFE8Z1zKsAkJAF0gA",
+  "types": [
+   "112.55A㎡ (전용84.91A)",
+   "112.55B㎡ (전용84.91B)",
+   "112.91C㎡ (전용84.75C)",
+   "113.9T㎡ (전용84.91T)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwDMAJgCcwgL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonPgBaYXdTTywAZSRkwOCsHUUAJS4AYQBRPGdUwrAJCQBdIA",
+  "types_59": [
+   "80.1A㎡ (전용59.91A)",
+   "81.04B㎡ (전용59.57B)"
+  ]
+ }
+]
