@@ -293,6 +293,30 @@
    "last": "2020-06-20"
   }
  },
+ "dc_mido": {
+  "name": "대치미도",
+  "matched": 93,
+  "valid": 86,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "한보미도맨션1": 54,
+   "한보미도맨션2": 39
+  },
+  "area_hist_all_bands": {
+   "한보미도맨션1|128": 68,
+   "한보미도맨션1|161": 21,
+   "한보미도맨션1|191": 7,
+   "한보미도맨션1|84": 54,
+   "한보미도맨션2|115": 28,
+   "한보미도맨션2|126": 51,
+   "한보미도맨션2|159": 10,
+   "한보미도맨션2|190": 13,
+   "한보미도맨션2|85": 39
+  },
+  "umd_top_names": {},
+  "s59": null
+ },
  "js_jugong5": {
   "name": "잠실주공5단지",
   "matched": 321,
@@ -366,6 +390,35 @@
    "cancelled": 2,
    "dup_removed": 0,
    "last": "2026-07-07"
+  }
+ },
+ "js_trigium": {
+  "name": "잠실 트리지움",
+  "matched": 360,
+  "valid": 343,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "트리지움": 360
+  },
+  "area_hist_all_bands": {
+   "트리지움|115": 62,
+   "트리지움|149": 38,
+   "트리지움|60": 167,
+   "트리지움|85": 360
+  },
+  "umd_top_names": {},
+  "s59": {
+   "sizes": [
+    [
+     59.88,
+     165
+    ]
+   ],
+   "valid": 165,
+   "cancelled": 2,
+   "dup_removed": 0,
+   "last": "2026-11-14"
   }
  },
  "js_helio": {
