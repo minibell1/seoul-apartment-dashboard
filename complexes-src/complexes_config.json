@@ -237,6 +237,28 @@
    "note": ""
   },
   {
+   "id": "dc_mido",
+   "name": "대치미도",
+   "region": "대치·개포",
+   "gu": "강남구",
+   "lawd_cd": "11680",
+   "umd": "대치동",
+   "apt_names": [
+    "한보미도맨션1",
+    "한보미도맨션2",
+    "한보미도맨션"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(34평형)",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "실거래 확인(2026-12-06): 국토부 단지명 '한보미도맨션1'(전용 84.48㎡)·'한보미도맨션2'(전용 84.96㎡)(대치동 511, 1983·1985년 준공)를 합산. 그 밖에 128·161·191㎡ 등 큰 평형은 제외. 55~62㎡ 거래는 없어 59 보기는 '59 없음'.",
+   "suggested": false,
+   "naver_url": null,
+   "note": "사용자 요청 추가(2026-12-06). 네이버 URL 대기(TODO). 블로그 인용 호가 없음."
+  },
+  {
    "id": "js_jugong5",
    "name": "잠실주공5단지",
    "region": "잠실",
@@ -298,6 +320,26 @@
    "suggested": false,
    "naver_url": "https://new.land.naver.com/complexes/1147",
    "note": ""
+  },
+  {
+   "id": "js_trigium",
+   "name": "잠실 트리지움",
+   "region": "잠실",
+   "gu": "송파구",
+   "lawd_cd": "11710",
+   "umd": "잠실동",
+   "apt_names": [
+    "트리지움"
+   ],
+   "area_min": 84,
+   "area_max": 85.99,
+   "pyeong_label": "전용 84㎡(34평형)",
+   "blog_label": "",
+   "area_verified": true,
+   "area_note": "실거래 확인(2026-12-06): 국토부 단지명 '트리지움'(송파구 잠실동, 2007년 준공). 84㎡ 타입 전용 84.83·84.95·84.97㎡(국민평형). 59㎡대는 전용 59.88㎡(거래 167건).",
+   "suggested": false,
+   "naver_url": null,
+   "note": "사용자 요청 추가(2026-12-06). 네이버 URL 대기(TODO). 블로그 인용 호가 없음."
   },
   {
    "id": "js_helio",

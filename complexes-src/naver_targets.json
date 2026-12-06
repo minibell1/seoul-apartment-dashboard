@@ -413,6 +413,26 @@
    "setup_note_59": "2026-12-05 추가. 국토부 59㎡대 전용 59.99 (거래 1건)."
   },
   {
+   "complex_id": "dc_mido",
+   "name": "대치미도",
+   "naver_id": "105",
+   "naver_name": "한보미도맨션1,2차",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYArAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCffVp3ZZlrEgB2Acys2AOQBXFFUsOjs%2BAFohZ0NXLABlJHjffywNWQAlLgBhAFE8e0TcsBERAF0gA",
+   "types": [
+    "113.31㎡ (전용84.48)",
+    "114.77㎡ (전용84.96)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-06 추가(사용자 요청). 국토부 '한보미도맨션1'(전용 84.48㎡)·'한보미도맨션2'(전용 84.96㎡), 강남구 대치동 = 네이버 '한보미도맨션1,2차'(complexId 105, 한 단지로 표시). 84 타입 113.31㎡(전용84.48)·114.77㎡(전용84.96). 59㎡ 타입 없음(가장 작은 평형이 전용84.48) → 84만. 2026-12-06 11:05경 일반 브라우징으로 읽은 URL(layer= 토큰: 매매 A1·PRICE_ASC·complexId 105 확인).",
+   "url_verified": true,
+   "required_from": "2026-12-06",
+   "has59": false
+  },
+  {
    "complex_id": "js_jugong5",
    "name": "잠실주공5단지",
    "naver_id": "639",
@@ -510,6 +530,42 @@
    "naver_pending_59": false,
    "url_verified_59": true,
    "setup_note_59": "2026-12-05 추가. 국토부 59㎡대 전용 59.99 (거래 51건)."
+  },
+  {
+   "complex_id": "js_trigium",
+   "name": "잠실 트리지움",
+   "naver_id": "19127",
+   "naver_name": "트리지움",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4%2BAJgDsAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIJ8ju-dgU2sSAHYBzW3sAOQBXFA0sOkdhAFoAZliAFjcTDywAZSQ0gKCsbQUAJS4AYQBRPCcMkrBxcQBdIA",
+   "types": [
+    "110.54㎡ (전용84.83)",
+    "110.84A㎡ (전용84.95A)",
+    "110.86B㎡ (전용84.97B)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-06 추가(사용자 요청). 국토부 '트리지움'(송파구 잠실동) = 네이버 '잠실 트리지움'(complexId 19127, 3,696세대). 84 타입 110.54㎡(전용84.83)·110.84A(전용84.95A)·110.86B(전용84.97B). layer= 토큰: 매매 A1·PRICE_ASC·complexId 19127 확인.",
+   "url_verified": true,
+   "required_from": "2026-12-06",
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.88
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4%2BAJgDsAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIJ8ju-dgU2sSAHYBzW3sAOQBXFA0sOkdXanczAGUkEwgAoKxtBQAlLgBhAFE8JwTcsHFxAF0gA",
+   "types_59": [
+    "84.7㎡ (전용59.88)"
+   ],
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "required_from_59": "2026-12-06",
+   "setup_note_59": "2026-12-06 추가. 국토부 59㎡대 전용 59.88㎡(거래 167건)=네이버 84.7㎡(전용59.88)·740세대. layer= 토큰 확인(PRICE_ASC·19127)."
   },
   {
    "complex_id": "js_helio",
