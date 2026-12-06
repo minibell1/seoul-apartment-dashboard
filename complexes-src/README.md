@@ -3,10 +3,11 @@
 단독 페이지 `complexes.html` (데이터·글꼴 내장, 오프라인 동작). 사이트 루트에 `complexes.html`로 두면 상단 "← 지역별 가격지수 대시보드"가 `./`로 연결.
 
 - `complexes_config.json` 단지 목록(이름·권역·시군구코드·법정동·국토부 단지명 후보·전용면적 범위·네이버 URL). 재생성: `tools_make_config.py`
-- `naver_targets.json` **네이버 일일 호가(84 중심·59㎡대)의 단일 기준**: 33개 단지 naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
+- `naver_targets.json` **네이버 일일 호가(84 중심·59㎡대)의 단일 기준**: 39개 단지 naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
 - `data/naver_asks_daily.csv` 네이버 일일 최저 호가(추가 전용, 하루 단지당 1행) · `data/naver_asks_daily_extra.csv` 참고용 다른 평형(본 시리즈와 섞지 않음) · `data/naver_daily/YYYY-MM-DD.json` 하루치 원본
 - `ingest_naver.py` 하루치 JSON 검증 → CSV 추가 → 빌드 → `data/naver_push_manifest.json` (59㎡ 호가는 `--daily59`, 아래 '매일: 59㎡대 호가')
 - `apply_naver_targets.py` 도우미가 찾은 네이버 id·필터 URL(84 `filtered_url`, 59 `filtered_url_59`)을 `naver_targets.json`에 검증하며 합침(`tools_make_naver_targets.py` 대신 사용)
+- 화면 추가(2026-12-07): 호가−최근 실거래 갭에서, 최근 1건이 직전 3~5건 중위(같은 평형·해제 제외)와 10% 이상 다르면 ‘이상치 가능’을 표시하고 최근 3건(2건이면 2건) 중위 대비 갭을 함께 보여 줘요. 실거래 평당가도 같은 기준입니다.
 - 화면 추가(2026-12-06): 단지 상세 아래 3줄(59 vs 84 평당가·호가−최근 실거래·최저가 매물 층)과 하단 '평형 비교' 표. 평당가는 전용면적÷3.3058 기준, 층은 저층=1~5층 또는 '저'·중·고층=6층 이상 또는 '중/고'(저장된 `lowest_floor` 사용). 해제 거래는 모든 계산에서 제외.
 - `data/notes_log.csv` 특이사항 기록(추가 전용). ingest가 제외·이상 저가·전일 5% 이상 변동·기록 최저를 자동으로 남기고, 수동은 `python3 add_note.py --complex md_7 --size 59 --type url_fix --detail "..."` (`notes_log.py --backfill YYYY-MM-DD`로 그날 자동 행을 다시 씀).
 - `data/naver_asks_daily59.csv` 59㎡대 일일 최저 호가(추가 전용, 열은 84 일일 CSV와 같음, 84 기록과 섞지 않음) · `data/naver_daily59/YYYY-MM-DD.json` 하루치 원본. 예전 이름 `data/naver_weekly59.csv`·`data/naver_weekly59/`는 새 파일이 없을 때만 읽고, `--weekly59`는 `--daily59`와 같음.

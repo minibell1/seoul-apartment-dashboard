@@ -174,9 +174,10 @@ check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"]
 check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_riverxi"]["deals"] and C["dj_sd_roypark"]["deals"] and N["dj_hs_riverxi"] and N["dj_sd_roypark"])
 check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
       and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
-check("네이버 링크 = 필터된 fin.land 목록(33개 모두)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]))
+_pend={"js_finetop","js_olympic","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim"}
+check("네이버 링크: 39곳 전부 필터된 fin.land URL(12-07 추가 6곳 포함)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]) and all("layer=" in c["naver_url"] for c in D["complexes"] if c["id"] in _pend))
 # ---- 한가람·강촌, 59㎡대 보기 ----
-check("대표단지 33곳 · 한가람(#30)·강촌(#31)은 용산·성동", len(D["complexes"])==33 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
+check("대표단지 39곳 · 한가람·강촌은 용산·성동", len(D["complexes"])==39 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
 
 # ---- 해제(cancelled) 거래는 모든 계산에서 제외 ----
 _dl = [{"d":"2026-10-23","p":377700,"f":5,"a":76.5,"x":1,"xd":"2026-11-11","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""},
@@ -209,6 +210,17 @@ if os.path.exists(_prod):
     _mi, _tr = _pc["dc_mido"], _pc["js_trigium"]
     check("대치미도 매칭: 84.48(미도1)·84.96(미도2)만, 59 없음(s59 None), 차수별 parts 2개", _mi["stats"]["n"]>50 and {d[3] for d in _mi["deals"]} <= {84.48, 84.96} and len(_mi["parts"])==2 and _mi["s59"] is None)
     check("트리지움 매칭: 84.83·84.95·84.97, 59는 전용 59.88만", _tr["stats"]["n"]>200 and {d[3] for d in _tr["deals"]} <= {84.83, 84.95, 84.97} and _tr["s59"] and [a for a,_ in _tr["s59"]["sizes"]]==[59.88])
+
+    _cfg = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "complexes_config.json"), encoding="utf-8"))["complexes"]}
+    check("센트레빌 1·2차는 국토부 이름이 달라 섞이지 않음", "흑석한강센트레빌Ⅱ" not in _cfg["dj_hs_centrevil1"]["apt_names"] and "흑석한강센트레빌" in _cfg["dj_hs_centrevil1"]["apt_names"] and "흑석한강센트레빌Ⅱ" in _cfg["dj_hs_centrevil2"]["apt_names"])
+    _c1,_c2,_rh=_pc["dj_hs_centrevil1"],_pc["dj_hs_centrevil2"],_pc["dj_hs_riverheim"]
+    check("센트레빌 1차 매칭: 흑석동 84.84·84.89·84.91, 59는 59.95", _c1["umd"]=="흑석동" and {d[3] for d in _c1["deals"]}<={84.84,84.89,84.91} and _c1["stats"]["n"]==110 and _c1["s59"] and [a for a,_ in _c1["s59"]["sizes"]]==[59.95])
+    check("센트레빌 2차 매칭: 흑석동 84.95–84.99, 59는 59.95·59.97, 1차와 단지명 안 겹침", _c2["umd"]=="흑석동" and {d[3] for d in _c2["deals"]}<={84.95,84.97,84.98,84.99} and _c2["stats"]["n"]==140 and {d[8] for d in _c2["deals"]}=={"흑석한강센트레빌Ⅱ"} and [a for a,_ in _c2["s59"]["sizes"]]==[59.95,59.97])
+    check("아크로리버하임 매칭: 흑석동 84.75·84.91·84.92, 59는 59.58·59.92", _rh["umd"]=="흑석동" and {d[3] for d in _rh["deals"]}<={84.75,84.91,84.92} and _rh["stats"]["n"]>=140 and [a for a,_ in _rh["s59"]["sizes"]]==[59.58,59.92])
+    _ft,_ol,_sd=_pc["js_finetop"],_pc["js_olympic"],_pc["ys_sb_sindonga"]
+    check("래미안파인탑(84 대체 87㎡): 송파동 87.01·87.05만, 59 없음, area_verified=false", _ft["umd"]=="송파동" and {d[3] for d in _ft["deals"]}<={87.01,87.05} and _ft["stats"]["n"]==49 and _ft["s59"] is None and _cfg["js_finetop"]["area_verified"] is False)
+    check("올림픽선수기자촌(84 대체 83.06): 방이동 1·2·3단지 합산, 83.06만, 59 없음, parts 3개", _ol["umd"]=="방이동" and {d[3] for d in _ol["deals"]}=={83.06} and _ol["stats"]["n"]==305 and _ol["s59"] is None and len(_ol["parts"])==3)
+    check("서빙고 신동아(84 대체 95.66): 서빙고동만, 보광동 신동아1 제외, 59 없음", _sd["umd"]=="서빙고동" and {d[3] for d in _sd["deals"]}=={95.66} and _sd["stats"]["n"]==38 and _sd["s59"] is None and all(d[8]=="신동아" for d in _sd["deals"]))
 hg, gc = C["ys_hangaram"], C["ys_gangchon"]
 check("한가람 84: 이촌동만(서빙고동 제외)·84~85.99만", len(hg["deals"])==2 and all(84 <= d[3] <= 85.99 for d in hg["deals"]) and all(d[1]!=111222 for d in hg["deals"]))
 check("강촌 84: 2건 · 호가 없음(픽스처 CSV에 없음)", len(gc["deals"])==2 and not gc["naver"])

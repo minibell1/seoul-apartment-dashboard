@@ -59,6 +59,8 @@ tbody tr.focus td{background:var(--accent-soft)}
 .tag.sg{background:#F1EAFE;color:#510DBC}
 .tag.low{background:#FFF1E0;color:#9A5200}
 .tag.mid{background:#E6EEFB;color:#234E9B}
+.tag.out{background:#FBE4E6;color:#9B1C2C}
+.cmptbl td.gap{white-space:normal;max-width:240px;line-height:1.35}
 .lines{display:grid;gap:3px;margin:2px 0 8px;font-size:12.5px;line-height:1.5;color:var(--ink2)}
 .lines .ln b{font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums}
 .lines .lk{display:inline-block;min-width:112px;color:var(--ink3);font-weight:600}
@@ -225,7 +227,7 @@ footer{font-size:12px;color:var(--ink3);margin-top:16px;line-height:1.6}
 <section class="card block" id="cmpblock">
   <div class="cardhead"><h2>평형 비교 · 호가−실거래 · 최저가 층 <span class="hint" id="cmphint"></span></h2><span class="hint">단지마다 한 줄 · 행을 누르면 위 차트로 이동 · 보기(84/59) 전환과 상관없이 두 평형을 같이 보여 줘요</span></div>
   <div class="twrap"><table class="cmptbl" id="cmptbl"><thead><tr><th class="nos" style="text-align:left" rowspan="2">단지</th><th class="nos" colspan="3">평당 호가(전용 기준)</th><th class="nos" colspan="3">평당 실거래(전용 기준, 최근 1건)</th><th class="nos" colspan="2">호가 − 최근 실거래</th><th class="nos" colspan="2">최저가 매물 층</th></tr><tr><th class="nos">84</th><th class="nos">59</th><th class="nos">59 vs 84</th><th class="nos">84</th><th class="nos">59</th><th class="nos">59 vs 84</th><th class="nos">84</th><th class="nos">59</th><th class="nos">84</th><th class="nos">59</th></tr></thead><tbody id="cmpbody"></tbody></table></div>
-  <div class="hint" style="margin-top:8px"><b>평당가</b> = 가격(만원) ÷ (전용면적 ÷ 3.3058). 공급면적이 아니라 <b>전용면적</b> 기준이라 흔히 말하는 “평당 얼마”보다 큽니다. 호가는 실거주 가능 최저 호가와 그 매물의 전용면적(카드의 타입 이름에서 읽고, 없으면 2024~ 실거래 중위 전용면적), 실거래는 해제를 뺀 가장 최근 1건과 그 거래의 전용면적이에요. <b>59 vs 84</b> = 59 평당가가 84 평당가보다 몇 % · 몇 만원/평 높은지(낮으면 −), 한쪽이라도 없으면 ‘–’. 갭 = 호가 − 최근 실거래(억·%). <b>층</b>: 저층 = 1~5층 또는 ‘저’ 표기, 중·고층 = 6층 이상 또는 ‘중/고’ 표기(카드에 층 구간만 나오면 그 구간 기준).</div>
+  <div class="hint" style="margin-top:8px"><b>평당가</b> = 가격(만원) ÷ (전용면적 ÷ 3.3058). 공급면적이 아니라 <b>전용면적</b> 기준이라 흔히 말하는 “평당 얼마”보다 큽니다. 호가는 실거주 가능 최저 호가와 그 매물의 전용면적(카드의 타입 이름에서 읽고, 없으면 2024~ 실거래 중위 전용면적), 실거래는 해제를 뺀 가장 최근 1건과 그 거래의 전용면적이에요. <b>59 vs 84</b> = 59 평당가가 84 평당가보다 몇 % · 몇 만원/평 높은지(낮으면 −), 한쪽이라도 없으면 ‘–’. 갭 = 호가 − 최근 실거래(억·%, 해제 제외). 최근 1건이 직전 3~5건 중위와 <b>10% 이상</b> 다르면 <span class="tag out">이상치 가능</span>을 붙이고, 같은 칸에 최근 3건(2건뿐이면 2건) 중위 대비 갭도 보여 줘요. 실거래 평당가도 최근 1건 기준이라 이상치면 중위 평당가를 함께 적어요. <b>층</b>: 저층 = 1~5층 또는 ‘저’ 표기, 중·고층 = 6층 이상 또는 ‘중/고’ 표기(카드에 층 구간만 나오면 그 구간 기준).</div>
 </section>
 
 <section class="card block">
@@ -347,15 +349,28 @@ function ppS(x){ return x==null?"–":commas(x)+"만"; }
 function ppDiff(x){ if(x==null) return "–"; var r=Math.round(x); return (r>0?"+":r<0?"−":"")+commas(Math.abs(r))+"만원/평"; }
 function areaOfTy(ty){ if(!ty) return null; var m=/전용\s*([\d.]+)/.exec(ty)||/\(\s*(\d+(?:\.\d+)?)/.exec(ty); var a=m?parseFloat(m[1]):null; return (a&&a>=30&&a<=250)?a:null; }
 function medArea(v){ var L=v.filter(function(d){return d[0]>="2024-01-01";}); if(!L.length) L=v; if(!L.length) return null; var a=L.map(function(d){return d[3];}).sort(function(x,y){return x-y;}); return a[Math.floor(a.length/2)]; }
+function medianNum(a){ if(!a||!a.length) return null; var s=a.slice().sort(function(x,y){return x-y;}), n=s.length, h=n>>1; return n%2?s[h]:(s[h-1]+s[h])/2; }
+var OUTLIER_PCT=0.10; // 최근 1건이 직전 3~5건 중위와 이 비율 이상 차이이면 이상치 가능
+function outlierOf(v){
+  var last=v.length?v[v.length-1]:null, prev=v.slice(0,-1), nPrev=Math.min(5,prev.length);
+  var medPrev=nPrev>=3?medianNum(prev.slice(-nPrev).map(function(d){return d[1];})):null;
+  var flag=!!(last&&medPrev&&Math.abs(last[1]/medPrev-1)>=OUTLIER_PCT);
+  var n3=Math.min(3,v.length), slice3=n3>=2?v.slice(-n3):[], med3=n3>=2?medianNum(slice3.map(function(d){return d[1];})):null;
+  var pp3=n3>=2?medianNum(slice3.map(function(d){return d[1]/(d[3]/M2PY);})):null;
+  return {flag:flag, medPrev:medPrev, nPrev:nPrev, med3:med3, n3:n3>=2?n3:0, pp3:pp3, thresh:OUTLIER_PCT};
+}
 function sideData(cs){
   var v=(cs.deals||[]).filter(function(d){return !d[4];}), last=v.length?v[v.length-1]:null;
   var N=cs.naver||[], n1=N.length?N[N.length-1]:null, ask=(n1&&n1.p!=null)?n1:null;
   var aA=null, aSrc=null;
   if(ask){ aA=areaOfTy(ask.ty); aSrc=aA?"ty":null; if(!aA){ aA=medArea(v); aSrc=aA?"med":null; } }
-  var out={last:last, ask:ask, areaAsk:aA, areaApprox:aSrc==="med"};
+  var oi=outlierOf(v);
+  var out={last:last, ask:ask, areaAsk:aA, areaApprox:aSrc==="med", v:v};
   out.ppDeal=last?last[1]/(last[3]/M2PY):null;
   out.ppAsk=(ask&&aA)?ask.p/(aA/M2PY):null;
   out.gap=(ask&&last)?ask.p-last[1]:null; out.gapPct=(ask&&last)?ask.p/last[1]-1:null;
+  out.out=oi.flag; out.medPrev=oi.medPrev; out.nPrev=oi.nPrev; out.med3=oi.med3; out.n3=oi.n3; out.ppDeal3=oi.pp3;
+  out.gap3=(ask&&oi.med3!=null)?ask.p-oi.med3:null; out.gap3Pct=(ask&&oi.med3)?ask.p/oi.med3-1:null;
   out.fl=ask?ask.fl:null; out.flc=ask?floorCls(ask.fl):null;
   return out;
 }
@@ -365,11 +380,18 @@ function cmpOf(c){
   return {a:a, b:b, premAsk:b?prem(b.ppAsk,a.ppAsk):null, premDeal:b?prem(b.ppDeal,a.ppDeal):null, has59:!!b};
 }
 function premTxt(p){ return p?'<b class="'+cls(p.pct)+'">'+pct(p.pct)+'</b> ('+ppDiff(p.diff)+')':'–'; }
-function gapTxt(sd){ return (sd&&sd.gap!=null)?'<b class="'+cls(sd.gap)+'">'+sgn(sd.gap)+'</b> ('+pct(sd.gapPct)+')':'–'; }
+function outTag(sd){ return (sd&&sd.out)?'<span class="tag out" title="최근 1건이 직전 3~5건 중위(같은 평형, 해제 제외)와 10% 이상 차이">이상치 가능</span>':''; }
+function ppDealTxt(sd){ if(!sd||sd.ppDeal==null) return '–'; var t=ppS(sd.ppDeal)+'/평'+outTag(sd); if(sd.out&&sd.ppDeal3!=null) t+=' <span class="hint">최근 '+sd.n3+'건 중위 '+ppS(sd.ppDeal3)+'/평</span>'; return t; }
+function gapTxt(sd){
+  if(!sd||sd.gap==null) return '–';
+  var t='<b class="'+cls(sd.gap)+'">'+sgn(sd.gap)+'</b> ('+pct(sd.gapPct)+')'+outTag(sd);
+  if(sd.n3>=2&&sd.gap3!=null) t+=' <span class="hint">최근 '+sd.n3+'건 중위 대비 <b class="'+cls(sd.gap3)+'">'+sgn(sd.gap3)+'</b> ('+pct(sd.gap3Pct)+')</span>';
+  return t;
+}
 function flTxt(sd){ if(!sd||!sd.ask) return '–'; return (floorTag(sd.fl)||'<span class="na">층 미상</span>')+' <span class="hint">'+esc(sd.fl||'')+'</span>'; }
 function linesHTML(c){
   var m=cmpOf(c), a=m.a, b=m.b;
-  var l1='<div class="ln" data-ln="py"><span class="lk">59 vs 84 평당가</span>호가 '+premTxt(m.premAsk)+(m.premAsk?' <span class="hint">· 84 '+ppS(a.ppAsk)+'/평 → 59 '+ppS(b.ppAsk)+'/평</span>':'')+' · 실거래(최근 1건) '+premTxt(m.premDeal)+(m.premDeal?' <span class="hint">· 84 '+ppS(a.ppDeal)+'/평 → 59 '+ppS(b.ppDeal)+'/평 ('+md(a.last[0])+' · '+md(b.last[0])+')</span>':'')+'</div>';
+  var l1='<div class="ln" data-ln="py"><span class="lk">59 vs 84 평당가</span>호가 '+premTxt(m.premAsk)+(m.premAsk?' <span class="hint">· 84 '+ppS(a.ppAsk)+'/평 → 59 '+ppS(b.ppAsk)+'/평</span>':'')+' · 실거래(최근 1건) '+premTxt(m.premDeal)+(m.premDeal?' <span class="hint">· 84 '+ppDealTxt(a)+' → 59 '+(b?ppDealTxt(b):'–')+' ('+md(a.last[0])+' · '+md(b.last[0])+')</span>':'')+'</div>';
   var l2='<div class="ln" data-ln="gap"><span class="lk">호가 − 최근 실거래</span>84 '+gapTxt(a)+' · 59 '+(m.has59?gapTxt(b):'<span class="na">없음</span>')+(a.ask&&a.ask.abn?' <span class="tag abn">84 이상 저가</span>':'')+(b&&b.ask&&b.ask.abn?' <span class="tag abn">59 이상 저가</span>':'')+'</div>';
   var l3='<div class="ln" data-ln="fl"><span class="lk">최저가 매물 층</span>84 '+flTxt(a)+' · 59 '+(m.has59?flTxt(b):'<span class="na">없음</span>')+'</div>';
   return l1+l2+l3;
@@ -381,8 +403,8 @@ function renderCmp(){
     var m=cmpOf(c), a=m.a, b=m.b, id=BYID[c.id]?' data-id="'+c.id+'"':'';
     return '<tr'+id+(S.sel===c.id?' class="focus"':'')+'><td><span class="cn">'+esc(c.name)+'</span></td>'+
       '<td class="n">'+ppS(a.ppAsk)+'</td><td class="n">'+(m.has59?ppS(b.ppAsk):'<span class="na">59 없음</span>')+'</td><td class="n">'+premTxt(m.premAsk)+'</td>'+
-      '<td class="n">'+ppS(a.ppDeal)+'</td><td class="n">'+(m.has59?ppS(b.ppDeal):'<span class="na">–</span>')+'</td><td class="n">'+premTxt(m.premDeal)+'</td>'+
-      '<td class="n">'+gapTxt(a)+'</td><td class="n">'+(m.has59?gapTxt(b):'–')+'</td>'+
+      '<td class="n">'+ppDealTxt(a).replace("/평","")+'</td><td class="n">'+(m.has59?ppDealTxt(b).replace("/평",""):'<span class="na">–</span>')+'</td><td class="n">'+premTxt(m.premDeal)+(a.out||(b&&b.out)?outTag(a.out?a:b):'')+'</td>'+
+      '<td class="n gap">'+gapTxt(a)+'</td><td class="n gap">'+(m.has59?gapTxt(b):'–')+'</td>'+
       '<td class="n">'+flTxt(a)+'</td><td class="n">'+(m.has59?flTxt(b):'–')+'</td></tr>';
   }).join("");
   $("cmpbody").innerHTML=h||'<tr><td colspan="11" class="l na">해당 권역 단지 없음</td></tr>';
@@ -713,7 +735,7 @@ S.sel=BYID[h0]?h0:CX[0].id; if(!CX.some(function(c){return c.deals.length;})) S.
 if(BYID[h0]&&BYID[h0].suggested){ S.sg=true; $("showsg").checked=true; }
 bindChart(); bindManage(); rerender();
 if(/[?&]view=59\b/.test(location.search)&&ALL.some(has59)) setView("59");
-window.__cx={S:S,summary:summary,updateDetail:updateDetail,cmpOf:cmpOf,sideData:sideData,prem:prem,floorCls:floorCls,areaOfTy:areaOfTy,validateAsk:validateAsk,select:select,setView:setView,view:function(){return V;},exclKind:exclKind,exclTxt:exclTxt};
+window.__cx={S:S,summary:summary,updateDetail:updateDetail,cmpOf:cmpOf,sideData:sideData,prem:prem,floorCls:floorCls,areaOfTy:areaOfTy,validateAsk:validateAsk,select:select,setView:setView,view:function(){return V;},exclKind:exclKind,exclTxt:exclTxt,outlierOf:outlierOf,OUTLIER_PCT:OUTLIER_PCT};
 })();
 </script>
 </body>
