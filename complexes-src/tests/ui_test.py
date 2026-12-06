@@ -57,7 +57,7 @@ async def run():
         await pg.click('#perseg button[data-p="2y"]')
         ck("해제 거래 목록에 취소선·배지", await pg.locator("#dlbody tr.x .tag.x").count() >= 1)
         await pg.click('#regseg button[data-r="잠실"]'); await pg.wait_for_timeout(100)
-        n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 6개: 트리지움 포함)", n == 6, n)
+        n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 8개: 파인탑·선수촌 포함)", n == 8, n)
         await pg.click('#regseg button[data-r="전체"]')
         await pg.click('#sum th[data-k="askChg"]'); first = await pg.locator("#sum tbody tr").first.get_attribute("data-id")
         sk = await pg.locator('#sum tbody tr[data-id="dc_sunkyung"]').text_content()
@@ -175,7 +175,7 @@ async def run():
         await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_13_parkxi.png")
         await pg.click('#regseg button[data-r="동작(흑석)"]'); await pg.wait_for_timeout(150)
         ids2 = await pg.evaluate("[...document.querySelectorAll('#sum tbody tr[data-id]')].map(r=>r.dataset.id)")
-        ck("동작(흑석) 권역 필터 → 흑석리버파크자이 1개", ids2==["dj_hs_riverxi"], ids2)
+        ck("동작(흑석) 권역 필터 → 자이·센트레빌1·2·리버하임 4개", sorted(ids2)==["dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim","dj_hs_riverxi"], ids2)
         hx = await pg.locator('#sum tbody tr[data-id="dj_hs_riverxi"]').text_content()
         if NV.get("dj_hs_riverxi") and NV["dj_hs_riverxi"][-1].get("p"):
             ck("흑석리버파크자이 호가 표시", eokS(NV["dj_hs_riverxi"][-1]["p"]) in hx and "수집 예정" not in hx, hx[:80])
@@ -236,7 +236,7 @@ async def run():
         await pg.goto("file://" + HTML + "#dc_eunma"); await pg.wait_for_timeout(300)
         CXS = DATA["complexes"]; S59 = [c for c in CXS if c.get("s59")]; N59 = [c for c in CXS if not c.get("s59")]
         vis84 = [c for c in CXS if not c.get("suggested")]; vis59 = [c for c in S59 if not c.get("suggested")]
-        ck("대표단지 33곳(한가람·강촌·대치미도·트리지움 포함)", len(CXS) == 33 and {"ys_hangaram", "ys_gangchon", "dc_mido", "js_trigium"} <= {c["id"] for c in CXS}, len(CXS))
+        ck("대표단지 39곳(12-07 추가 6곳 포함)", len(CXS) == 39 and {"ys_hangaram","dc_mido","js_trigium","js_finetop","js_olympic","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim"} <= {c["id"] for c in CXS}, len(CXS))
         ck("기본 보기는 대표 평형(84 중심)", await pg.evaluate("window.__cx.view()") == "84" and await pg.locator("#viewseg button.on").get_attribute("data-v") == "84")
         ck("84 보기 행 수 = 비제안 단지 수", await pg.locator("#sum tbody tr").count() == len(vis84), len(vis84))
         ck("59 보기 버튼에 단지 수 표시", str(len(vis59)) + "개" in (await pg.text_content("#n59")), await pg.text_content("#n59"))
@@ -314,6 +314,26 @@ async def run():
         else:
             ck("해제 거래 사례 없음(건너뜀)", True)
         ck("해제 거래 안내: 평당가·갭·건수 계산에서 제외한다고 설명", "평당가" in (await pg.text_content("#cmpblock")) and "해제" in (await pg.text_content("#manage")))
+        # ---- 호가−실거래 갭 이상치(최근 1건 vs 직전 3~5건 중위 10%) ----
+        ck("이상치 임계값은 10%", await pg.evaluate("window.__cx.OUTLIER_PCT") == 0.10)
+        syn = await pg.evaluate("""(()=>{const v=[[ "2026-10-01",500000,8,84.9,0],["2026-10-10",510000,7,84.9,0],["2026-10-20",490000,9,84.9,0],["2026-11-01",505000,8,84.9,0],["2026-11-24",669000,9,84.9,0]]; return window.__cx.outlierOf(v);})()""")
+        ck("합성: 66.9억 vs 직전 중위 약 50억 → 이상치", syn["flag"] is True and abs(syn["medPrev"]-500000)<20000 and abs(syn["med3"]-510000)<20000, syn)
+        syn2 = await pg.evaluate("""(()=>{const v=[[ "2026-10-01",500000,8,84.9,0],["2026-10-10",510000,7,84.9,0],["2026-10-20",490000,9,84.9,0],["2026-11-01",505000,8,84.9,0],["2026-11-24",549000,9,84.9,0]]; return window.__cx.outlierOf(v);})()""")
+        ck("9.8% 차이는 이상치 아님", syn2["flag"] is False, syn2)
+        syn3 = await pg.evaluate("""(()=>{const v=[[ "2026-10-01",500000,8,84.9,0],["2026-10-10",999999,7,84.9,1],["2026-10-20",490000,9,84.9,0],["2026-11-01",505000,8,84.9,0],["2026-11-24",669000,9,84.9,0]]; const sd=window.__cx.sideData({deals:v,naver:[{p:480000,ty:"112㎡ (전용84.9)",fl:"중/20"}]}); return {out:sd.out,n:sd.v.length,gap3:sd.gap3,n3:sd.n3};})()""")
+        ck("이상치 판정·최근 3건 중위 갭은 해제 거래를 빼고 계산", syn3["out"] is True and syn3["n"]==4 and syn3["n3"]==3, syn3)
+        if any(c["id"]=="bp_onebailey" for c in DATA["complexes"]):
+            await pg.evaluate("window.__cx.select('bp_onebailey')"); await pg.wait_for_timeout(150)
+            oi = await pg.evaluate("window.__cx.sideData((window.__cx.S && /* orig */ null) || (JSON.parse(document.getElementById('cx-data').textContent).complexes.find(c=>c.id==='bp_onebailey')))")
+            # sideData from live ORIG
+            oi = await pg.evaluate("window.__cx.cmpOf({id:'bp_onebailey'}).a")
+            lns = await pg.locator("#lines .ln").all_text_contents()
+            row = await pg.locator('#cmpbody tr[data-id="bp_onebailey"]').text_content()
+            if oi and oi.get("last") and oi["last"][1]==669000:
+                ck("원베일리 84 11/24 66.9억은 이상치 가능", oi["out"] is True and "이상치 가능" in "".join(lns) and "이상치 가능" in row and "3건 중위" in "".join(lns), (oi.get("medPrev"), oi.get("gap"), oi.get("gap3"), lns[1][:80] if len(lns)>1 else lns))
+            else:
+                ck("원베일리 84 이상치(픽스처에는 66.9억이 없을 수 있음)", True)
+        ck("59 합성도 이상치 규칙을 씀", await pg.evaluate("window.__cx.outlierOf([['2026-08-01',200000,5,59.9,0],['2026-08-10',210000,6,59.9,0],['2026-09-01',205000,4,59.9,0],['2026-09-12',260000,7,59.9,0]]).flag") is True)
         ck("리뷰 반영 후에도 콘솔 오류 없음", not errs, errs[:2])
         await ctx.close()
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
