@@ -57,7 +57,7 @@ async def run():
         await pg.click('#perseg button[data-p="2y"]')
         ck("해제 거래 목록에 취소선·배지", await pg.locator("#dlbody tr.x .tag.x").count() >= 1)
         await pg.click('#regseg button[data-r="잠실"]'); await pg.wait_for_timeout(100)
-        n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 5개)", n == 5, n)
+        n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 6개: 트리지움 포함)", n == 6, n)
         await pg.click('#regseg button[data-r="전체"]')
         await pg.click('#sum th[data-k="askChg"]'); first = await pg.locator("#sum tbody tr").first.get_attribute("data-id")
         sk = await pg.locator('#sum tbody tr[data-id="dc_sunkyung"]').text_content()
@@ -71,7 +71,8 @@ async def run():
         elif META["naver_days"] < 2:
             ck("1일차: 전일 대비 대신 '2일째부터'", "2일째부터" in em)
         if NV.get("dc_eunma") and (NV["dc_eunma"][-1].get("excl") or NV["dc_eunma"][-1].get("abn")):
-            ck("은마 요약: 세안고 제외·이상 저가 표시", "세안고" in em and "제외" in em and "이상 저가" in em, em[:120])
+            _e = NV["dc_eunma"][-1]
+            ck("은마 요약: 제외·이상 저가가 있으면 표시(있는 것만)", (("세안고" in em and "제외" in em) if _e.get("excl") else True) and (("이상 저가" in em) if _e.get("abn") else True), em[:120])
         # 세끼고도 요약에서 세안고로 묶이는지(픽스처 은마 제외 사유에 세끼고)
         if NV.get("dc_eunma") and any("세끼고" in str((x or {}).get("reason") or "") for x in (NV["dc_eunma"][-1].get("excl") or [])):
             ck("세끼고는 제외 요약에서 세안고로 표시", "세안고" in em and "세끼고" not in em, em[:120])
@@ -235,7 +236,7 @@ async def run():
         await pg.goto("file://" + HTML + "#dc_eunma"); await pg.wait_for_timeout(300)
         CXS = DATA["complexes"]; S59 = [c for c in CXS if c.get("s59")]; N59 = [c for c in CXS if not c.get("s59")]
         vis84 = [c for c in CXS if not c.get("suggested")]; vis59 = [c for c in S59 if not c.get("suggested")]
-        ck("대표단지 31곳(한가람·강촌 포함)", len(CXS) == 31 and {"ys_hangaram", "ys_gangchon"} <= {c["id"] for c in CXS}, len(CXS))
+        ck("대표단지 33곳(한가람·강촌·대치미도·트리지움 포함)", len(CXS) == 33 and {"ys_hangaram", "ys_gangchon", "dc_mido", "js_trigium"} <= {c["id"] for c in CXS}, len(CXS))
         ck("기본 보기는 대표 평형(84 중심)", await pg.evaluate("window.__cx.view()") == "84" and await pg.locator("#viewseg button.on").get_attribute("data-v") == "84")
         ck("84 보기 행 수 = 비제안 단지 수", await pg.locator("#sum tbody tr").count() == len(vis84), len(vis84))
         ck("59 보기 버튼에 단지 수 표시", str(len(vis59)) + "개" in (await pg.text_content("#n59")), await pg.text_content("#n59"))
@@ -278,6 +279,41 @@ async def run():
             await pg.evaluate("window.__cx.setView('59')"); await pg.evaluate("window.__cx.select('ys_hangaram')"); await pg.wait_for_timeout(200)
             body59 = (await pg.text_content("#sum tbody")) + (await pg.text_content("#kpis") or "") + (await pg.text_content("#detail") or "")
             ck("한가람 59 제외 안내에 갭투자", "갭투자" in body59, body59[body59.find("갭"):body59.find("갭")+40] if "갭" in body59 else body59[:80])
+        # ---- 평형 비교 줄 · 호가−실거래 · 최저가 층 · 해제 제외 ----
+        await pg.evaluate("window.__cx.setView('84')"); await pg.wait_for_timeout(100)
+        fc = await pg.evaluate("['저/15층','저/22','5/15층','1/20','6/15층','12/25층','중/33','고/27층','','x',null].map(f=>window.__cx.floorCls(f))")
+        ck("층 분류: 1~5층·저=저층, 6층↑·중·고=중·고층, 모르면 없음", fc == ["low","low","low","low","mid","mid","mid","mid",None,None,None], fc)
+        ar = await pg.evaluate("['84.7㎡ (전용59.88)','85㎡(59.88)','84A㎡(59.78A)','112B㎡ (전용76.49B)','재건축 118㎡',null].map(t=>window.__cx.areaOfTy(t))")
+        ck("호가 타입 이름에서 전용면적 읽기", ar == [59.88, 59.88, 59.78, 76.49, None, None], ar)
+        sd = await pg.evaluate("window.__cx.sideData({deals:[['2026-11-03',305000,3,84.83,0,'','','',''],['2026-11-20',999999,9,84.83,1,'2026-11-25','','','']],naver:[{p:285000,ty:'110.54㎡ (전용84.83)',fl:'중/32층'}]})")
+        pp = 285000 / (84.83 / 3.305785)
+        ck("sideData: 해제 거래 제외·평당 호가·갭", sd["last"][1] == 305000 and abs(sd["ppAsk"] - pp) < 1e-6 and sd["gap"] == -20000 and abs(sd["gapPct"] - (285000 / 305000 - 1)) < 1e-9 and sd["flc"] == "mid", sd)
+        pr = await pg.evaluate("window.__cx.prem(14354, 11106)")
+        ck("59 vs 84 평당가 프리미엄 % · 만원/평", abs(pr["pct"] - (14354 / 11106 - 1)) < 1e-9 and pr["diff"] == 3248, pr)
+        ck("한쪽이 없으면 '–'(null)", await pg.evaluate("window.__cx.prem(null,11106)") is None and await pg.evaluate("window.__cx.prem(14354,null)") is None)
+        await pg.evaluate("window.__cx.select('dc_eunma')"); await pg.wait_for_timeout(150)
+        lns = await pg.locator("#lines .ln").all_text_contents()
+        ck("상세 아래 3줄: 59 vs 84 평당가 · 호가−최근 실거래 · 최저가 매물 층", len(lns) == 3 and "59 vs 84 평당가" in lns[0] and "호가 − 최근 실거래" in lns[1] and "최저가 매물 층" in lns[2] and "84" in lns[1], [l[:60] for l in lns])
+        ck("59 없는 단지(은마)는 평당가 '–', 59 칸 '없음'", "호가 –" in lns[0] and "59 없음" in lns[1] and "59 없음" in lns[2], lns[1][:80])
+        lev = NV["dc_eunma"][-1]
+        ck("은마 최저가 층 표시(저층/중·고층 태그)", ("저층" in lns[2] or "중·고층" in lns[2]) and (lev.get("fl") or "") in lns[2], lns[2][:70])
+        nvis = len([c for c in DATA["complexes"] if not c.get("suggested")])
+        ck("평형 비교 표: 단지마다 한 줄", await pg.locator("#cmpbody tr").count() == nvis, nvis)
+        cr = await pg.locator('#cmpbody tr[data-id="dc_eunma"]').text_content()
+        ck("평형 비교 표 은마 행: 59 없음 · 갭·층 표시", "59 없음" in cr and "층" in cr or "저층" in cr or "중·고층" in cr, cr[:80])
+        # 해제 거래: 월 계약 건수·가리킨 거래에서 제외
+        canc = [c for c in DATA["complexes"] if c["id"] == "js_jugong5"]
+        if canc and any(d[4] for d in canc[0]["deals"]):
+            await pg.evaluate("window.__cx.select('js_jugong5')"); await pg.wait_for_timeout(150)
+            cd = [d for d in canc[0]["deals"] if d[4]][-1]; mk = cd[0][:7]
+            nvld = sum(1 for d in canc[0]["deals"] if d[0][:7] == mk and not d[4]); ncn = sum(1 for d in canc[0]["deals"] if d[0][:7] == mk and d[4])
+            await pg.evaluate("(d)=>{const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)); window.__cx.S.pin={t:t,deal:null}; window.__cx.updateDetail();}", cd[0]); await pg.wait_for_timeout(150)
+            dh = await pg.text_content("#detail")
+            ck("월 계약 건수는 유효 거래만 세고 해제는 따로 표시", ("%s 계약 %d건" % (mk, nvld)) in dh and (("해제 %d건(제외)" % ncn) in dh if ncn else True), dh[:90])
+            await pg.evaluate("window.__cx.S.pin=null; window.__cx.updateDetail();")
+        else:
+            ck("해제 거래 사례 없음(건너뜀)", True)
+        ck("해제 거래 안내: 평당가·갭·건수 계산에서 제외한다고 설명", "평당가" in (await pg.text_content("#cmpblock")) and "해제" in (await pg.text_content("#manage")))
         ck("리뷰 반영 후에도 콘솔 오류 없음", not errs, errs[:2])
         await ctx.close()
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)

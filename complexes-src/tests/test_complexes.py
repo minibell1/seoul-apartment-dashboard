@@ -174,9 +174,41 @@ check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"]
 check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_riverxi"]["deals"] and C["dj_sd_roypark"]["deals"] and N["dj_hs_riverxi"] and N["dj_sd_roypark"])
 check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
       and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
-check("네이버 링크 = 필터된 fin.land 목록(31개 모두)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]))
+check("네이버 링크 = 필터된 fin.land 목록(33개 모두)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]))
 # ---- 한가람·강촌, 59㎡대 보기 ----
-check("대표단지 31곳 · 한가람(#30)·강촌(#31)은 용산·성동", len(D["complexes"])==31 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
+check("대표단지 33곳 · 한가람(#30)·강촌(#31)은 용산·성동", len(D["complexes"])==33 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
+
+# ---- 해제(cancelled) 거래는 모든 계산에서 제외 ----
+_dl = [{"d":"2026-10-23","p":377700,"f":5,"a":76.5,"x":1,"xd":"2026-11-11","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""},
+       {"d":"2026-10-23","p":377700,"f":14,"a":76.5,"x":0,"xd":"","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""},
+       {"d":"2026-10-21","p":372700,"f":15,"a":76.5,"x":0,"xd":"","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""},
+       {"d":"2026-10-25","p":999999,"f":9,"a":76.5,"x":1,"xd":"2026-11-02","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""}]
+_ser, _valid, _all, _dups = U.make_series(_dl, "2026-10")
+check("해제 거래는 유효 목록·월 중위·통계에서 빠짐(잠실주공5 10/23 37.77억 해제 사례)",
+      len(_valid) == 2 and _ser["stats"]["n"] == 2 and _ser["stats"]["n_cancel"] == 2 and all(not d["x"] for d in _valid)
+      and _ser["monthly"] == [["2026-10", 375200, 2]] and _ser["stats"]["recent3_median"] == 375200 and _ser["stats"]["last"] == "2026-10-23")
+check("해제 거래는 목록에는 남고 x=1·해제일이 붙음", sum(1 for d in _ser["deals"] if d[4]) == 2 and any(d[0]=="2026-10-23" and d[2]==5 and d[4]==1 and d[5]=="2026-11-11" for d in _ser["deals"]))
+_prod = os.path.join(ROOT, "data", "complexes_data.json")
+if os.path.exists(_prod):
+    _pc = {c["id"]: c for c in json.load(open(_prod, encoding="utf-8"))["complexes"]}
+    _j5 = _pc["js_jugong5"]
+    _d23 = [d for d in _j5["deals"] if d[0]=="2026-10-23" and d[1]==377700]
+    _canc = [d for d in _d23 if d[4]]
+    _mon = [m for m in _j5["monthly"] if m[0]=="2026-10"][0]
+    _nvalid_oct = sum(1 for d in _j5["deals"] if d[0].startswith("2026-10") and not d[4])
+    check("실데이터: 잠실주공5 2026-10-23 37.77억(5층) 해제 11/11 → 해제 표시, 10월 유효 건수·중위에서 제외", len(_canc)==1 and _canc[0][2]==5 and _canc[0][5]=="2026-11-11" and _mon[2]==_nvalid_oct)
+    _allc = [(c["id"], d) for c in _pc.values() for d in c["deals"] if d[4]]
+    check("실데이터: 모든 단지에서 해제 거래는 월 중위 건수·stats.n에 안 들어감", all(sum(1 for d in c["deals"] if not d[4])==c["stats"]["n"] and sum(m[2] for m in c["monthly"])==c["stats"]["n"] for c in _pc.values()) and len(_allc) > 0)
+    _ok59 = all((c.get("s59") is None) or (sum(1 for d in c["s59"]["deals"] if not d[4])==c["s59"]["stats"]["n"] and sum(m[2] for m in c["s59"]["monthly"])==c["s59"]["stats"]["n"]) for c in _pc.values())
+    check("실데이터: 59 보기에서도 해제 거래는 제외", _ok59)
+    # ---- 새 단지: 대치미도·잠실 트리지움 ----
+    _cfg = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "complexes_config.json"), encoding="utf-8"))["complexes"]}
+    _m, _t = _cfg["dc_mido"], _cfg["js_trigium"]
+    check("대치미도 설정: 강남구 대치동 11680, 한보미도맨션1·2, 전용 84~85.99", _m["lawd_cd"]=="11680" and _m["umd"]=="대치동" and {"한보미도맨션1","한보미도맨션2"} <= set(_m["apt_names"]) and (_m["area_min"],_m["area_max"])==(84,85.99) and _m["region"]=="대치·개포")
+    check("트리지움 설정: 송파구 잠실동 11710, 트리지움, 전용 84~85.99", _t["lawd_cd"]=="11710" and _t["umd"]=="잠실동" and _t["apt_names"]==["트리지움"] and (_t["area_min"],_t["area_max"])==(84,85.99) and _t["region"]=="잠실")
+    _mi, _tr = _pc["dc_mido"], _pc["js_trigium"]
+    check("대치미도 매칭: 84.48(미도1)·84.96(미도2)만, 59 없음(s59 None), 차수별 parts 2개", _mi["stats"]["n"]>50 and {d[3] for d in _mi["deals"]} <= {84.48, 84.96} and len(_mi["parts"])==2 and _mi["s59"] is None)
+    check("트리지움 매칭: 84.83·84.95·84.97, 59는 전용 59.88만", _tr["stats"]["n"]>200 and {d[3] for d in _tr["deals"]} <= {84.83, 84.95, 84.97} and _tr["s59"] and [a for a,_ in _tr["s59"]["sizes"]]==[59.88])
 hg, gc = C["ys_hangaram"], C["ys_gangchon"]
 check("한가람 84: 이촌동만(서빙고동 제외)·84~85.99만", len(hg["deals"])==2 and all(84 <= d[3] <= 85.99 for d in hg["deals"]) and all(d[1]!=111222 for d in hg["deals"]))
 check("강촌 84: 2건 · 호가 없음(픽스처 CSV에 없음)", len(gc["deals"])==2 and not gc["naver"])

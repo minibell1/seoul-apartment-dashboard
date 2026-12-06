@@ -54,8 +54,8 @@ n_ready=sum(1 for t in T["targets"] if t.get("filtered_url"))
 n_pend=sum(1 for t in T["targets"] if t.get("naver_pending") and not (t.get("filtered_url") or t.get("naver_id")))
 n_from=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-05")
 n_from6=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-06")
-check("대상 31개 단지 · URL 31(한가람 867·강촌 761 포함) · pending 없음 · 흑석·사당은 12-05부터, 한가람·강촌은 12-06부터 필수", len(T["targets"])==31 and n_ready==31 and n_pend==0 and n_from==2 and n_from6==2 and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("ys_hangaram","ys_gangchon")}=={"ys_hangaram":"867","ys_gangchon":"761"} and bool(T.get("recipe")) and "excluded_listings" in str(T.get("daily_output")))
-check("59 설정: has59 20개, recipe_59·daily59_output·ingest59 있음", sum(1 for t in T["targets"] if t.get("has59"))==20 and bool(T.get("recipe_59")) and "naver_daily59" in str(T.get("daily59_output")) and "--daily59" in str(T.get("ingest59")) and T.get("weekly59_output",{}).get("alias_of")=="daily59_output")
+check("대상 33개 단지 · URL 33(한가람 867·강촌 761·대치미도 105·트리지움 19127 포함) · pending 없음 · 흑석·사당은 12-05부터, 한가람·강촌·대치미도·트리지움은 12-06부터 필수", len(T["targets"])==33 and n_ready==33 and n_pend==0 and n_from==2 and n_from6==4 and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("dc_mido","js_trigium")}=={"dc_mido":"105","js_trigium":"19127"} and not any(t.get("has59") for t in T["targets"] if t["complex_id"]=="dc_mido") and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("ys_hangaram","ys_gangchon")}=={"ys_hangaram":"867","ys_gangchon":"761"} and bool(T.get("recipe")) and "excluded_listings" in str(T.get("daily_output")))
+check("59 설정: has59 21개(트리지움 포함, 대치미도는 59 없음), recipe_59·daily59_output·ingest59 있음", sum(1 for t in T["targets"] if t.get("has59"))==21 and bool(T.get("recipe_59")) and "naver_daily59" in str(T.get("daily59_output")) and "--daily59" in str(T.get("ingest59")) and T.get("weekly59_output",{}).get("alias_of")=="daily59_output")
 # 1) 정상 시드
 check("정상 시드 → 통과(rc 0)", run(seed, "a.json") == 0)
 R = rows(I.CSV_MAIN)
@@ -188,7 +188,7 @@ def read59(cid, mult=1.05):
 def day59(date="2026-12-05", ids=None):
     return {"date": date, "reads": [read59(i) for i in (ids or pick)]}
 s84 = snap()
-check("59 대상 20개 · 모두 URL 있음(pending 없음)", len(I.targets59(T)["targets"])==20 and all(t.get("filtered_url") and not t.get("naver_pending") for t in I.targets59(T)["targets"]))
+check("59 대상 21개 · 모두 URL 있음(pending 없음)", len(I.targets59(T)["targets"])==21 and all(t.get("filtered_url") and not t.get("naver_pending") for t in I.targets59(T)["targets"]))
 rc = I.main([write(day59(), "w59a.json"), "--weekly59", "--no-build", "--dry-run"])
 check("59 dry-run → 통과·쓰기 없음", rc == 0 and not os.path.exists(I.CSV59))
 rc = I.main([write(day59(), "w59a2.json"), "--daily59", "--no-build", "--dry-run"])

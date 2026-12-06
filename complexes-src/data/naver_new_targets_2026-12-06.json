@@ -1,0 +1,27 @@
+[
+ {
+  "complex_id": "dc_mido",
+  "naver_id": "105",
+  "naver_name": "한보미도맨션1,2차",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYArAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCffVp3ZZlrEgB2Acys2AOQBXFFUsOjs%2BAFohZ0NXLABlJHjffywNWQAlLgBhAFE8e0TcsBERAF0gA",
+  "types": [
+   "113.31㎡ (전용84.48)",
+   "114.77㎡ (전용84.96)"
+  ]
+ },
+ {
+  "complex_id": "js_trigium",
+  "naver_id": "19127",
+  "naver_name": "트리지움",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4%2BAJgDsAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIJ8ju-dgU2sSAHYBzW3sAOQBXFA0sOkdhAFoAZliAFjcTDywAZSQ0gKCsbQUAJS4AYQBRPCcMkrBxcQBdIA",
+  "types": [
+   "110.54㎡ (전용84.83)",
+   "110.84A㎡ (전용84.95A)",
+   "110.86B㎡ (전용84.97B)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4%2BAJgDsAX2pMs9BAAsACvUYtY4UgCM4YekQgJsVHXT0GsAFQaFzATzRZVYAIJ8ju-dgU2sSAHYBzW3sAOQBXFA0sOkdXanczAGUkEwgAoKxtBQAlLgBhAFE8JwTcsHFxAF0gA",
+  "types_59": [
+   "84.7㎡ (전용59.88)"
+  ]
+ }
+]
