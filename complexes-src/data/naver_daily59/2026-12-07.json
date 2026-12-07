@@ -1,0 +1,625 @@
+{
+ "date": "2026-12-07",
+ "reads": [
+  {
+   "complex_id": "bp_onebailey",
+   "header_count": 159,
+   "lowest_ask_manwon": 399900,
+   "lowest_dong": "117",
+   "lowest_type": "80A㎡ (전용59.96A)",
+   "lowest_floor": "중/33층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 400000,
+   "second_dong": "102",
+   "second_type": "80A㎡ (전용59.96A)",
+   "second_floor": "중/14층",
+   "excluded_listings": [
+    {
+     "price_manwon": 400000,
+     "dong": "117",
+     "type": "80A㎡ (전용59.96A)",
+     "floor": "저/33층",
+     "reason": "카드 문구 '세안고' 명시(반포천사, 최저·다음가보다 뒤 순서 카드 — 참고 기록)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "URL tradeTypes=A1-B1이나 layer 필터상 매매만 표시(헤더 159), 수정 안 함. 최저 카드(39.99억) 문구 '근저당가능도있음,세안고 매 42억도 있음' — 세안고는 별도 42억 매물을 가리키는 것으로 보여 제외 안 함(조건 불명확). 40억 카드 중 117동 저/33층(반포천사)은 '세안고' 명시라 excluded_listings에 참고 기록; 다음가 40억은 첫 카드(102동 그룹)로 영향 없음.",
+   "read_at": "2026-12-07 10:08 KST"
+  },
+  {
+   "complex_id": "bp_acro",
+   "header_count": 49,
+   "lowest_ask_manwon": 390000,
+   "lowest_dong": "108",
+   "lowest_type": "80B㎡ (전용59.98B)",
+   "lowest_floor": "중/19층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 398000,
+   "second_dong": "113",
+   "second_type": "80A㎡ (전용59.97A)",
+   "second_floor": "중/19층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL tradeTypes=A1-B1이나 화면은 매매만(헤더 49), 수정 안 함. 39.8억 카드 2건(113동 80A 중/19층, 하나·모두). 모두 카드 문구 '세안고 매41.5억도있음'은 별도 41.5억 매물 언급으로 보여 제외 안 함(조건 불명확).",
+   "read_at": "2026-12-07 10:08 KST"
+  },
+  {
+   "complex_id": "bp_banpoxi",
+   "header_count": 75,
+   "lowest_ask_manwon": 337000,
+   "lowest_dong": "132",
+   "lowest_type": "84A㎡ (전용59.98A)",
+   "lowest_floor": "중/26층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 338000,
+   "second_dong": "131",
+   "second_type": "84A㎡ (전용59.98A)",
+   "second_floor": "중/26층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "33.7억 카드 2건(132동 중/26 단건; 134동 저/28 그룹 33.7~35.5억). 입주협의/조건협의 문구는 제외조건 아님. 차이 0.3%. 로드된 목록 기준(약 28카드 스크롤 로드).",
+   "read_at": "2026-12-07 10:10 KST"
+  },
+  {
+   "complex_id": "gp_jugong5",
+   "header_count": 11,
+   "lowest_ask_manwon": 300000,
+   "lowest_dong": "505",
+   "lowest_type": "재건축 85㎡ (전용61.19)",
+   "lowest_floor": "고/14층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 330000,
+   "second_dong": "505",
+   "second_type": "재건축 85㎡ (전용61.19)",
+   "second_floor": "9/14층",
+   "excluded_listings": [],
+   "abnormal_low": {
+    "flag": true,
+    "price_manwon": 300000,
+    "dong": "505",
+    "type": "재건축 85㎡ (전용61.19)",
+    "floor": "고/14층",
+    "note": "다음 호가(33억)보다 약 9% 낮으나 사유 미기재. 상세(매물 2666303371) 확인: '25배정 철거중 하이엔드아파트로 변모할 단지', 입주가능일 '즉시입주', 조건 없음."
+   },
+   "notes": "URL 그대로 열림(%2B 인코딩). 33억 카드 6건(505동 9/14, 506동 7/13, 505동 7/14, 505동 10/14, 505동 9/14 그룹 2곳, 505동 9/14). 이주비 대출 승계 문구는 재건축 이주비로 임대차 아님 → 제외 안 함.",
+   "read_at": "2026-12-07 10:14 KST"
+  },
+  {
+   "complex_id": "dc_raepal",
+   "header_count": 2,
+   "lowest_ask_manwon": 344000,
+   "lowest_dong": "113",
+   "lowest_type": "88B㎡ (전용59.99B)",
+   "lowest_floor": "중/18층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 359000,
+   "second_dong": "113",
+   "second_type": "88B㎡ (전용59.99B)",
+   "second_floor": "저/18층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "원 URL(center 포함, %2B 인코딩) 그대로 열림. 매물 2건뿐, 제외 조건 없음. 차이 4.2%(<5%)라 이상저가 아님.",
+   "read_at": "2026-12-07 10:15 KST"
+  },
+  {
+   "complex_id": "js_els",
+   "header_count": 141,
+   "lowest_ask_manwon": 265000,
+   "lowest_dong": "129동",
+   "lowest_type": "84㎡ (전용59.96)",
+   "lowest_floor": "중/21층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 268000,
+   "second_dong": "129동",
+   "second_type": "84㎡ (전용59.96)",
+   "second_floor": "중/21층",
+   "excluded_listings": [
+    {
+     "price_manwon": 265000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "중/21층",
+     "reason": "갭투매매 전세10.1억 28년6월안고 (OK공인, 그룹 14곳 내)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "중/21층",
+     "reason": "전세10.1안고 만기28년6월 (뉴잠실, 그룹 내)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "중/21층",
+     "reason": "전세안고 (잠실애플, 그룹 내)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "저/21층",
+     "reason": "갭매물 전세가득안고 무주택자만 (신천, 그룹 내)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "중/21층",
+     "reason": "전세포함 (서울공인 12/04, 2곳 그룹 내)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "중/21층",
+     "reason": "전세안고 (한길, 그룹 내)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "저/21층",
+     "reason": "풀전세안고 (잠실1번지)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "저/21층",
+     "reason": "갭투자 전세가득안고 (신천 12/05)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "중/21층",
+     "reason": "풀전세안고 (강남공인)"
+    },
+    {
+     "price_manwon": 268000,
+     "dong": "129동",
+     "type": "84㎡ (전용59.96)",
+     "floor": "저/21층",
+     "reason": "갭투 전세가득안고 (신천 12/04)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "최저 265000은 129동 2곳 그룹카드(26.5~26.8억) 안의 골드공인 '급매 ... 금액조정 입주협의'(전세안고 문구 없음, 조건 불명확→유지). 다음 268000은 서울공인 129동 중/21층 단독(문구 없음). 27억대 제외 카드는 최저·다음 가격 위라 목록 생략(세안고/갭투 다수). 14곳 그룹(26.5~27억)은 펼쳐서 확인: 26.5억 OK공인은 갭투(제외). 최저-다음 차 1.1%.",
+   "read_at": "2026-12-07 10:17 KST"
+  },
+  {
+   "complex_id": "js_ricenz",
+   "header_count": 16,
+   "lowest_ask_manwon": 284500,
+   "lowest_dong": "239동",
+   "lowest_type": "82B㎡ (전용59.99B)",
+   "lowest_floor": "저/28층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 284900,
+   "second_dong": "237동",
+   "second_type": "82D㎡ (전용59.99D)",
+   "second_floor": "고/31층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "최저 금강공인 단독 카드(조건 없음). 다음 284900은 단지내우리공인 '초급매 입주협의' 카드(동일 카드 2번 표시). 입주협의는 제외 사유 아님.",
+   "read_at": "2026-12-07 10:18 KST"
+  },
+  {
+   "complex_id": "js_trigium",
+   "header_count": 100,
+   "lowest_ask_manwon": 260000,
+   "lowest_dong": "303동",
+   "lowest_type": "84㎡ (전용59.88)",
+   "lowest_floor": "고/27층",
+   "count_at_lowest": 5,
+   "second_price_manwon": 264900,
+   "second_dong": "303동",
+   "second_type": "84㎡ (전용59.88)",
+   "second_floor": "저/27층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "26억 카드 5건(그룹 2곳 카드 1 [잠실믿음 26억 + 대운금강 26.8억] + 단독 4: 대한·트리지움·골드·롯데캐슬). 다음 264900 그룹카드(단지내우리 26.49억 입주협의). 26.8억대 304동 전세안고 카드는 다음 가격 위라 목록 생략. 입주협의는 제외 사유 아님.",
+   "read_at": "2026-12-07 10:19 KST"
+  },
+  {
+   "complex_id": "js_helio",
+   "header_count": 149,
+   "lowest_ask_manwon": 240000,
+   "lowest_dong": "214동",
+   "lowest_type": "84A㎡ (전용59.96A)",
+   "lowest_floor": "중/23층",
+   "count_at_lowest": 8,
+   "second_price_manwon": 242000,
+   "second_dong": "214동",
+   "second_type": "84A㎡ (전용59.96A)",
+   "second_floor": "중/23층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL 그대로 열림(매매·84A 1타입·낮은가격순). 24억 카드 8건(그룹 포함): 214동 중/23, 307동 중/22, 307동 저/22, 507동 저/18, 510동 중/19, 509동 중/19, 507동 저/18그룹, 409동 중/20. 507동 저/18 24억 카드 문구에 입주협의 있으나 세입자·조건 명시 없어 제외 안 함(조건 불명확).",
+   "read_at": "2026-12-07 10:22 KST"
+  },
+  {
+   "complex_id": "js_foreon",
+   "header_count": 101,
+   "lowest_ask_manwon": 239000,
+   "lowest_dong": "415동",
+   "lowest_type": "85C㎡ (전용59.96C)",
+   "lowest_floor": "고/35층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 240000,
+   "second_dong": "418동",
+   "second_type": "85A㎡ (전용59.99A)",
+   "second_floor": "중/30층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL 그대로 열림(매매·59대 5타입·낮은가격순). 24억 카드 다수. 카드 문구의 입주협의/조건협의는 제외사유 아님.",
+   "read_at": "2026-12-07 10:22 KST"
+  },
+  {
+   "complex_id": "mp_raepu",
+   "header_count": 94,
+   "lowest_ask_manwon": 195000,
+   "lowest_dong": "204동",
+   "lowest_type": "80E㎡ (전용59.97E)",
+   "lowest_floor": "저/16층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 197000,
+   "second_dong": "305동",
+   "second_type": "80B㎡ (전용59.94B)",
+   "second_floor": "1/22층",
+   "excluded_listings": [
+    {
+     "price_manwon": 207000,
+     "dong": "107동",
+     "type": "80C㎡ (전용59.92C)",
+     "floor": "고/22층",
+     "reason": "카드 문구 '세끼고 늦은 입주'"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "URL 그대로 열림(매매·6타입·낮은가격순). 19억5,000 카드 2건: 204동 80E 저/16(21곳 그룹), 302동 80A 고/22(입주일 협의가능, 조건 불명확 아님-제외사유 없음). 19.5→19.7 약1%. 제외 매물은 최저·다음가보다 높은 가격대라 결과 영향 없음.",
+   "read_at": "2026-12-07 10:24 KST"
+  },
+  {
+   "complex_id": "yd_sibum",
+   "header_count": 9,
+   "lowest_ask_manwon": 268000,
+   "lowest_dong": "2동",
+   "lowest_type": "60㎡ (전용60.96)",
+   "lowest_floor": "11/13층",
+   "count_at_lowest": 4,
+   "second_price_manwon": 270000,
+   "second_dong": "3동",
+   "second_type": "60㎡ (전용60.96)",
+   "second_floor": "중/13층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL 그대로 열림(목록은 매매, 지도 필터칩에는 '매매, 전세' 표기되나 카드·헤더 9건 모두 매매). 26억8,000 카드 4건(2동 11/13 두 건 별개 카드, 4동 7/13, 3동 8/13). 조건 문구 없음. 가격차 약0.7%.",
+   "read_at": "2026-12-07 10:25 KST"
+  },
+  {
+   "complex_id": "md_7",
+   "header_count": 5,
+   "lowest_ask_manwon": 250000,
+   "lowest_dong": "728동",
+   "lowest_type": "72㎡ (전용59.39)",
+   "lowest_floor": "4/5층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 255000,
+   "second_dong": "719동",
+   "second_type": "72㎡ (전용59.39)",
+   "second_floor": "2/5층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "입력 URL은 두 차례 열었으나 단지 패널이 안 열리고 일반 지도만 나옴(느린 로딩/실패). 대신 같은 단지(84 URL로 열린 패널)에서 필터를 직접 설정: 매매만·72.19㎡(59.39) 타입만·낮은가격순(기본). 25억5,000 카드 2건(719동 2/5, 708동 1/5). 조건 문구 없음. 25→25.5 약2%.",
+   "read_at": "2026-12-07 10:29 KST"
+  },
+  {
+   "complex_id": "dj_nobility",
+   "header_count": 15,
+   "lowest_ask_manwon": 195000,
+   "lowest_dong": "101동",
+   "lowest_type": "84A㎡ (전용59.78A)",
+   "lowest_floor": "4/27층",
+   "count_at_lowest": 3,
+   "second_price_manwon": 198000,
+   "second_dong": "108동",
+   "second_type": "84C㎡ (전용59.59C)",
+   "second_floor": "중/28층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL 그대로 열림(매매·84A/84C/84B·낮은가격순). 19억5,000 카드 3건(101동 4/27 11곳 그룹, 101동 저/27 남향, 101동 저/27 남동향). 남동향 카드에 '입주조건 협의가능'만 있고 세입자·전세 조건 명시 없어 제외 안 함(조건 불명확). 19.5→19.8 약1.5%. 등록 카드는 모두 더 높거나 같은 가격대.",
+   "read_at": "2026-12-07 10:30 KST"
+  },
+  {
+   "complex_id": "dj_parkxi",
+   "header_count": 1,
+   "lowest_ask_manwon": 208000,
+   "lowest_dong": "101동",
+   "lowest_type": "81㎡ (전용59.97)",
+   "lowest_floor": "18/23층",
+   "count_at_lowest": 1,
+   "second_price_manwon": null,
+   "second_dong": null,
+   "second_type": null,
+   "second_floor": null,
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "중개사 3곳 묶음(모두 20억8,000) 1건; 다음 가격 없음(매물 1건). 설명에 '즉시입주협의','빠른입주가능' 문구만 있고 제외 조건 없음. 상단 필터칩은 '매매, 전세'로 표시되나 목록칩·카드는 매매만",
+   "read_at": "2026-12-07 10:31 KST"
+  },
+  {
+   "complex_id": "dj_hs_riverxi",
+   "header_count": 49,
+   "lowest_ask_manwon": 208000,
+   "lowest_dong": "313동",
+   "lowest_type": "82B㎡ (전용59.76B)",
+   "lowest_floor": "저/20층",
+   "count_at_lowest": 3,
+   "second_price_manwon": 209000,
+   "second_dong": "313동",
+   "second_type": "82B㎡ (전용59.76B)",
+   "second_floor": "저/20층",
+   "excluded_listings": [
+    {
+     "price_manwon": 220000,
+     "dong": "315동",
+     "type": "82C1㎡ (전용59.93C1)",
+     "floor": "저/15층",
+     "reason": "카드 문구 '세안고'"
+    },
+    {
+     "price_manwon": 220000,
+     "dong": "307동",
+     "type": "82A㎡ (전용59.98A)",
+     "floor": "중/17층",
+     "reason": "카드 문구 '세안고'"
+    },
+    {
+     "price_manwon": 220000,
+     "dong": "313동",
+     "type": "82C1㎡ (전용59.93C1)",
+     "floor": "중/20층",
+     "reason": "카드 문구 '세안고가능'"
+    },
+    {
+     "price_manwon": 225000,
+     "dong": "315동",
+     "type": "82A㎡ (전용59.98A)",
+     "floor": "저/15층",
+     "reason": "카드 문구 '세안고 매매 무주택자만 가능'"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "최저 20억8,000 카드 3건 = 313동 82B 저/20층 1건 + 315동 82A 저/15층 2건(같은 층 다른 중개사 개별 카드; 같은 호가 1건일 수도 있음). 확인매물 뒤 등록 카드까지 스크롤 확인(등록 최저 22억). excluded_listings는 최저·다음가보다 높은 가격대에서 눈에 띈 세안고 표기 일부만 기재(전수 아님)",
+   "read_at": "2026-12-07 10:32 KST"
+  },
+  {
+   "complex_id": "dj_hs_centrevil1",
+   "header_count": 3,
+   "lowest_ask_manwon": 214500,
+   "lowest_dong": "108동",
+   "lowest_type": "85A㎡ (전용59.95A)",
+   "lowest_floor": "저/18층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 215000,
+   "second_dong": "108동",
+   "second_type": "85A㎡ (전용59.95A)",
+   "second_floor": "저/18층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "3건 모두 108동 85A. 최저 21억4,500 등록 카드 1건, 다음 21억5,000~22억 묶음(집주인확인). 카드·묶음 설명에 제외 문구 없음",
+   "read_at": "2026-12-07 10:34 KST"
+  },
+  {
+   "complex_id": "dj_hs_centrevil2",
+   "header_count": 1,
+   "lowest_ask_manwon": 215000,
+   "lowest_dong": "101동",
+   "lowest_type": "80B㎡ (전용59.96B)",
+   "lowest_floor": "고/12층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 220000,
+   "second_dong": "101동",
+   "second_type": "80B㎡ (전용59.96B)",
+   "second_floor": "고/12층",
+   "excluded_listings": [
+    {
+     "price_manwon": 215000,
+     "dong": "101동",
+     "type": "80B㎡ (전용59.96B)",
+     "floor": "고/12층",
+     "reason": "묶음 내 중개사 5곳 문구에 '세안고' (엔젤 2건, 25.매매 1건, 강추 2건 등; 21억5,000 4~5건)"
+    },
+    {
+     "price_manwon": 220000,
+     "dong": "101동",
+     "type": "80B㎡ (전용59.96B)",
+     "floor": "고/12층",
+     "reason": "묶음 내 1곳 문구 '세안고' (22억)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "매물 1건 묶음(중개사 8곳, 21억5,000~22억, 모두 101동 80B 고/12층 동일 호실로 보임). 묶음 내 문구 조건 없는 호가는 21억5,000(드림) 및 22억(파크). 세안고 표기 중개사 호가는 제외했고 조건 없는 호가가 남아 최저 21억5,000/다음 22억으로 기재",
+   "read_at": "2026-12-07 10:34 KST"
+  },
+  {
+   "complex_id": "dj_hs_riverheim",
+   "header_count": 12,
+   "lowest_ask_manwon": 255000,
+   "lowest_dong": "106동",
+   "lowest_type": "81B㎡ (전용59.57B)",
+   "lowest_floor": "저/23층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 258000,
+   "second_dong": "103동",
+   "second_type": "80A㎡ (전용59.91A)",
+   "second_floor": "중/23층",
+   "excluded_listings": [
+    {
+     "price_manwon": 254000,
+     "dong": "106동",
+     "type": "81B㎡ (전용59.57B)",
+     "floor": "저/23층",
+     "reason": "카드 문구 세안고매매"
+    }
+   ],
+   "abnormal_low": false,
+   "read_at": "2026-12-07 10:36 KST",
+   "notes": "header_count는 목록 카드 12개와 일치(머리 숫자 파서는 카드 수로 확인)."
+  },
+  {
+   "complex_id": "dj_sd_roypark",
+   "header_count": 3,
+   "lowest_ask_manwon": 195000,
+   "lowest_dong": "106동",
+   "lowest_type": "81B㎡ (전용59.98B)",
+   "lowest_floor": "저/25층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 198000,
+   "second_dong": "106동",
+   "second_type": "80A㎡ (전용59.98A)",
+   "second_floor": "중/25층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "read_at": "2026-12-07 10:37 KST",
+   "notes": "다음 가격 카드(19억8,000)에 \"입주협의\" 문구만 있고 세입자 등 조건 불명확 → 제외하지 않음(조건 불명확). 최저 카드 문구: 풀옵션, 정남향."
+  },
+  {
+   "complex_id": "sg_gc_summit",
+   "header_count": 21,
+   "lowest_ask_manwon": 199000,
+   "lowest_dong": "703동",
+   "lowest_type": "85T㎡ (전용59.87T)",
+   "lowest_floor": "3/15층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 200000,
+   "second_dong": "709동",
+   "second_type": "85A㎡ (전용59.92A)",
+   "second_floor": "5/29층",
+   "excluded_listings": [
+    {
+     "price_manwon": 200000,
+     "dong": "709동",
+     "type": "85A㎡ (전용59.92A)",
+     "floor": "5/29층",
+     "reason": "카드 문구 세안고(남동향 개별카드)"
+    },
+    {
+     "price_manwon": 210000,
+     "dong": "702동",
+     "type": "85T㎡ (전용59.87T)",
+     "floor": "2/22층",
+     "reason": "카드 문구 세안고매수"
+    },
+    {
+     "price_manwon": 215000,
+     "dong": "709동",
+     "type": "85A㎡ (전용59.92A)",
+     "floor": "8/29층",
+     "reason": "카드 문구 세안고"
+    }
+   ],
+   "abnormal_low": false,
+   "read_at": "2026-12-07 10:38 KST",
+   "notes": "최저 카드 중개사 7곳 그룹 1건. 제외 목록은 21억5,000까지 확인한 범위(그 이후 카드는 미확인). 다음가 20억은 709동 85A 5/29층 남향 그룹(14곳)."
+  },
+  {
+   "complex_id": "sg_gd_gracium",
+   "header_count": 81,
+   "lowest_ask_manwon": 192000,
+   "lowest_dong": "146동",
+   "lowest_type": "82D㎡ (전용59.05D)",
+   "lowest_floor": "저/15층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 195000,
+   "second_dong": "146동",
+   "second_type": "82A㎡ (전용59.78A)",
+   "second_floor": "저/15층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "read_at": "2026-12-07 10:51 KST",
+   "notes": "지정 URL은 여전히 안 열려(지도만, 매물 0) 단지 페이지(113907)에서 수동 설정: 매매만·59㎡ 4개 타입(59.05D·59.02C·59.78A·59.5B)만 체크·낮은가격순, 매물 81. 최저 19억2,000 146동 저/15 (개별카드 1건, 사유 문구 없음). 다음 19억5,000 3건(146동 저/15 그룹 13곳 등). 제외 조건 없음, 최저-다음 차 약 1.6%라 이상 저가 아님. 상세 미확인(카드 문구 기준)."
+  },
+  {
+   "complex_id": "ys_hangaram",
+   "header_count": 47,
+   "lowest_ask_manwon": 219000,
+   "lowest_dong": "205동",
+   "lowest_type": "85㎡ (전용59.88)",
+   "lowest_floor": "저/22층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 220000,
+   "second_dong": "205동",
+   "second_type": "85㎡ (전용59.88)",
+   "second_floor": "저/22층",
+   "excluded_listings": [
+    {
+     "price_manwon": 219000,
+     "dong": "202동",
+     "type": "85㎡ (전용59.88)",
+     "floor": "저/21층",
+     "reason": "전세 6.5억 승계(28년2월)"
+    },
+    {
+     "price_manwon": 240000,
+     "dong": "207동",
+     "type": "85㎡ (전용59.88)",
+     "floor": "중/22층",
+     "reason": "전세안고"
+    },
+    {
+     "price_manwon": 240000,
+     "dong": "216동",
+     "type": "85㎡ (전용59.88)",
+     "floor": "저/22층",
+     "reason": "전세안고 매매"
+    },
+    {
+     "price_manwon": 240000,
+     "dong": "218동",
+     "type": "85㎡ (전용59.88)",
+     "floor": "중/22층",
+     "reason": "전세 8.4억 승계(28년11월)"
+    }
+   ],
+   "abnormal_low": false,
+   "read_at": "2026-12-07 10:45 KST",
+   "notes": "URL 정상. 21.9억 확인매물 205동 1건(202동 21.9억은 승계로 제외). 다음가는 22억~22억5,000 그룹(205동)."
+  },
+  {
+   "complex_id": "ys_gangchon",
+   "header_count": 32,
+   "lowest_ask_manwon": 228000,
+   "lowest_dong": "106동",
+   "lowest_type": "84㎡ (전용59.12)",
+   "lowest_floor": "저/22층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 229000,
+   "second_dong": "106동",
+   "second_type": "84㎡ (전용59.12)",
+   "second_floor": "저/22층",
+   "excluded_listings": [
+    {
+     "price_manwon": 203000,
+     "dong": "106동",
+     "type": "84㎡ (전용59.12)",
+     "floor": "중/22층",
+     "reason": "보증금2억100만 월세130만원 안고 급매(월세안고)"
+    },
+    {
+     "price_manwon": 235000,
+     "dong": "109동",
+     "type": "84㎡ (전용59.12)",
+     "floor": "중/22층",
+     "reason": "전세안고 28년2월 만기(확인매물+등록 2카드)"
+    }
+   ],
+   "abnormal_low": false,
+   "read_at": "2026-12-07 10:45 KST",
+   "notes": "URL 정상. 20.3억 카드는 월세안고라 제외 후 22.8억이 최저(다음가 22.9억 차이 작음)."
+  }
+ ]
+}
