@@ -312,7 +312,7 @@
    "name": "은마",
    "naver_id": "236",
    "naver_name": "은마",
-   "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAGYAbAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIIBGWwsrbFl3LCQAOwBzDy8AOQBXFGMsOh8%2BIPsQrABlJGyYuKwzWQAlLgBhAFE8X1zKsDEwOmJEukiSYxtYIjpErBEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAGYAbAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIIBGWwsrbFl3LCQAOwBzDy8AOQBXFGMsOh8%2BIPsQrABlJGyYuKwzWQAlLgBhAFE8X1zKsDEwOmJEukiSYxtYIjpErBEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
    "types": [
     "115.54㎡ (전용84.43)"
    ],
@@ -321,7 +321,7 @@
     85.99
    ],
    "extra_reads": [],
-   "setup_note": "Only one 84-range type (115.54㎡, 전용84.43). Two cards at 31억, both 28동 저/14층 (possibly same unit listed by different brokers). Second price 31억5,000. filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card).",
+   "setup_note": "Only one 84-range type (115.54㎡, 전용84.43). Two cards at 31억, both 28동 저/14층 (possibly same unit listed by different brokers). Second price 31억5,000. filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card). 2026-12-07: 84 URL에 center=3zhF48-2AM354를 넣음(center 없으면 지도만 열림). layer 필터는 그대로. 같은 날 일일 확인에서 이 파라미터로 목록이 열림(은마는 같은 원인 기록).",
    "url_verified": true,
    "has59": false
   },
@@ -330,7 +330,7 @@
    "name": "대치선경",
    "naver_id": "154",
    "naver_name": "선경1,2차",
-   "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAFYALAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIJ9bCytsWXcsJAA7AHMPLwA5AFcUYyw6HwA2QPtgrABlJGzo2KwzWQAlLgBhAFE8X1zKsDEwOmIEugiSYxtYIjoErBEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAFYALAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIJ9bCytsWXcsJAA7AHMPLwA5AFcUYyw6HwA2QPtgrABlJGzo2KwzWQAlLgBhAFE8X1zKsDEwOmIEugiSYxtYIjoErBEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
    "types": [
     "102.27B㎡ (전용84.55B)"
    ],
@@ -339,7 +339,7 @@
     86
    ],
    "extra_reads": [],
-   "setup_note": "Naver lists 선경1,2차 as ONE complex (id 154); 선경3차 is separate and was not read. Range 83-86 matches only 102.27B (전용84.55B, 120세대); 101.66A is 전용94.89. Six cards at 35억 (9동; floors 중/15 and 고/15, several duplicates). Second price 36억 (9동 고/15층, group of 3곳). filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card).",
+   "setup_note": "Naver lists 선경1,2차 as ONE complex (id 154); 선경3차 is separate and was not read. Range 83-86 matches only 102.27B (전용84.55B, 120세대); 101.66A is 전용94.89. Six cards at 35억 (9동; floors 중/15 and 고/15, several duplicates). Second price 36억 (9동 고/15층, group of 3곳). filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card). 2026-12-07: 84 URL에 center=3zhF48-2AM354를 넣음(center 없으면 지도만 열림). layer 필터는 그대로. 같은 날 일일 확인에서 이 파라미터로 목록이 열림(은마는 같은 원인 기록).",
    "url_verified": true,
    "has59": false
   },
@@ -348,7 +348,7 @@
    "name": "개포주공5단지",
    "naver_id": "1298",
    "naver_name": "개포주공5단지",
-   "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjACYAnAA4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-ABZgx1CsAGUkXNj4rAt5ACUuAGEAUTx-fOqwCTA6YiS6KJJTO1giOiSsMQBdIA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjACYAnAA4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-ABZgx1CsAGUkXNj4rAt5ACUuAGEAUTx-fOqwCTA6YiS6KJJTO1giOiSsMQBdIA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
    "types": [
     "116.04㎡ (전용83.17)"
    ],
@@ -357,7 +357,7 @@
     86
    ],
    "extra_reads": [],
-   "setup_note": "Range 82-86 matches only 116.04㎡ (전용83.17, 280세대). First card is a 2-broker group 35억~42억 (503동 12/14층); also single 502동 7/14층 at 35억 -> 2 cards. Second price 37억. filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card).",
+   "setup_note": "Range 82-86 matches only 116.04㎡ (전용83.17, 280세대). First card is a 2-broker group 35억~42억 (503동 12/14층); also single 502동 7/14층 at 35억 -> 2 cards. Second price 37억. filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card). 2026-12-07: 84 URL에 center=3zhF48-2AM354를 넣음(center 없으면 지도만 열림). layer 필터는 그대로. 같은 날 일일 확인에서 이 파라미터로 목록이 열림(은마는 같은 원인 기록).",
    "url_verified": true,
    "has59": true,
    "molit_area_m2_59": [
@@ -380,7 +380,7 @@
    "name": "래미안대치팰리스",
    "naver_id": "180280",
    "naver_name": "래미안대치팰리스",
-   "filtered_url": "https://fin.land.naver.com/map?layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ADACZhAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQT4Ha1tsBS8sJAA7AHNvXwA5AFcUMyw6fwB2AFoANhyAVhyBHIBOEKcwrABlJCq4hKxLBQAlLgBhAFE8AJqOsEkwOmJkumiSM3tYIjpkrHEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ADACZhAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQT4Ha1tsBS8sJAA7AHNvXwA5AFcUMyw6fwB2AFoANhyAVhyBHIBOEKcwrABlJCq4hKxLBQAlLgBhAFE8AJqOsEkwOmJkumiSM3tYIjpkrHEAXSA&tradeTypes=A1&realEstateTypes=A01-A04-B01&zoom=15",
    "types": [
     "111.83C㎡ (전용84.99C)",
     "112.24B㎡ (전용84.98B)",
@@ -393,7 +393,7 @@
     85.99
    ],
    "extra_reads": [],
-   "setup_note": "Naver lists 래미안대치팰리스 (1·2단지, 1,568세대) as ONE complex, id 180280. Second price 38억 (many cards, incl. group of 3곳 on 107동 중/30층). URL built by lz-encoding the layer JSON (complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same count and first card. Header was 82 on first read, 83 on verify (live).",
+   "setup_note": "Naver lists 래미안대치팰리스 (1·2단지, 1,568세대) as ONE complex, id 180280. Second price 38억 (many cards, incl. group of 3곳 on 107동 중/30층). URL built by lz-encoding the layer JSON (complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same count and first card. Header was 82 on first read, 83 on verify (live). 2026-12-07: 84 URL에 center=3zhF48-2AM354를 넣음(center 없으면 지도만 열림). layer 필터는 그대로. 같은 날 일일 확인에서 이 파라미터로 목록이 열림(은마는 같은 원인 기록).",
    "url_verified": true,
    "has59": true,
    "molit_area_m2_59": [
