@@ -60,12 +60,18 @@ tbody tr.focus td{background:var(--accent-soft)}
 .tag.low{background:#FFF1E0;color:#9A5200}
 .tag.mid{background:#E6EEFB;color:#234E9B}
 .tag.out{background:#FBE4E6;color:#9B1C2C}
-.cmptbl td.gap{white-space:normal;max-width:240px;line-height:1.35}
+.cmptbl td.gap,.cmptbl td.deal{vertical-align:middle;line-height:1.35}
+.cmptbl .sub{display:block;font-size:11.5px;color:var(--ink3);font-weight:500;white-space:nowrap;margin-top:2px}
+.cmptbl td .tag{margin-left:4px;vertical-align:middle}
+.cmptbl td:first-child,.cmptbl th:first-child{position:sticky;left:0;background:var(--paper);z-index:3;box-shadow:6px 0 8px -6px rgba(16,24,40,.18)}
+.cmptbl th:first-child{z-index:4;background:#FAFBFC}
+.cmptbl tbody tr:hover td:first-child{background:#F8F9FB}
+.cmptbl tbody tr.focus td:first-child{background:var(--accent-soft)}
 .lines{display:grid;gap:3px;margin:2px 0 8px;font-size:12.5px;line-height:1.5;color:var(--ink2)}
 .lines .ln b{font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums}
 .lines .lk{display:inline-block;min-width:112px;color:var(--ink3);font-weight:600}
 .lines .up{color:var(--up)}.lines .down{color:var(--down)}
-.cmptbl td,.cmptbl th{white-space:nowrap}.cmptbl td.n{font-variant-numeric:tabular-nums}
+.cmptbl td,.cmptbl th{white-space:nowrap;overflow:hidden}.cmptbl td.n{font-variant-numeric:tabular-nums}
 @media (max-width:760px){.lines .lk{display:block;min-width:0}}
 .tag.est{background:var(--line2);color:var(--ink2)}
 .tag.x{background:var(--up-soft);color:var(--up)}
@@ -388,6 +394,14 @@ function gapTxt(sd){
   if(sd.n3>=2&&sd.gap3!=null) t+=' <span class="hint">최근 '+sd.n3+'건 중위 대비 <b class="'+cls(sd.gap3)+'">'+sgn(sd.gap3)+'</b> ('+pct(sd.gap3Pct)+')</span>';
   return t;
 }
+function ppDealCell(sd){ if(!sd||sd.ppDeal==null) return '–'; var t=ppS(sd.ppDeal)+outTag(sd); if(sd.out&&sd.ppDeal3!=null) t+='<span class="sub" title="최근 '+sd.n3+'건 중위">중위 '+ppS(sd.ppDeal3)+'</span>'; return t; }
+function gapCell(sd){
+  if(!sd||sd.gap==null) return '–';
+  var t='<b class="'+cls(sd.gap)+'">'+sgn(sd.gap)+'</b> ('+pct(sd.gapPct)+')'+outTag(sd);
+  if(sd.n3>=2&&sd.gap3!=null&&(sd.out||Math.abs(sd.gap-sd.gap3)>=1000))
+    t+='<span class="sub" title="최근 '+sd.n3+'건 중위 대비">중위 <b class="'+cls(sd.gap3)+'">'+sgn(sd.gap3)+'</b> ('+pct(sd.gap3Pct)+')</span>';
+  return t;
+}
 function flTxt(sd){ if(!sd||!sd.ask) return '–'; return (floorTag(sd.fl)||'<span class="na">층 미상</span>')+' <span class="hint">'+esc(sd.fl||'')+'</span>'; }
 function linesHTML(c){
   var m=cmpOf(c), a=m.a, b=m.b;
@@ -403,12 +417,13 @@ function renderCmp(){
     var m=cmpOf(c), a=m.a, b=m.b, id=BYID[c.id]?' data-id="'+c.id+'"':'';
     return '<tr'+id+(S.sel===c.id?' class="focus"':'')+'><td><span class="cn">'+esc(c.name)+'</span></td>'+
       '<td class="n">'+ppS(a.ppAsk)+'</td><td class="n">'+(m.has59?ppS(b.ppAsk):'<span class="na">59 없음</span>')+'</td><td class="n">'+premTxt(m.premAsk)+'</td>'+
-      '<td class="n">'+ppDealTxt(a).replace("/평","")+'</td><td class="n">'+(m.has59?ppDealTxt(b).replace("/평",""):'<span class="na">–</span>')+'</td><td class="n">'+premTxt(m.premDeal)+(a.out||(b&&b.out)?outTag(a.out?a:b):'')+'</td>'+
-      '<td class="n gap">'+gapTxt(a)+'</td><td class="n gap">'+(m.has59?gapTxt(b):'–')+'</td>'+
+      '<td class="n deal">'+ppDealCell(a)+'</td><td class="n deal">'+(m.has59?ppDealCell(b):'<span class="na">–</span>')+'</td><td class="n">'+premTxt(m.premDeal)+'</td>'+
+      '<td class="n gap">'+gapCell(a)+'</td><td class="n gap">'+(m.has59?gapCell(b):'–')+'</td>'+
       '<td class="n">'+flTxt(a)+'</td><td class="n">'+(m.has59?flTxt(b):'–')+'</td></tr>';
   }).join("");
   $("cmpbody").innerHTML=h||'<tr><td colspan="11" class="l na">해당 권역 단지 없음</td></tr>';
-  $("cmphint").textContent=L.length+"개 단지";
+  var hid=ALL.filter(function(c){return c.suggested&&!S.sg;}).length;
+  $("cmphint").textContent=L.length+"개 단지"+(S.region==="전체"&&hid?" · 제안 "+hid+"곳은 숨김":"");
 }
 function header(){
   var nDeals=CX.reduce(function(s,c){return s+valid(c).length;},0);

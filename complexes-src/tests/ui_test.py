@@ -299,6 +299,22 @@ async def run():
         ck("은마 최저가 층 표시(저층/중·고층 태그)", ("저층" in lns[2] or "중·고층" in lns[2]) and (lev.get("fl") or "") in lns[2], lns[2][:70])
         nvis = len([c for c in DATA["complexes"] if not c.get("suggested")])
         ck("평형 비교 표: 단지마다 한 줄", await pg.locator("#cmpbody tr").count() == nvis, nvis)
+        hint = (await pg.text_content("#cmphint") or "").strip()
+        ck("평형 비교 단지 수는 데이터에서(제안 제외)", hint.startswith(str(nvis)+"개 단지") and ("제안" in hint if any(c.get("suggested") for c in DATA["complexes"]) else True), hint)
+        await pg.check("#showsg"); await pg.wait_for_timeout(80)
+        nall = len(DATA["complexes"])
+        ck("제안 보기 켜면 평형 비교 수가 전체 단지 수", await pg.locator("#cmpbody tr").count() == nall and (await pg.text_content("#cmphint") or "").strip().startswith(str(nall)+"개 단지"), await pg.text_content("#cmphint"))
+        await pg.uncheck("#showsg"); await pg.wait_for_timeout(80)
+        hs = await pg.evaluate("()=>[...document.querySelectorAll('#cmpbody tr')].map(r=>Math.round(r.getBoundingClientRect().height))")
+        ck("평형 비교 행 높이가 과하게 늘지 않음", hs and max(hs) <= 80, max(hs) if hs else None)
+        ov = await pg.evaluate("""()=>{const tbl=document.getElementById('cmptbl');for(const row of tbl.querySelectorAll('tr')){const cs=[...row.children];for(let i=0;i<cs.length-1;i++){const a=cs[i].getBoundingClientRect(),b=cs[i+1].getBoundingClientRect();if(a.width&&b.width&&a.right>b.left+1&&a.bottom>b.top+1&&a.top<b.bottom-1)return {i,t:row.innerText.slice(0,60)};}}return null}""")
+        ck("평형 비교 표 칸이 서로 겹치지 않음", ov is None, ov)
+        sw = await pg.evaluate("document.documentElement.scrollWidth"); vw = await pg.evaluate("window.innerWidth")
+        ck("평형 비교로 페이지가 가로로 넘치지 않음", sw <= vw + 1, (sw, vw))
+        for cid, lab in (("js_finetop","래미안파인탑"),("js_olympic","올림픽선수기자촌"),("ys_sb_sindonga","서빙고 신동아")):
+            if any(c["id"]==cid for c in DATA["complexes"]):
+                tx = await pg.locator(f'#cmpbody tr[data-id="{cid}"]').text_content()
+                ck(lab+" 행: 59 없음·호가/실거래 없어도 한 줄", "59 없음" in tx and "–" in tx, (tx or "")[:80])
         cr = await pg.locator('#cmpbody tr[data-id="dc_eunma"]').text_content()
         ck("평형 비교 표 은마 행: 59 없음 · 갭·층 표시", "59 없음" in cr and "층" in cr or "저층" in cr or "중·고층" in cr, cr[:80])
         # 해제 거래: 월 계약 건수·가리킨 거래에서 제외
