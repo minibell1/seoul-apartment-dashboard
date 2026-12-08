@@ -174,10 +174,10 @@ check("상도 2단지 네이버 값 있음", all(N[k][-1]["p"] and N[k][-1]["n"]
 check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_riverxi"]["deals"] and C["dj_sd_roypark"]["deals"] and N["dj_hs_riverxi"] and N["dj_sd_roypark"])
 check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
       and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
-_pend={"js_finetop","js_olympic","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim"}
-check("네이버 링크: 39곳 전부 필터된 fin.land URL(12-07 추가 6곳 포함)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]) and all("layer=" in c["naver_url"] for c in D["complexes"] if c["id"] in _pend))
+_pend={"js_finetop","js_olympic","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim","js_olympic_family"}
+check("네이버 링크: 40곳 전부 필터된 fin.land URL(12-07 추가 6곳 포함)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]) and all("layer=" in c["naver_url"] for c in D["complexes"] if c["id"] in _pend))
 # ---- 한가람·강촌, 59㎡대 보기 ----
-check("대표단지 39곳 · 한가람·강촌은 용산·성동", len(D["complexes"])==39 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
+check("대표단지 40곳 · 한가람·강촌은 용산·성동", len(D["complexes"])==40 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
 
 # ---- 해제(cancelled) 거래는 모든 계산에서 제외 ----
 _dl = [{"d":"2026-10-23","p":377700,"f":5,"a":76.5,"x":1,"xd":"2026-11-11","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""},
@@ -221,6 +221,8 @@ if os.path.exists(_prod):
     check("래미안파인탑(84 대체 87㎡): 송파동 87.01·87.05만, 59 없음, area_verified=false", _ft["umd"]=="송파동" and {d[3] for d in _ft["deals"]}<={87.01,87.05} and _ft["stats"]["n"]==49 and _ft["s59"] is None and _cfg["js_finetop"]["area_verified"] is False)
     check("올림픽선수기자촌(84 대체 83.06): 방이동 1·2·3단지 합산, 83.06만, 59 없음, parts 3개", _ol["umd"]=="방이동" and {d[3] for d in _ol["deals"]}=={83.06} and _ol["stats"]["n"]==305 and _ol["s59"] is None and len(_ol["parts"])==3)
     check("서빙고 신동아(84 대체 95.66): 서빙고동만, 보광동 신동아1 제외, 59 없음", _sd["umd"]=="서빙고동" and {d[3] for d in _sd["deals"]}=={95.66} and _sd["stats"]["n"]==38 and _sd["s59"] is None and all(d[8]=="신동아" for d in _sd["deals"]))
+    _of=_pc["js_olympic_family"]
+    check("올림픽훼밀리타운(610): 문정동 84.7·84.75만, 59 없음, region 잠실, 단지명 올림픽훼밀리타운만", _of["umd"]=="문정동" and {d[3] for d in _of["deals"]}<={84.7,84.75} and _of["stats"]["n"]==308 and _of["s59"] is None and _of["region"]=="잠실" and all(d[8]=="올림픽훼밀리타운" for d in _of["deals"]))
 hg, gc = C["ys_hangaram"], C["ys_gangchon"]
 check("한가람 84: 이촌동만(서빙고동 제외)·84~85.99만", len(hg["deals"])==2 and all(84 <= d[3] <= 85.99 for d in hg["deals"]) and all(d[1]!=111222 for d in hg["deals"]))
 check("강촌 84: 2건 · 호가 없음(픽스처 CSV에 없음)", len(gc["deals"])==2 and not gc["naver"])
