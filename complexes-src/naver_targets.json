@@ -652,6 +652,26 @@
    "has59": false
   },
   {
+   "complex_id": "js_olympic_family",
+   "name": "올림픽훼밀리타운",
+   "naver_id": "610",
+   "naver_name": "올림픽훼밀리타운",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAEYADAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVGgE8sSAHYBzACp20WAHIBXFMZYdGZ8thZW2G4MhB5eSmAAggJhdJbWWLIOzu6ePv6BdPEATAC0ydTh6QDKSKkQrrFYZrIASlwAwgCieAlV7WBiYHTEvnROJMY2sER0vlgiALpAA",
+   "types": [
+    "103.12B㎡ (전용84.7B)",
+    "104.39A㎡ (전용84.75A)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-08 추가(사용자 요청). 국토부 '올림픽훼밀리타운'(송파구 문정동) = 네이버 '올림픽훼밀리타운'(complexId 610, 문정동 중대로 24, 1988.12 준공, 4,494세대). 84 타입 103.12B(전용84.7B, 900세대)·104.39A(전용84.75A, 600세대). 59 타입 없음(가장 작은 전용 84.7). layer= 토큰: 매매 A1·PRICE_ASC·complexId 610 확인; 브라우저로 다시 열어 매물 38 확인(2026-12-08 13:02–13:05 KST).",
+   "url_verified": true,
+   "required_from": "2026-12-08",
+   "has59": false
+  },
+  {
    "complex_id": "js_foreon",
    "name": "올림픽파크포레온",
    "naver_id": "155817",
@@ -1353,7 +1373,7 @@
    "has59": false
   }
  ],
- "updated": "2026-12-05",
+ "updated": "2026-12-08",
  "recipe_59": [
   "59㎡ 보기(2026-12-05~, 호가는 매일): 84㎡ 일일 읽기(recipe 1~13)와 같은 규칙(실거주 제외·이상 저가·묶음 1건·만원 정수)을 그대로 쓰되 평형만 59㎡대다. 84 일일 읽기와 섞지 않는다. 실거래는 매주.",
   "59-1. has59=true인 단지만 읽는다. filtered_url_59를 그대로 연다(매매 A1 · 전용 59㎡대 평형 체크 · 낮은 가격순 PRICE_ASC). 필터를 손으로 바꾸지 않는다.",
