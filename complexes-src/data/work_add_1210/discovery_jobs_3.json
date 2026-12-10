@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-10",
+ "purpose": "시범우성·시범현대 59㎡ 필터 URL만 찾기(12-10 59 읽기는 0건으로 이미 기록됨; 이 파일은 URL 확보용). discovery_jobs.json·discovery_jobs_2.json과 별도.",
+ "output": "data/work_add_1210/out_discovery_3.json",
+ "instructions": "읽기 방법은 data/work_add_1210/READ_INSTRUCTIONS.md와 같음(일반 열람만, 로그인·개발자도구·내부 API 금지, 값 지어내기 금지). 결과는 out_discovery_3.json에 적는다. 출력 형식은 READ_INSTRUCTIONS.md의 'Output object'와 동일하되 59 URL(주소창 그대로)·체크한 타입 이름만 있으면 된다. URL을 얻으면 apply_naver_targets.py(filtered_url_59·types_59)로 반영하고 naver_pending_59를 풀면 하루 82건이 된다.",
+ "jobs": [
+  {
+   "complex_id": "bd_sb_woosung",
+   "name": "분당 시범우성",
+   "molit_address": "성남시 분당구 서현동 96 (1991년 준공)",
+   "naver_id": "1840",
+   "sizes": {
+    "59": {
+     "check_types": [
+      "72.64B㎡ (전용59.73B)",
+      "74.33A㎡ (전용59.76A)"
+     ],
+     "first_read": false,
+     "purpose": "URL만 찾기: 단지 페이지에서 59 타입만 체크하고 매매(A1)·낮은 가격순 상태의 fin.land.naver.com 주소창 URL(layer=… 포함)을 그대로 적는다. 매물이 0건이어도 URL은 적는다."
+    }
+   },
+   "hint": "네이버 명칭: 우성(시범단지), 단지 id 1840. 12-10에 59 타입을 체크해 읽었더니 '등록된 매물이 없어요'(0건)였으나, 그때 59 필터 URL(주소창의 layer=…)을 얻지 못했음."
+  },
+  {
+   "complex_id": "bd_sb_hyundai",
+   "name": "분당 시범현대",
+   "molit_address": "성남시 분당구 서현동 92 (1991년 준공)",
+   "naver_id": "1923",
+   "sizes": {
+    "59": {
+     "check_types": [
+      "71.55㎡ (전용59.55)"
+     ],
+     "first_read": false,
+     "purpose": "URL만 찾기: 단지 페이지에서 59 타입만 체크하고 매매(A1)·낮은 가격순 상태의 fin.land.naver.com 주소창 URL(layer=… 포함)을 그대로 적는다. 매물이 0건이어도 URL은 적는다."
+    }
+   },
+   "hint": "네이버 명칭: 현대, 단지 id 1923. 12-10에 59 타입을 체크해 읽었더니 0건이었으나, 그때 59 필터 URL을 얻지 못했음."
+  }
+ ]
+}
