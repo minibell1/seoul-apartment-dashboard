@@ -6,7 +6,7 @@
  "recipe": [
   "1. filtered_url을 그대로 연다(fin.land.naver.com, 매매 A1 · 해당 평형 체크 · 낮은 가격순 PRICE_ASC가 layer= 토큰에 들어 있음). 필터를 손으로 바꾸지 않는다. naver_id·filtered_url이 비어 있는 단지(naver_pending)는 아래 '단지 찾기'를 먼저 한다.",
   "2. 목록 머리의 '매물 N'을 header_count로 적는다(필터 적용 후 숫자). 이 숫자는 제외 전 전체 매물 수다.",
-  "3. 실거주 제외 규칙. 카드 문구·태그·상세 설명에 입주가 안 되거나 조건 때문에 가격이 내려간 매물이면 그 카드는 최저·두 번째 가격을 고를 때 건너뛰고, excluded_listings에 가격·동·타입·층·사유를 적는다. 예: 세안고, 전세안고, 전세끼고, 월세안고, 임대차 승계나 세입자 승계 필수, 갭투자, 투자용; 세입자가 있어 입주 불가·입주 협의, 또는 입주가능일이 대략 6개월보다 먼 경우; 지분, 경매, 토지거래허가 미승인, 대지권 미등기, 일부 매도 등 분명한 조건. 적힌 조건이 있을 때만 제외하고, 가격이 낮다는 이유만으로 빼지 않는다. 조건이 불분명하면 제외하지 않고 notes에 '조건 불명확'을 남긴다.",
+  "3. 실거주 제외 규칙. 카드 문구·태그·상세 설명에 입주가 안 되거나 조건 때문에 가격이 내려간 매물이면 그 카드는 최저·두 번째 가격을 고를 때 건너뛰고, excluded_listings에 가격·동·타입·층·사유를 적는다. 예: 세안고, 전세안고, 전세끼고, 월세안고, 임대차 승계나 세입자 승계 필수, 갭투자, 투자용; 세입자가 있어 입주 불가·입주 협의, 또는 입주가능일이 대략 6개월보다 먼 경우; 지분, 경매, 토지거래허가 미승인, 대지권 미등기, 일부 매도, 현금청산(매물)·입주권 없음(2026-12-10 추가: 사는 사람이 입주할 수 없음) 등 분명한 조건. 적힌 조건이 있을 때만 제외하고, 가격이 낮다는 이유만으로 빼지 않는다. 조건이 불분명하면 제외하지 않고 notes에 '조건 불명확'을 남긴다.",
   "4. 최저 카드가 바로 다음 가격보다 대략 5% 이상 싼데 카드에 사유가 없으면, 일반 브라우저로 그 매물 상세를 열어 설명과 입주가능일을 확인한다(비공개 API 금지). 상세에 위 조건이 있으면 제외하고, 없으면 제외하지 않는다.",
   "5. 제외하고 남은 실거주 가능 매물 가운데, 첫 카드의 가격 범위 중 낮은 쪽을 lowest_ask_manwon(만원 정수, 45억=450000, 45억5,000=455000)으로 적는다. 그 카드의 동·타입·층을 lowest_dong / lowest_type / lowest_floor로 적는다.",
   "6. 그 최저가로 시작하는 실거주 가능 카드 수를 count_at_lowest로 센다. 여러 중개사가 함께 올린 묶음(그룹) 카드는 1건으로 센다.",
@@ -672,6 +672,47 @@
    "has59": false
   },
   {
+   "complex_id": "js_parkrio",
+   "name": "잠실 파크리오",
+   "naver_id": "22675",
+   "naver_name": "파크리오",
+   "types": [
+    "108.23A㎡ (전용84.97A)",
+    "108.82B㎡ (전용84.79B)",
+    "108.82B1㎡ (전용84.79B1)",
+    "109.62C㎡ (전용84.9C)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(송파구 신천동 · 2008년 준공). 국토부 84 전용 84.79·84.9·84.97㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/ 지시대로 찾아 채움. 검색어 '파크리오'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 파크리오(id 22675) · 서울시 송파구 신천동 (아파트) · 6864세대 · 준공 2008.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsAdgCsAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQQBGB2tbbAUvLCQAOwBzb18AOQBXFDMsOn9RAFpBHOEcgA5Qp3CsAGUkMvjErEsFACUuAGEAUTwAipawSTA6YhS6GJIze1giOhSscQBdIA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.64,
+    59.86,
+    59.95
+   ],
+   "types_59": [
+    "86.74B㎡ (전용59.86B)",
+    "86.85A㎡ (전용59.95A)",
+    "87.14C㎡ (전용59.64C)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsAdgCsAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQQBGB2tbbAUvLCQAOwBzb18AOQBXFDMsOn8AFgBaAGZcvlCncKwAZSRS%2BMSsSwUAJS4AYQBRPADy5rBJMDpiFLoYkjN7WCI6FKxxAF0gA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.64·59.86·59.95㎡.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
    "complex_id": "js_foreon",
    "name": "올림픽파크포레온",
    "naver_id": "155817",
@@ -899,6 +940,40 @@
    "naver_pending_59": false,
    "url_verified_59": true,
    "setup_note_59": "2026-12-05 추가. 국토부 59㎡대 전용 59.39 (거래 36건). 2026-12-05 저녁: layer 토큰의 정렬을 PRmplCE_ASC → PRICE_ASC로 고침(다른 값은 그대로)."
+  },
+  {
+   "complex_id": "md_14",
+   "name": "목동신시가지 14단지",
+   "naver_id": "669",
+   "naver_name": "목동신시가지14단지",
+   "types": [
+    "109.02C㎡ (전용84.87C)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(양천구 신정동 329 · 1987년 준공). 국토부 84 전용 84.87㎡(5건). 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/discovery_jobs_2.json 지시대로 찾아 채움. 검색어 '목동신시가지 14단지'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 목동신시가지14단지(id 669) · 서울시 양천구 신정동 (아파트) · 3100세대 · 준공 1987. 2026-12-10: 84는 전용 84.87C(109.02C㎡) 한 타입만 체크(83.31·83.89 타입은 일부러 뺌, 사용자 결정). 첫 읽기에서 매물 0건('등록된 매물이 없어요') — 매물이 없는 날은 가격 없음으로 기록하고 이전 값을 이어 쓰지 않음.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbHwCcAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bz9BQLtgrABlJGzo2KxTGQAlLgBhAFE8H1zKsFEwOmIEugiSI2tYIjoErGEAXSA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    55.02
+   ],
+   "types_59": [
+    "75.22㎡ (전용55.02)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbHwCcAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bwDqIIcAZSQ7CGjYrFMZACUuAGEAUTwfbIqwUTA6YgS6CJIja1giOgSsYQBdIA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 55.02㎡. 2026-12-10: 59는 전용 55.02(75.22㎡) 한 타입. 최저 매물 1428동 15억은 '현금청산매물, 입주권 없음'이라 입주 불가 → 제외(규칙 2026-12-10 추가), 실거주 가능 최저 20.1억.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
   },
   {
    "complex_id": "dj_nobility",
@@ -1173,6 +1248,144 @@
    "setup_note_59": "2026-12-05 추가. 국토부 59㎡대 전용 59.98 (거래 47건)."
   },
   {
+   "complex_id": "bd_sb_hanyang",
+   "name": "분당 시범한양",
+   "naver_id": "1879",
+   "naver_name": "한양",
+   "types": [
+    "110.99A㎡ (전용84.93A)",
+    "111.07B㎡ (전용84.99B)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(성남시 분당구 서현동 · 시범단지 · 1991년 준공). 국토부 84 전용 84.93·84.99㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/ 지시대로 찾아 채움. 검색어 '시범한양'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 한양(id 1879) · 경기도 성남시 분당구 중앙공원로 17 (서현동; 번지는 Naver에 미표시) · 2419세대 · 준공 1991. 2026-12-10: 네이버에는 번지가 표시되지 않아 국토부 번지와 직접 대조하지 못함(단지명·준공연도·시공사·세대수·타입 면적이 일치하고 검색 결과가 하나뿐).",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4A7AE4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-AFYAWgA2YMdQrABlJELY%2BKwLeQAlLgBhAFE8f2L6sAkwOmIkuiiSUztYIjokrDEAXSA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.13,
+    59.37
+   ],
+   "types_59": [
+    "73.07㎡ (전용59.37)",
+    "80.41㎡ (전용59.13)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4A7AE4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-AGYAWgAWYMdQrABlJELY%2BKwLeQAlLgBhAFE8f2L6sAkwOmIkuiiSUztYIjokrDEAXSA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.13·59.37㎡.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
+   "complex_id": "bd_sb_hanshin",
+   "name": "분당 시범삼성한신",
+   "naver_id": "1821",
+   "naver_name": "삼성,한신",
+   "types": [
+    "107.24㎡ (전용84.69)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(성남시 분당구 서현동 · 시범단지 · 1991년 준공(국토부 시범삼성/시범한신)). 국토부 84 전용 84.69㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/ 지시대로 찾아 채움. 검색어 '시범삼성한신'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 삼성,한신(id 1821) · 경기도 성남시 분당구 중앙공원로 53 (서현동; 번지는 Naver에 미표시) · 1781세대 · 준공 1991. 2026-12-10: 국토부의 시범삼성·시범한신 두 이름을 네이버는 '삼성,한신' 한 단지(id 1821, 1,781세대)로 둠. 번지(서현동 87)는 네이버에 표시되지 않아 직접 확인하지 못함.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ATHwC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMk6qQBGcMPSIQE2KhbpWbWACoNCzgJ5osysAEE%2BO0trbDkPLCQAOwBzT28AOQBXFBMsOl8hIIcQrABlJGyYuKxzOQAlLgBhAFE8P1zKsHEwOmJEukiSE1tYIjpErFEAXSA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.995
+   ],
+   "types_59": [
+    "73.4㎡ (전용59.99)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ATHwC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMk6qQBGcMPSIQE2KhbpWbWACoNCzgJ5osysAEE%2BO0trbDkPLCQAOwBzT28AOQBXFBMsOl9A6mCnAGUkBwgYuKxzOQAlLgBhAFE8PxzKsHEwOmJEukiSE1tYIjpErFEAXSA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.995㎡.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
+   "complex_id": "bd_sb_woosung",
+   "name": "분당 시범우성",
+   "naver_id": "1840",
+   "naver_name": "우성(시범단지)",
+   "types": [
+    "105.97B㎡ (전용84.88B)",
+    "106.43A㎡ (전용84.6A)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(성남시 분당구 서현동 · 시범단지 · 1991년 준공). 국토부 84 전용 84.6·84.88㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/ 지시대로 찾아 채움. 검색어 '시범우성'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 우성(시범단지)(id 1840) · 경기도 성남시 분당구 중앙공원로 54 (서현동; 번지는 Naver에 미표시) · 1874세대 · 준공 1991. 2026-12-10: 네이버에는 번지가 표시되지 않아 국토부 번지와 직접 대조하지 못함(단지명·준공연도·시공사·세대수·타입 면적이 일치하고 검색 결과가 하나뿐).",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ALAAYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2wAZSRHCAA7AHMvHwt5ACUuAGEAUTx-MLTgqOd5TywkOISsADkAVxRTLDo-AHYAWgA2MAkwOmIqumiSUztYIjoqrDEAXSA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.73,
+    59.76
+   ],
+   "types_59": [],
+   "filtered_url_59": "",
+   "naver_pending_59": true,
+   "url_verified_59": false,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.73·59.76㎡. 2026-12-10: 네이버에 59 타입 72.64B㎡ (전용59.73B)·74.33A㎡ (전용59.76A)가 있으나 둘 다 체크했을 때 '등록된 매물이 없어요'(0건)였음 → 첫 읽기는 매물 0건으로 기록. 59 필터 URL은 아직 없음(naver_pending_59): 읽기 담당이 data/work_add_1210/discovery_jobs_3.json 지시대로 찾아 채움.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
+   "complex_id": "bd_sb_hyundai",
+   "name": "분당 시범현대",
+   "naver_id": "1923",
+   "naver_name": "현대",
+   "types": [
+    "110.71B㎡ (전용84.57B)",
+    "111.21A㎡ (전용84.95A)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(성남시 분당구 서현동 · 시범단지 · 1991년 준공). 국토부 84 전용 84.57·84.95㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/ 지시대로 찾아 채움. 검색어 '시범현대'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 현대(id 1923) · 경기도 성남시 분당구 중앙공원로 20 (서현동; 번지는 Naver에 미표시) · 1695세대 · 준공 1991. 2026-12-10: 네이버에는 번지가 표시되지 않아 국토부 번지와 직접 대조하지 못함(단지명·준공연도·시공사·세대수·타입 면적이 일치하고 검색 결과가 하나뿐).",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4ATAGYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-PhEAWhFgx1CsAGUkAtj4rAt5ACUuAGEAUTx-IrqwCTA6YiS6KJJTO1giOiSsMQBdIA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.55
+   ],
+   "types_59": [],
+   "filtered_url_59": "",
+   "naver_pending_59": true,
+   "url_verified_59": false,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.55㎡. 2026-12-10: 네이버에 59 타입 71.55㎡ (전용59.55)가 있으나 체크했을 때 '등록된 매물이 없어요'(0건)였음 → 첫 읽기는 매물 0건으로 기록. 59 필터 URL은 아직 없음(naver_pending_59): 읽기 담당이 data/work_add_1210/discovery_jobs_3.json 지시대로 찾아 채움.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
    "complex_id": "sg_bd_parkview",
    "name": "분당 파크뷰",
    "naver_id": "3621",
@@ -1371,9 +1584,125 @@
    "url_verified": true,
    "required_from": "2026-12-07",
    "has59": false
+  },
+  {
+   "complex_id": "ys_centerforet",
+   "name": "용산 롯데캐슬 센터포레",
+   "naver_id": "114334",
+   "naver_name": "용산롯데캐슬센터포레",
+   "types": [
+    "112.91B㎡ (전용84.92B)",
+    "113.15A㎡ (전용84.9A)",
+    "117.01C㎡ (전용84.87C)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(용산구 효창동 287 · 2019년 준공). 국토부 84 전용 84.8757·84.909·84.9204㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/ 지시대로 찾아 채움. 검색어 '용산 롯데캐슬 센터포레'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 용산롯데캐슬센터포레(id 114334) · 서울시 용산구 백범로 313 (Naver 주소 구분: 효창동; 문배동 아님) · 478세대 · 준공 2019. 2026-12-10: 네이버 주소는 용산구 백범로 313, 법정동 효창동(문배동 아님). 국토부도 효창동 287.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwAsAZmGCAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDNOqkARnDD0iEBNipW6Nu1gAqDQq4CeaLKrAAgnwO1rbYCl5YSAB2AObevgByAK4oZlh0-oIAtACs2QBsIU5hWADKSCVxCViWCgBKXADCAKJ4AWVNYJJgdMTJdNEkZvawRHTJWOIAukA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.79,
+    59.8677,
+    59.9525
+   ],
+   "types_59": [
+    "81.45A㎡ (전용59.95A)",
+    "82.44C㎡ (전용59.86C)",
+    "82.61B㎡ (전용59.79B)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwAsAZmGCAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDNOqkARnDD0iEBNipW6Nu1gAqDQq4CeaLKrAAgnwO1rbYCl5YSAB2AObevgByAK4oZlh0-nwAtABM2cIhTmFYAMpIxXEJWJYKAEpcAMIAongBpY1gkmB0xMl00SRm9rBEdMlY4gC6QA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.79·59.8677·59.9525㎡.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
+   "complex_id": "ys_epyeon",
+   "name": "용산 e편한세상",
+   "naver_id": "27355",
+   "naver_name": "용산e-편한세상",
+   "types": [
+    "109.27B㎡ (전용84.89B)",
+    "109.68A㎡ (전용84.21A)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(용산구 신계동 48 · 2011년 준공). 국토부 84 전용 84.21·84.89㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/discovery_jobs_2.json 지시대로 찾아 채움. 검색어 '용산 e편한세상'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 용산e-편한세상(id 27355) · 서울시 용산구 신계동 (아파트) · 867세대 · 준공 2011.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAHYAzAFYRAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awKAnliQA7AOYAVNzQsADkAVxQzLDpVMCEAWgAWB2tbbABlJCcIXwCgywUAJS4AYQBRPABBNOLkrJc-BkJcrBiKgEYwSTA6YlC6LxIze1giOlCscQBdIA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.64,
+    59.66
+   ],
+   "types_59": [
+    "81.83A㎡ (전용59.66A)",
+    "82.54B㎡ (전용59.64B)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAHYAzAFYRAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awKAnliQA7AOYAVNzQsADkAVxQzLDpVMABGAFo%2BB2tbbABlJCcIXwCgywUAJS4AYQBRPABBNOLkrJc-BkJcrBiK2LBJMDpiULovEjN7WCI6UKxxAF0gA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.64·59.66㎡.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
+  },
+  {
+   "complex_id": "gc_sur",
+   "name": "과천 래미안슈르",
+   "naver_id": "22781",
+   "naver_name": "래미안슈르",
+   "types": [
+    "108.78C㎡ (전용84.96C)",
+    "109.18B㎡ (전용84.94B)",
+    "109.31TB㎡ (전용84.96TB)",
+    "109.7TA㎡ (전용84.94TA)",
+    "110.51A㎡ (전용84.96A)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-10 사용자 요청으로 추가(과천시 원문동 4 · 별양동 17, 2008년 준공). 국토부 84 전용 84.946·84.961·84.964㎡. 네이버 단지 id·필터 URL은 아직 없음(naver_pending): 읽기 담당이 data/work_add_1210/discovery_jobs_2.json 지시대로 찾아 채움. 검색어 '과천 래미안슈르'. 2026-12-10 브라우저 도우미가 단지를 찾아 필터(매매·평형·낮은가격순)를 맞춘 주소를 채움. layer= 토큰은 해독으로 확인(새 탭에서 다시 열어 보지는 않음). [2026-12-10 찾기 결과] 네이버 래미안슈르(id 22781) · 경기도 과천시 원문동 (아파트) · 3143세대 · 준공 2008. 2026-12-10: 84 다섯 타입을 모두 체크(84.96C·84.94B·84.96TB·84.94TA·84.96A). 국토부 84.946㎡는 네이버에서 84.94로 잘려 표시되므로 84.94B·84.94TA도 같은 84㎡대로 포함(사용자 결정). 네이버는 원문동·별양동을 따로 나누지 않고 한 단지(id 22781)로 둠.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsADgCMAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQVEHa1tsBS8sJAA7AHNvXwA5AFcUMyw6f1EAZgBaUT5cwoA2XMEQpzCsAGUkSriErEsFACUuAGEAUTwA6vawSTA6YmS6aJIze1giOmSscQBdIA",
+   "url_verified": true,
+   "has59": true,
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.973
+   ],
+   "types_59": [
+    "85.43㎡ (전용59.97)",
+    "86.34㎡ (전용59.97)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsADgCMAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQVEHa1tsBS8sJAA7AHNvXwA5AFcUMyw6fwBWAFpg6lCXAGUkJwg4hKxLBQAlLgBhAFE8AKL6sEkwOmJkumiSM3tYIjpkrHEAXSA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.973㎡.",
+   "required_from": "2026-12-10",
+   "required_from_59": "2026-12-10"
   }
  ],
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "recipe_59": [
   "59㎡ 보기(2026-12-05~, 호가는 매일): 84㎡ 일일 읽기(recipe 1~13)와 같은 규칙(실거주 제외·이상 저가·묶음 1건·만원 정수)을 그대로 쓰되 평형만 59㎡대다. 84 일일 읽기와 섞지 않는다. 실거래는 매주.",
   "59-1. has59=true인 단지만 읽는다. filtered_url_59를 그대로 연다(매매 A1 · 전용 59㎡대 평형 체크 · 낮은 가격순 PRICE_ASC). 필터를 손으로 바꾸지 않는다.",
