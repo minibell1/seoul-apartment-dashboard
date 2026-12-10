@@ -57,7 +57,7 @@ async def run():
         await pg.click('#perseg button[data-p="2y"]')
         ck("해제 거래 목록에 취소선·배지", await pg.locator("#dlbody tr.x .tag.x").count() >= 1)
         await pg.click('#regseg button[data-r="잠실"]'); await pg.wait_for_timeout(100)
-        n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 9개: 파인탑·선수촌·올림픽훼밀리타운 포함)", n == 9, n)
+        n = await pg.locator("#sum tbody tr").count(); ck("권역 필터(잠실 10개: 파인탑·선수촌·올림픽훼밀리타운·파크리오 포함)", n == 10, n)
         await pg.click('#regseg button[data-r="전체"]')
         await pg.click('#sum th[data-k="askChg"]'); first = await pg.locator("#sum tbody tr").first.get_attribute("data-id")
         sk = await pg.locator('#sum tbody tr[data-id="dc_sunkyung"]').text_content()
@@ -236,7 +236,7 @@ async def run():
         await pg.goto("file://" + HTML + "#dc_eunma"); await pg.wait_for_timeout(300)
         CXS = DATA["complexes"]; S59 = [c for c in CXS if c.get("s59")]; N59 = [c for c in CXS if not c.get("s59")]
         vis84 = [c for c in CXS if not c.get("suggested")]; vis59 = [c for c in S59 if not c.get("suggested")]
-        ck("대표단지 40곳(12-07 추가 6곳·12-08 올림픽훼밀리타운 포함)", len(CXS) == 40 and {"ys_hangaram","dc_mido","js_trigium","js_finetop","js_olympic","js_olympic_family","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim"} <= {c["id"] for c in CXS}, len(CXS))
+        ck("대표단지 48곳(12-07 추가 6곳·12-08 올림픽훼밀리타운·12-10 추가 9곳 포함)", len(CXS) == 49 and {"md_14","gc_sur","ys_epyeon","js_parkrio","bd_sb_hanyang","bd_sb_hanshin","bd_sb_woosung","bd_sb_hyundai","ys_centerforet","ys_hangaram","dc_mido","js_trigium","js_finetop","js_olympic","js_olympic_family","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim"} <= {c["id"] for c in CXS}, len(CXS))
         ck("기본 보기는 대표 평형(84 중심)", await pg.evaluate("window.__cx.view()") == "84" and await pg.locator("#viewseg button.on").get_attribute("data-v") == "84")
         ck("84 보기 행 수 = 비제안 단지 수", await pg.locator("#sum tbody tr").count() == len(vis84), len(vis84))
         ck("59 보기 버튼에 단지 수 표시", str(len(vis59)) + "개" in (await pg.text_content("#n59")), await pg.text_content("#n59"))
