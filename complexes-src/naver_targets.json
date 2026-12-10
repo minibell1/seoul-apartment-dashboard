@@ -1344,11 +1344,14 @@
     59.73,
     59.76
    ],
-   "types_59": [],
-   "filtered_url_59": "",
-   "naver_pending_59": true,
+   "types_59": [
+    "72.64B㎡ (전용59.73B)",
+    "74.33A㎡ (전용59.76A)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ALAAYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq2urv1YAKg0JmAnmiwqwAQT6Gde7POtYkAOwDmNnYAcgCuKOpYdA4AzAC0AExgYmIAukA",
+   "naver_pending_59": false,
    "url_verified_59": false,
-   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.73·59.76㎡. 2026-12-10: 네이버에 59 타입 72.64B㎡ (전용59.73B)·74.33A㎡ (전용59.76A)가 있으나 둘 다 체크했을 때 '등록된 매물이 없어요'(0건)였음 → 첫 읽기는 매물 0건으로 기록. 59 필터 URL은 아직 없음(naver_pending_59): 읽기 담당이 data/work_add_1210/discovery_jobs_3.json 지시대로 찾아 채움.",
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.73·59.76㎡. 2026-12-10: 네이버에 59 타입 72.64B㎡ (전용59.73B)·74.33A㎡ (전용59.76A)가 있으나 둘 다 체크했을 때 '등록된 매물이 없어요'(0건)였음 → 첫 읽기는 매물 0건으로 기록. 59 필터 URL은 data/work_add_1210/out_discovery_3.json에서 받아 채웠음. [2026-12-10 59 URL 반영(15:55 KST 읽음, 매물 0건)] 빈 목록일 때는 네이버가 정렬 컨트롤을 보여주지 않아 이 URL의 layer=에 낮은가격순(PRICE_ASC)이 들어 있지 않다. 매물이 생기면 읽기 담당이 화면에서 낮은가격순을 손으로 맞추고 url_fix로 기록한다.",
    "required_from": "2026-12-10",
    "required_from_59": "2026-12-10"
   },
@@ -1377,11 +1380,13 @@
    "sizes_59": [
     59.55
    ],
-   "types_59": [],
-   "filtered_url_59": "",
-   "naver_pending_59": true,
+   "types_59": [
+    "71.55㎡ (전용59.55)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4ATAGYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq2urv1YAKg0JmAnmiwqwAQT6Gde7POtYkAOwDmNnYAcgCuKOpYdA5CYGJiALpAA",
+   "naver_pending_59": false,
    "url_verified_59": false,
-   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.55㎡. 2026-12-10: 네이버에 59 타입 71.55㎡ (전용59.55)가 있으나 체크했을 때 '등록된 매물이 없어요'(0건)였음 → 첫 읽기는 매물 0건으로 기록. 59 필터 URL은 아직 없음(naver_pending_59): 읽기 담당이 data/work_add_1210/discovery_jobs_3.json 지시대로 찾아 채움.",
+   "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.55㎡. 2026-12-10: 네이버에 59 타입 71.55㎡ (전용59.55)가 있으나 체크했을 때 '등록된 매물이 없어요'(0건)였음 → 첫 읽기는 매물 0건으로 기록. 59 필터 URL은 data/work_add_1210/out_discovery_3.json에서 받아 채웠음. [2026-12-10 59 URL 반영(15:55 KST 읽음, 매물 0건)] 빈 목록일 때는 네이버가 정렬 컨트롤을 보여주지 않아 이 URL의 layer=에 낮은가격순(PRICE_ASC)이 들어 있지 않다. 매물이 생기면 읽기 담당이 화면에서 낮은가격순을 손으로 맞추고 url_fix로 기록한다.",
    "required_from": "2026-12-10",
    "required_from_59": "2026-12-10"
   },

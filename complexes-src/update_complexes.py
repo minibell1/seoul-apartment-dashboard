@@ -442,6 +442,26 @@ def build_data(cfg):
                            "umd_top_names": dict(sorted(umd_names.items(), key=lambda kv: -kv[1])[:25]) if not deals else {},
                            "s59": ({"sizes": s59["sizes"], "valid": s59["stats"]["n"], "cancelled": s59["stats"]["n_cancel"], "dup_removed": s59["stats"]["n_dup"],
                                     "last": s59["stats"]["last"]} if s59 else None)}
+    # 네이버 호가 상태(최신 읽기 날짜 기준): read=그날 읽음(가격 있음) · zero=그날 읽었고 매물 0건 · excluded=그날 읽었고 전부 실거주 제외
+    # url_pending=URL이 아직 없어(naver_pending) 읽지 않음 · unread=URL은 있는데 그날 읽지 않음. "매물 없음"은 zero일 때만.
+    def nv_state(series, latest, tgt, size):
+        pend = bool(tgt.get("naver_pending_59")) if size == 59 else bool(tgt.get("naver_pending"))
+        url = tgt.get("filtered_url_59") if size == 59 else tgt.get("filtered_url")
+        last = series[-1] if series else None
+        if last and latest and last["d"] == latest:
+            if last.get("n") == 0:
+                return "zero"
+            if last.get("p") is None and last.get("excl"):
+                return "excluded"
+            return "read"
+        return "url_pending" if (pend or not url) else "unread"
+    _last84 = max((r["d"] for L in naver.values() for r in L), default=None)
+    _last59 = max((r["d"] for L in naver59.values() for r in L), default=None)
+    for cx in complexes:
+        cx["nv_state"] = nv_state(cx.get("naver") or [], _last84, ntg.get(cx["id"], {}), 84)
+        if cx.get("s59"):
+            cx["s59"] = dict(cx["s59"], nv_state=nv_state(cx["s59"].get("naver") or [], _last59, ntg.get(cx["id"], {}), 59),
+                             has59_target=bool(ntg.get(cx["id"], {}).get("has59")))
     allm = sorted({m for v in months_have.values() for m in v})
     nall = [r for L in naver.values() for r in L]
     meta = {"built_at": now(), "asof": asof, "complete_through": done_ym, "lag_days": LAG_DAYS, "small_n": SMALL_N,
