@@ -1,0 +1,140 @@
+[
+ {
+  "complex_id": "js_parkrio",
+  "naver_id": "22675",
+  "naver_name": "파크리오",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsAdgCsAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQQBGB2tbbAUvLCQAOwBzb18AOQBXFDMsOn9RAFpBHOEcgA5Qp3CsAGUkMvjErEsFACUuAGEAUTwAipawSTA6YhS6GJIze1giOhSscQBdIA",
+  "types": [
+   "108.23A㎡ (전용84.97A)",
+   "108.82B㎡ (전용84.79B)",
+   "108.82B1㎡ (전용84.79B1)",
+   "109.62C㎡ (전용84.9C)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsAdgCsAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQQBGB2tbbAUvLCQAOwBzb18AOQBXFDMsOn8AFgBaAGZcvlCncKwAZSRS%2BMSsSwUAJS4AYQBRPADy5rBJMDpiFLoYkjN7WCI6FKxxAF0gA",
+  "types_59": [
+   "86.74B㎡ (전용59.86B)",
+   "86.85A㎡ (전용59.95A)",
+   "87.14C㎡ (전용59.64C)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 파크리오(id 22675) · 서울시 송파구 신천동 (아파트) · 6864세대 · 준공 2008."
+ },
+ {
+  "complex_id": "bd_sb_hanyang",
+  "naver_id": "1879",
+  "naver_name": "한양",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4A7AE4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-AFYAWgA2YMdQrABlJELY%2BKwLeQAlLgBhAFE8f2L6sAkwOmIkuiiSUztYIjokrDEAXSA",
+  "types": [
+   "110.99A㎡ (전용84.93A)",
+   "111.07B㎡ (전용84.99B)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4A7AE4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-AGYAWgAWYMdQrABlJELY%2BKwLeQAlLgBhAFE8f2L6sAkwOmIkuiiSUztYIjokrDEAXSA",
+  "types_59": [
+   "73.07㎡ (전용59.37)",
+   "80.41㎡ (전용59.13)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 한양(id 1879) · 경기도 성남시 분당구 중앙공원로 17 (서현동; 번지는 Naver에 미표시) · 2419세대 · 준공 1991."
+ },
+ {
+  "complex_id": "bd_sb_hanshin",
+  "naver_id": "1821",
+  "naver_name": "삼성,한신",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ATHwC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMk6qQBGcMPSIQE2KhbpWbWACoNCzgJ5osysAEE%2BO0trbDkPLCQAOwBzT28AOQBXFBMsOl8hIIcQrABlJGyYuKxzOQAlLgBhAFE8P1zKsHEwOmJEukiSE1tYIjpErFEAXSA",
+  "types": [
+   "107.24㎡ (전용84.69)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ATHwC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMk6qQBGcMPSIQE2KhbpWbWACoNCzgJ5osysAEE%2BO0trbDkPLCQAOwBzT28AOQBXFBMsOl9A6mCnAGUkBwgYuKxzOQAlLgBhAFE8PxzKsHEwOmJEukiSE1tYIjpErFEAXSA",
+  "types_59": [
+   "73.4㎡ (전용59.99)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 삼성,한신(id 1821) · 경기도 성남시 분당구 중앙공원로 53 (서현동; 번지는 Naver에 미표시) · 1781세대 · 준공 1991."
+ },
+ {
+  "complex_id": "bd_sb_woosung",
+  "naver_id": "1840",
+  "naver_name": "우성(시범단지)",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ALAAYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2wAZSRHCAA7AHMvHwt5ACUuAGEAUTx-MLTgqOd5TywkOISsADkAVxRTLDo-AHYAWgA2MAkwOmIqumiSUztYIjoqrDEAXSA",
+  "types": [
+   "105.97B㎡ (전용84.88B)",
+   "106.43A㎡ (전용84.6A)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 우성(시범단지)(id 1840) · 경기도 성남시 분당구 중앙공원로 54 (서현동; 번지는 Naver에 미표시) · 1874세대 · 준공 1991."
+ },
+ {
+  "complex_id": "bd_sb_hyundai",
+  "naver_id": "1923",
+  "naver_name": "현대",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4ATAGYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-PhEAWhFgx1CsAGUkAtj4rAt5ACUuAGEAUTx-IrqwCTA6YiS6KJJTO1giOiSsMQBdIA",
+  "types": [
+   "110.71B㎡ (전용84.57B)",
+   "111.21A㎡ (전용84.95A)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 현대(id 1923) · 경기도 성남시 분당구 중앙공원로 20 (서현동; 번지는 Naver에 미표시) · 1695세대 · 준공 1991."
+ },
+ {
+  "complex_id": "ys_centerforet",
+  "naver_id": "114334",
+  "naver_name": "용산롯데캐슬센터포레",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwAsAZmGCAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDNOqkARnDD0iEBNipW6Nu1gAqDQq4CeaLKrAAgnwO1rbYCl5YSAB2AObevgByAK4oZlh0-oIAtACs2QBsIU5hWADKSCVxCViWCgBKXADCAKJ4AWVNYJJgdMTJdNEkZvawRHTJWOIAukA",
+  "types": [
+   "112.91B㎡ (전용84.92B)",
+   "113.15A㎡ (전용84.9A)",
+   "117.01C㎡ (전용84.87C)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwAsAZmGCAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDNOqkARnDD0iEBNipW6Nu1gAqDQq4CeaLKrAAgnwO1rbYCl5YSAB2AObevgByAK4oZlh0-nwAtABM2cIhTmFYAMpIxXEJWJYKAEpcAMIAongBpY1gkmB0xMl00SRm9rBEdMlY4gC6QA",
+  "types_59": [
+   "81.45A㎡ (전용59.95A)",
+   "82.44C㎡ (전용59.86C)",
+   "82.61B㎡ (전용59.79B)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 용산롯데캐슬센터포레(id 114334) · 서울시 용산구 백범로 313 (Naver 주소 구분: 효창동; 문배동 아님) · 478세대 · 준공 2019."
+ },
+ {
+  "complex_id": "ys_epyeon",
+  "naver_id": "27355",
+  "naver_name": "용산e-편한세상",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAHYAzAFYRAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awKAnliQA7AOYAVNzQsADkAVxQzLDpVMCEAWgAWB2tbbABlJCcIXwCgywUAJS4AYQBRPABBNOLkrJc-BkJcrBiKgEYwSTA6YlC6LxIze1giOlCscQBdIA",
+  "types": [
+   "109.27B㎡ (전용84.89B)",
+   "109.68A㎡ (전용84.21A)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAHYAzAFYRAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awKAnliQA7AOYAVNzQsADkAVxQzLDpVMABGAFo%2BB2tbbABlJCcIXwCgywUAJS4AYQBRPABBNOLkrJc-BkJcrBiK2LBJMDpiULovEjN7WCI6UKxxAF0gA",
+  "types_59": [
+   "81.83A㎡ (전용59.66A)",
+   "82.54B㎡ (전용59.64B)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 용산e-편한세상(id 27355) · 서울시 용산구 신계동 (아파트) · 867세대 · 준공 2011."
+ },
+ {
+  "complex_id": "gc_sur",
+  "naver_id": "22781",
+  "naver_name": "래미안슈르",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsADgCMAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQVEHa1tsBS8sJAA7AHNvXwA5AFcUMyw6f1EAZgBaUT5cwoA2XMEQpzCsAGUkSriErEsFACUuAGEAUTwA6vawSTA6YmS6aJIze1giOmSscQBdIA",
+  "types": [
+   "108.78C㎡ (전용84.96C)",
+   "109.18B㎡ (전용84.94B)",
+   "109.31TB㎡ (전용84.96TB)",
+   "109.7TA㎡ (전용84.94TA)",
+   "110.51A㎡ (전용84.96A)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsADgCMAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQVEHa1tsBS8sJAA7AHNvXwA5AFcUMyw6fwBWAFpg6lCXAGUkJwg4hKxLBQAlLgBhAFE8AKL6sEkwOmJkumiSM3tYIjpkrHEAXSA",
+  "types_59": [
+   "85.43㎡ (전용59.97)",
+   "86.34㎡ (전용59.97)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 래미안슈르(id 22781) · 경기도 과천시 원문동 (아파트) · 3143세대 · 준공 2008."
+ },
+ {
+  "complex_id": "md_14",
+  "naver_id": "669",
+  "naver_name": "목동신시가지14단지",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbHwCcAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bz9BQLtgrABlJGzo2KxTGQAlLgBhAFE8H1zKsFEwOmIEugiSI2tYIjoErGEAXSA",
+  "types": [
+   "109.02C㎡ (전용84.87C)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbHwCcAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bwDqIIcAZSQ7CGjYrFMZACUuAGEAUTwfbIqwUTA6YgS6CJIja1giOgSsYQBdIA",
+  "types_59": [
+   "75.22㎡ (전용55.02)"
+  ],
+  "note": "[2026-12-10 찾기 결과] 네이버 목동신시가지14단지(id 669) · 서울시 양천구 신정동 (아파트) · 3100세대 · 준공 1987."
+ }
+]

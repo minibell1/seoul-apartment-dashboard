@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-10",
+ "push_files": [
+  {
+   "path": "complexes.html",
+   "box_path": "/workspace/seoul-dashboard/complexes/complexes.html"
+  },
+  {
+   "path": "complexes-src/data/naver_asks_daily59.csv",
+   "box_path": "/workspace/seoul-dashboard/complexes/data/naver_asks_daily59.csv"
+  },
+  {
+   "path": "complexes-src/data/naver_daily59/2026-12-10.json",
+   "box_path": "/workspace/seoul-dashboard/complexes/data/naver_daily59/2026-12-10.json"
+  },
+  {
+   "path": "complexes-src/data/notes_log.csv",
+   "box_path": "/workspace/seoul-dashboard/complexes/data/notes_log.csv"
+  }
+ ],
+ "commit_message": "네이버 59㎡ 호가 2026-12-10 (33개 단지)",
+ "note": "매일 84 일일 4파일과 합치면 중복(complexes.html)을 빼 7개 → push_files 2회(4+3). 1회차: complexes.html, naver_asks_daily.csv, naver_asks_daily_extra.csv, naver_daily/<date>.json. 2회차: naver_asks_daily59.csv, naver_daily59/<date>.json, notes_log.csv."
+}

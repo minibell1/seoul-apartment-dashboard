@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-10",
+ "push_files": [
+  {
+   "path": "complexes.html",
+   "box_path": "/workspace/seoul-dashboard/complexes/complexes.html"
+  },
+  {
+   "path": "complexes-src/data/naver_asks_daily.csv",
+   "box_path": "/workspace/seoul-dashboard/complexes/data/naver_asks_daily.csv"
+  },
+  {
+   "path": "complexes-src/data/naver_asks_daily_extra.csv",
+   "box_path": "/workspace/seoul-dashboard/complexes/data/naver_asks_daily_extra.csv"
+  },
+  {
+   "path": "complexes-src/data/naver_daily/2026-12-10.json",
+   "box_path": "/workspace/seoul-dashboard/complexes/data/naver_daily/2026-12-10.json"
+  }
+ ],
+ "commit_message": "네이버 호가 2026-12-10 (49개 단지)"
+}
