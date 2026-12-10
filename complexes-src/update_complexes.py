@@ -399,7 +399,7 @@ def build_data(cfg):
         deals, name_hist, area_hist, umd_names, deals59 = [], {}, {}, {}, []
         for j in files:
             for it in j["items"]:
-                if umd and it.get("umdNm", "").strip() != umd:
+                if umd and it.get("umdNm", "").strip() not in umd.split("·"):  # '·'로 여러 법정동 허용(한 단지가 법정동 두 곳에 걸칠 때: 과천 래미안슈르)
                     continue
                 nm = it.get("aptNm", "").strip()
                 umd_names[nm] = umd_names.get(nm, 0) + 1

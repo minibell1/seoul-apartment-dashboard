@@ -3,9 +3,10 @@
 단독 페이지 `complexes.html` (데이터·글꼴 내장, 오프라인 동작). 사이트 루트에 `complexes.html`로 두면 상단 "← 지역별 가격지수 대시보드"가 `./`로 연결.
 
 - `complexes_config.json` 단지 목록(이름·권역·시군구코드·법정동·국토부 단지명 후보·전용면적 범위·네이버 URL). 재생성: `tools_make_config.py`
-- `naver_targets.json` **네이버 일일 호가(84 중심·59㎡대)의 단일 기준**: 40개 단지 naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
+- `naver_targets.json` **네이버 일일 호가(84 중심·59㎡대)의 단일 기준**: 49개 단지(40개는 URL 있음, 12-10 추가 9곳은 URL 찾기 전 naver_pending — data/work_add_1210/) naver_id·이름·필터된 fin.land 목록 URL·평형 타입·참고 읽기(extra_reads)·읽는 법(recipe)·하루치 JSON 형식. `tools_make_naver_targets.py`는 2026-12-03 시드 생성용이라 다시 돌리면 이후 단지·recipe를 덮어씁니다. 추가는 `naver_targets.json`을 직접 고칩니다.
 - `data/naver_asks_daily.csv` 네이버 일일 최저 호가(추가 전용, 하루 단지당 1행) · `data/naver_asks_daily_extra.csv` 참고용 다른 평형(본 시리즈와 섞지 않음) · `data/naver_daily/YYYY-MM-DD.json` 하루치 원본
 - `ingest_naver.py` 하루치 JSON 검증 → CSV 추가 → 빌드 → `data/naver_push_manifest.json` (59㎡ 호가는 `--daily59`, 아래 '매일: 59㎡대 호가')
+- `make_daily_work.py`(2026-12-10 추가): 매일 읽기 작업 폴더 `data/work_MMDD/`를 `naver_targets.json`에서 만듦 — 항상 10묶음 `in_1..in_10`. 10:00 읽기 in_1..in_5 = 앞쪽 ceil(n/2)건, 11:00/13:00 읽기 in_6..in_10 = 나머지, 각 절반 안에서 고르게 나눔(64건 → 32/32, 82건 → 41/41). 91건 이상이면 멈춤(한 번에 45건 한도). 폴더에 `jobs_check.json`(지문: 단지 수·읽기 수·비-pending 작업 해시, 누락·중복·orphan 검사, pass)도 씀. `--check`는 저장된 지문이 현재 `naver_targets.json`과 같으면 0, 아니면 3. `--force`는 in_*만 다시 쓰고 out_*은 그대로 두며, 다시 쓴 뒤 out에 같은 단지·크기 읽기가 두 번 이상이면 duplicates, 목록에 없는 읽기는 orphans로 표시. merge는 duplicates가 있으면 거부. 네이버 URL이 없는(pending) 대상은 뺌. 같은 폴더에 `merge_MMDD.py`(out_*.json 합치기, pending 제외 대상이 모두 있을 때만 씀)도 만듦. 사용: `python3 make_daily_work.py 2026-12-11 [--dry-run] [--force]`. 검사: `tests/test_daily_work.py`
 - `apply_naver_targets.py` 도우미가 찾은 네이버 id·필터 URL(84 `filtered_url`, 59 `filtered_url_59`)을 `naver_targets.json`에 검증하며 합침(`tools_make_naver_targets.py` 대신 사용)
 - 화면 추가(2026-12-07): 호가−최근 실거래 갭에서, 최근 1건이 직전 3~5건 중위(같은 평형·해제 제외)와 10% 이상 다르면 ‘이상치 가능’을 표시하고 최근 3건(2건이면 2건) 중위 대비 갭을 함께 보여 줘요. 실거래 평당가도 같은 기준입니다.
 - 화면 추가(2026-12-06): 단지 상세 아래 3줄(59 vs 84 평당가·호가−최근 실거래·최저가 매물 층)과 하단 '평형 비교' 표. 평당가는 전용면적÷3.3058 기준, 층은 저층=1~5층 또는 '저'·중·고층=6층 이상 또는 '중/고'(저장된 `lowest_floor` 사용). 해제 거래는 모든 계산에서 제외.
@@ -56,7 +57,7 @@ python3 update_complexes.py build                    # 호가 CSV만 바꿨을 �
 
 ## 매일: 네이버 호가(2026-12-03~, 2026-12-05부터 실거주 제외)
 1. `naver_targets.json`을 읽고, 단지마다 `filtered_url`(매매·해당 평형·낮은 가격순)을 브라우저로 엽니다. 비공개 API는 쓰지 않습니다. `naver_pending`인 단지는 먼저 단지 검색으로 `naver_id`·`filtered_url`·`types`를 채웁니다(`recipe`의 '단지 찾기').
-2. 읽는 법은 `recipe`와 `daily_output`이 기준입니다. 요약: 상단 '매물 N', 실거주 가능 매물 가운데 최저가·동·타입·층, 그 가격의 카드 수(묶음은 1건), 다음 가격과 그 카드의 동·타입·층. 세안고·전세끼고·입주 불가·지분·경매 등 **적힌 조건**이 있으면 `excluded_listings`에 적고 최저·다음 가격에서는 빼요. 가격이 낮다는 이유만으로 빼지 않아요. 빼고 난 최저가가 다음 가격보다 대략 5% 이상 낮은데 사유가 없으면 제외하지 않고 `abnormal_low`로 표시합니다. `extra_reads`도 같은 규칙입니다.
+2. 읽는 법은 `recipe`와 `daily_output`이 기준입니다. 요약: 상단 '매물 N', 실거주 가능 매물 가운데 최저가·동·타입·층, 그 가격의 카드 수(묶음은 1건), 다음 가격과 그 카드의 동·타입·층. 세안고·전세끼고·입주 불가·지분·경매·현금청산(매물)/입주권 없음 등 **적힌 조건**이 있으면 `excluded_listings`에 적고 최저·다음 가격에서는 빼요. 가격이 낮다는 이유만으로 빼지 않아요. 빼고 난 최저가가 다음 가격보다 대략 5% 이상 낮은데 사유가 없으면 제외하지 않고 `abnormal_low`로 표시합니다. `extra_reads`도 같은 규칙입니다.
 3. 결과를 `data/naver_daily/YYYY-MM-DD.json`에 씁니다(형식은 `naver_targets.json`의 `daily_output`. 예: `example_read`, 과거 예시는 `data/naver_daily/2026-12-03.json`). 가격은 **만원 정수**(45억 = 450000)이고 `read_at`은 실제로 읽은 시각(`YYYY-MM-DD HH:MM KST`)입니다. 2026-12-05부터 `excluded_listings`(없으면 [])와 `abnormal_low`(없으면 false)는 필수입니다. 그 전 날짜에 이 칸이 없으면 제외 없음으로 읽습니다.
 4. `TZ=Asia/Seoul python3 ingest_naver.py data/naver_daily/YYYY-MM-DD.json` 을 실행합니다. 같은 날짜를 다시 넣을 때는 `--replace`.
    - 필수 단지(`naver_pending`이 아니고, `required_from`이 있으면 그 날짜부터)가 모두 있는지, 같은 날짜가 이미 있는지, 만원 범위(3억~300억), 직전 값이나 최근 실거래와 3배 넘게 차이 나는지, 두 번째 가격 ≥ 최저가인지, 제외 사유가 있는지, 이상 저가면 다음 가격이 있는지, read_at이 미래가 아닌지를 검사합니다. 하나라도 걸리면 **아무것도 쓰지 않고** 종료 코드 2로 끝납니다. 머리글 매물 수(묶음 카드)보다 제외 건수(그룹 안 개별 매물)가 많으면 경고만 합니다.
