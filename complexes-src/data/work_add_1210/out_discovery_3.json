@@ -1,1 +1,55 @@
-[]
+[
+ {
+  "complex_id": "bd_sb_woosung",
+  "naver_id": "1840",
+  "naver_name": "우성(시범단지)",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ALAAYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq2urv1YAKg0JmAnmiwqwAQT6Gde7POtYkAOwDmNnYAcgCuKOpYdA4AzAC0AExgYmIAukA",
+  "types_59": [
+   "72.64B㎡ (전용59.73B)",
+   "74.33A㎡ (전용59.76A)"
+  ],
+  "first_read_59": {
+   "header_count": 0,
+   "lowest_ask_manwon": null,
+   "lowest_dong": null,
+   "lowest_type": null,
+   "lowest_floor": null,
+   "count_at_lowest": null,
+   "second_price_manwon": null,
+   "second_dong": null,
+   "second_type": null,
+   "second_floor": null,
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "read_at": "2026-12-10 15:55 KST",
+   "notes": "등록된 매물이 없어요"
+  },
+  "notes": "center= 이미 포함. 낮은가격순은 0건이라 정렬 컨트롤이 표시되지 않아 설정 못함(주소창 URL에도 정렬 값 확인 불가). 상단 지도필터도 매매만으로 설정(tradeTypes=A1)."
+ },
+ {
+  "complex_id": "bd_sb_hyundai",
+  "naver_id": "1923",
+  "naver_name": "현대",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4ATAGYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq2urv1YAKg0JmAnmiwqwAQT6Gde7POtYkAOwDmNnYAcgCuKOpYdA5CYGJiALpAA",
+  "types_59": [
+   "71.55㎡ (전용59.55)"
+  ],
+  "first_read_59": {
+   "header_count": 0,
+   "lowest_ask_manwon": null,
+   "lowest_dong": null,
+   "lowest_type": null,
+   "lowest_floor": null,
+   "count_at_lowest": null,
+   "second_price_manwon": null,
+   "second_dong": null,
+   "second_type": null,
+   "second_floor": null,
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "read_at": "2026-12-10 15:55 KST",
+   "notes": "등록된 매물이 없어요"
+  },
+  "notes": "center= 이미 포함. 낮은가격순은 0건이라 정렬 컨트롤이 표시되지 않아 설정 못함(주소창 URL에도 정렬 값 확인 불가). 상단 지도필터도 매매만으로 설정(tradeTypes=A1)."
+ }
+]
