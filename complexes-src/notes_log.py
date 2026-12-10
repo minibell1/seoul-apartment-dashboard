@@ -74,6 +74,8 @@ def excl_kind(reason):
         return "갭투자"
     if re.search(r"세안|전세|월세|임대차|세입자|세끼|끼고", s):
         return "세안고"
+    if re.search(r"현금청산|입주권", s):
+        return "현금청산·입주권 없음"
     if re.search(r"입주", s):
         return "입주 불가"
     if re.search(r"지분", s):

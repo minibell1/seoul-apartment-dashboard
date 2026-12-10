@@ -14,7 +14,8 @@
   - 10배 오류 방지: 직전 기록 대비 1/3배 미만·3배 초과면 거부, 최근 실거래 대비도 같은 기준
   - second_price ≥ lowest, count_at_lowest 1 이상·header_count 이하, 매물 0건이면 가격 null
   - 2026-12-05부터: excluded_listings(목록, 없으면 []), abnormal_low(false 또는 객체) 필수.
-    실거주 가능 최저가만 가격 칸에 넣고, 세안고 등은 excluded_listings에 적음.
+    실거주 가능 최저가만 가격 칸에 넣고, 세안고·현금청산(매물)/입주권 없음 등은 excluded_listings에 적음.
+    매물 0건인 날은 header_count 0 · 가격·동·타입·층 null · excluded_listings [] · abnormal_low false 로 적음(없는 날을 이전 값으로 채우지 않음).
   - 같은 날짜를 다시 넣을 때는 --replace (기존 그 날짜 행을 지우고 이 파일로 교체)
 """
 import argparse, csv, io, json, os, re, sys
