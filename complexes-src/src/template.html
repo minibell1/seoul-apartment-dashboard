@@ -161,6 +161,7 @@ footer{font-size:12px;color:var(--ink3);margin-top:16px;line-height:1.6}
   section.block{padding:12px}
   .chartcard{padding:12px 12px 10px}
   .ttl{gap:6px} #cxsel{max-width:100%;flex:1 1 100%;font-size:15px}
+  .ttl .foldgrp{flex:1 1 100%;width:100%} .ttl .foldgrp>select{flex:1 1 auto}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .kpi{padding:7px 9px} .kpi-v{font-size:16px}
   #chart{height:300px}
@@ -184,8 +185,13 @@ footer{font-size:12px;color:var(--ink3);margin-top:16px;line-height:1.6}
 .foldbtn:hover{background:rgba(0,0,0,.06)}
 .foldbtn:focus-visible{outline:2px solid #3b6fd8;outline-offset:1px}
 .foldtri{display:inline-block;width:1.1em;text-align:center;font-size:15px;line-height:1;color:var(--ink2,#555)}
-.cardhead,.ttl{display:flex;align-items:center}
-.cardhead .foldbtn,.ttl .foldbtn{margin-right:2px}
+/* 제목 + 토글(▸/▾)을 한 덩어리로: 제목은 예전 위치 그대로, 토글은 제목 바로 오른쪽 같은 줄 */
+.foldgrp{display:inline-flex;align-items:center;gap:2px;min-width:0;max-width:100%}
+.foldgrp>h2{flex:none}
+.foldgrp>select{min-width:0}
+.foldbtn{width:28px;height:28px;min-width:28px;min-height:28px;padding:0;margin:-6px 0 -6px 0}
+.ttl .foldgrp{align-items:center}
+details.manage summary .foldgrp{display:inline-flex}
 details.manage summary .foldtri{margin-right:6px}
 details.manage:not([open])>.mgrid{display:none}
 [data-foldsec].folded>:not(.cardhead):not(.ttl){display:none!important}
@@ -207,7 +213,7 @@ details.manage:not([open])>.mgrid{display:none}
 <div class="flow">
 <section class="card block sumsec" data-foldsec="sum">
   <div class="cardhead">
-    <button type="button" class="foldbtn" data-fold="sum" aria-expanded="true" aria-label="단지 요약 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button><h2>단지 요약 <span class="hint" id="sumhint"></span></h2>
+    <div class="foldgrp"><h2>단지 요약 <span class="hint" id="sumhint"></span></h2><button type="button" class="foldbtn" data-fold="sum" aria-expanded="true" aria-label="단지 요약 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button></div>
     <label class="tog"><input type="checkbox" id="showsg"> 제안 단지(수도권) 보기</label>
   </div>
   <div class="seg" id="viewseg" style="margin-bottom:8px"><button data-v="84" class="on" type="button">대표 평형 (84 중심)</button><button data-v="59" type="button">59㎡대 <span class="hint" id="n59"></span></button></div>
@@ -220,7 +226,7 @@ details.manage:not([open])>.mgrid{display:none}
 
 <div class="main">
   <div class="card chartcard" data-foldsec="chart">
-    <div class="ttl"><button type="button" class="foldbtn" data-fold="chart" aria-expanded="true" aria-label="단지 상세(차트) 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button><h2 id="cxname">–</h2><select id="cxsel" aria-label="단지 선택"></select><span class="meta" id="cxmeta"></span></div>
+    <div class="ttl"><h2 id="cxname">–</h2><div class="foldgrp"><select id="cxsel" aria-label="단지 선택"></select><button type="button" class="foldbtn" data-fold="chart" aria-expanded="true" aria-label="단지 상세(차트) 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button></div><span class="meta" id="cxmeta"></span></div>
     <div class="kpis" id="kpis"></div>
     <div class="lines" id="lines"></div>
     <div class="crow">
@@ -234,25 +240,25 @@ details.manage:not([open])>.mgrid{display:none}
     <div class="detail" id="detail"></div>
   </div>
   <aside class="card side" data-foldsec="deals">
-    <div class="cardhead"><button type="button" class="foldbtn" data-fold="deals" aria-expanded="true" aria-label="실거래 목록 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button><h2>실거래 목록</h2><span class="hint" id="dlhint"></span></div>
+    <div class="cardhead"><div class="foldgrp"><h2>실거래 목록</h2><button type="button" class="foldbtn" data-fold="deals" aria-expanded="true" aria-label="실거래 목록 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button></div><span class="hint" id="dlhint"></span></div>
     <div class="dl"><table><thead><tr><th class="nos" style="text-align:left">계약일</th><th class="nos">층</th><th class="nos">전용㎡</th><th class="nos">가격</th></tr></thead><tbody id="dlbody"></tbody></table></div>
   </aside>
 </div>
 </div>
 
 <section class="card block" id="cmpblock" data-foldsec="cmp">
-  <div class="cardhead"><button type="button" class="foldbtn" data-fold="cmp" aria-expanded="true" aria-label="평형 비교 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button><h2>평형 비교 · 호가−실거래 · 최저가 층 <span class="hint" id="cmphint"></span></h2><span class="hint">단지마다 한 줄 · 행을 누르면 위 차트로 이동 · 보기(84/59) 전환과 상관없이 두 평형을 같이 보여 줘요</span></div>
+  <div class="cardhead"><div class="foldgrp"><h2>평형 비교 · 호가−실거래 · 최저가 층 <span class="hint" id="cmphint"></span></h2><button type="button" class="foldbtn" data-fold="cmp" aria-expanded="true" aria-label="평형 비교 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button></div><span class="hint">단지마다 한 줄 · 행을 누르면 위 차트로 이동 · 보기(84/59) 전환과 상관없이 두 평형을 같이 보여 줘요</span></div>
   <div class="twrap"><table class="cmptbl" id="cmptbl"><thead><tr><th class="nos" style="text-align:left" rowspan="2">단지</th><th class="nos" colspan="3">평당 호가(전용 기준)</th><th class="nos" colspan="3">평당 실거래(전용 기준, 최근 1건)</th><th class="nos" colspan="2">호가 − 최근 실거래</th><th class="nos" colspan="2">최저가 매물 층</th></tr><tr><th class="nos">84</th><th class="nos">59</th><th class="nos">59 vs 84</th><th class="nos">84</th><th class="nos">59</th><th class="nos">59 vs 84</th><th class="nos">84</th><th class="nos">59</th><th class="nos">84</th><th class="nos">59</th></tr></thead><tbody id="cmpbody"></tbody></table></div>
   <div class="hint" style="margin-top:8px"><b>평당가</b> = 가격(만원) ÷ (전용면적 ÷ 3.3058). 공급면적이 아니라 <b>전용면적</b> 기준이라 흔히 말하는 “평당 얼마”보다 큽니다. 호가는 실거주 가능 최저 호가와 그 매물의 전용면적(카드의 타입 이름에서 읽고, 없으면 2024~ 실거래 중위 전용면적), 실거래는 해제를 뺀 가장 최근 1건과 그 거래의 전용면적이에요. <b>59 vs 84</b> = 59 평당가가 84 평당가보다 몇 % · 몇 만원/평 높은지(낮으면 −), 한쪽이라도 없으면 ‘–’. 갭 = 호가 − 최근 실거래(억·%, 해제 제외). 최근 1건이 직전 3~5건 중위와 <b>10% 이상</b> 다르면 <span class="tag out">이상치 가능</span>을 붙이고, 같은 칸에 최근 3건(2건뿐이면 2건) 중위 대비 갭도 보여 줘요. 실거래 평당가도 최근 1건 기준이라 이상치면 중위 평당가를 함께 적어요. <b>층</b>: 저층 = 1~5층 또는 ‘저’ 표기, 중·고층 = 6층 이상 또는 ‘중/고’ 표기(카드에 층 구간만 나오면 그 구간 기준).</div>
 </section>
 
 <section class="card block" data-foldsec="ask">
-  <div class="cardhead"><button type="button" class="foldbtn" data-fold="ask" aria-expanded="true" aria-label="호가 기록 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button><h2>호가 기록 <span class="hint" id="askhint"></span></h2><span class="hint">단위: 억원 · 확인일 기준 · 네이버 일일 기록과 블로그 인용은 따로 계산</span></div>
+  <div class="cardhead"><div class="foldgrp"><h2>호가 기록 <span class="hint" id="askhint"></span></h2><button type="button" class="foldbtn" data-fold="ask" aria-expanded="true" aria-label="호가 기록 접기/펼치기"><span class="foldtri" aria-hidden="true">▾</span></button></div><span class="hint">단위: 억원 · 확인일 기준 · 네이버 일일 기록과 블로그 인용은 따로 계산</span></div>
   <div class="twrap asktbl"><table id="asktbl"><thead><tr><th class="nos" style="text-align:left">확인일</th><th class="nos">실거주 가능 최저 호가</th><th class="nos">전일 대비</th><th class="nos">동 · 타입 · 층</th><th class="nos">최저가 매물</th><th class="nos">매물 수</th><th class="nos">두 번째 가격</th><th class="nos" style="text-align:left">출처 · 메모</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <details class="card block manage" id="manage" data-foldsec="manage">
-  <summary><span class="foldtri" aria-hidden="true">▾</span>자료 관리 · 출처 · 주의사항 <span class="hint">호가 CSV 불러오기 / 내려받기</span></summary>
+  <summary><span class="foldgrp">자료 관리 · 출처 · 주의사항 <span class="foldtri" aria-hidden="true">▾</span></span> <span class="hint">호가 CSV 불러오기 / 내려받기</span></summary>
   <div class="mgrid">
     <div class="mbox">
       <h3>호가 CSV 불러오기(수동 기록)</h3>
@@ -775,8 +781,8 @@ var h0=location.hash.slice(1);
 S.sel=BYID[h0]?h0:CX[0].id; if(!CX.some(function(c){return c.deals.length;})) S.per="ask";
 if(BYID[h0]&&BYID[h0].suggested){ S.sg=true; $("showsg").checked=true; }
 // ---- 구역 접기/펼치기: 모든 구역(단지 요약·단지 상세·실거래 목록·평형 비교·호가 기록·자료 관리) ----
-// 기본: 평형 비교·호가 기록은 접힘, 나머지는 펼침. 사용자가 바꾼 상태는 localStorage(cx-fold-v1)에 기억.
-var FOLD_LS="cx-fold-v1", FOLD_DEFAULT={sum:true,chart:true,deals:true,cmp:false,ask:false,manage:true};
+// 기본: 평형 비교·호가 기록·자료 관리는 접힘, 나머지는 펼침. 사용자가 바꾼 상태는 localStorage(cx-fold-v2)에 기억.
+var FOLD_LS="cx-fold-v2", FOLD_DEFAULT={sum:true,chart:true,deals:true,cmp:false,ask:false,manage:false};   // v2: 자료 관리도 기본 접힘
 function foldSaved(){ try{ return JSON.parse(localStorage.getItem(FOLD_LS)||"{}")||{}; }catch(e){ return {}; } }
 function foldIsOpen(k){ var sv=foldSaved(); return (typeof sv[k]==="boolean")?sv[k]:FOLD_DEFAULT[k]; }
 function foldApply(k,open){

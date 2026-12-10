@@ -213,6 +213,7 @@ async def run():
         at = await pg.text_content("#asktbl")
         ck("호가 기록 표: 네이버/블로그 구역 분리", "네이버부동산(fin.land) 일일 확인" in at and "블로그 인용·수동 기록(과거)" in at and at.index("일일 확인") < at.index("블로그 인용·수동"))
         await pg.locator(".chartcard").screenshot(path=f"{SC}/{PFX}d_14_sbp2_naver.png")
+        if await pg.locator('[data-foldsec="ask"].folded').count(): await pg.click('.foldbtn[data-fold="ask"]'); await pg.wait_for_timeout(150)   # 호가 기록은 기본 접힘
         await pg.locator("#asktbl").screenshot(path=f"{SC}/{PFX}d_15_asktbl.png")
         await pg.click('#perseg button[data-p="1y"]')
         one = [c for c in DATA["complexes"] if c["stats"]["recent3_n"] == 1]
