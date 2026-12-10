@@ -175,9 +175,10 @@ check("흑석·사당: 실거래와 12-05 호가 둘 다 있음", C["dj_hs_river
 check("참고 읽기는 naver_extra로만(본 시리즈와 분리)", set(C["bp_sbp2"]["naver_extra"]) == {"extra_92"} and N["bp_sbp2"][-1]["p"] == 440000
       and set(C["md_7"]["naver_extra"]) == {"extra_supply_88_91"})
 _pend={"js_finetop","js_olympic","ys_sb_sindonga","dj_hs_centrevil1","dj_hs_centrevil2","dj_hs_riverheim","js_olympic_family"}
-check("네이버 링크: 40곳 전부 필터된 fin.land URL(12-07 추가 6곳 포함)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]) and all("layer=" in c["naver_url"] for c in D["complexes"] if c["id"] in _pend))
+_new1210={"js_parkrio","bd_sb_hanyang","bd_sb_hanshin","bd_sb_woosung","bd_sb_hyundai","ys_centerforet","ys_epyeon","gc_sur","md_14"}  # 12-10 추가 9곳
+check("네이버 링크: 49곳 전부 필터된 fin.land URL(12-07 추가 6곳·12-10 추가 9곳 포함)", all((c.get("naver_url") or "").startswith("https://fin.land.naver.com/") for c in D["complexes"]) and all("layer=" in c["naver_url"] for c in D["complexes"] if c["id"] in _new1210) and all("layer=" in c["naver_url"] for c in D["complexes"] if c["id"] in _pend))
 # ---- 한가람·강촌, 59㎡대 보기 ----
-check("대표단지 40곳 · 한가람·강촌은 용산·성동", len(D["complexes"])==40 and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
+check("대표단지 49곳(12-10 파크리오·분당 시범 4곳·용산 센터포레·용산 e편한세상 추가) · 한가람·강촌은 용산·성동 · 파크리오는 잠실, 시범단지 4곳은 분당", len(D["complexes"])==49 and C["js_parkrio"]["region"]=="잠실" and all(C[i]["region"]=="분당" and not C[i].get("suggested") for i in ("bd_sb_hanyang","bd_sb_hanshin","bd_sb_woosung","bd_sb_hyundai")) and C["ys_centerforet"]["region"]=="용산·성동" and C["ys_epyeon"]["region"]=="용산·성동" and C["gc_sur"]["region"]=="과천" and C["gc_sur"]["umd"]=="원문동·별양동" and C["md_14"]["region"]=="목동" and C["sg_bd_parkview"]["region"]=="수도권(제안)" and C["ys_hangaram"]["region"]=="용산·성동" and C["ys_gangchon"]["region"]=="용산·성동")
 
 # ---- 해제(cancelled) 거래는 모든 계산에서 제외 ----
 _dl = [{"d":"2026-10-23","p":377700,"f":5,"a":76.5,"x":1,"xd":"2026-11-11","g":"중개거래","dong":"","n":"주공아파트 5단지","r":""},

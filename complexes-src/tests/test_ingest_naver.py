@@ -56,8 +56,8 @@ n_from=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-05")
 n_from6=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-06")
 n_from7=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-07")
 n_from8=sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-08")
-check("대상 40개 단지 · URL 40·pending 0(12-07 추가 6곳·12-08 올림픽훼밀리타운 URL 반영) · 흑석·사당은 12-05부터, 한가람·강촌·대치미도·트리지움은 12-06부터, 12-07 추가는 12-07부터, 올림픽훼밀리타운(610, 59 없음)은 12-08부터 필수", len(T["targets"])==40 and n_ready==40 and n_pend==0 and n_from8==1 and {t["complex_id"]:(t["naver_id"],t.get("has59")) for t in T["targets"] if t["complex_id"]=="js_olympic_family"}=={"js_olympic_family":("610",False)} and n_from==2 and n_from6==4 and n_from7==6 and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("dc_mido","js_trigium")}=={"dc_mido":"105","js_trigium":"19127"} and not any(t.get("has59") for t in T["targets"] if t["complex_id"]=="dc_mido") and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("ys_hangaram","ys_gangchon")}=={"ys_hangaram":"867","ys_gangchon":"761"} and bool(T.get("recipe")) and "excluded_listings" in str(T.get("daily_output")))
-check("59 설정: has59 24개(센트레빌1·2·리버하임 포함, 파인탑·선수촌·신동아·대치미도는 59 없음), recipe_59·daily59_output·ingest59 있음", sum(1 for t in T["targets"] if t.get("has59"))==24 and bool(T.get("recipe_59")) and "naver_daily59" in str(T.get("daily59_output")) and "--daily59" in str(T.get("ingest59")) and T.get("weekly59_output",{}).get("alias_of")=="daily59_output")
+check("대상 49개 단지 · URL 49·84 pending 0(12-10 추가 9곳 URL 반영, required_from 12-10) · 12-07 추가 6곳·12-08 올림픽훼밀리타운 URL 반영 · 흑석·사당은 12-05부터, 한가람·강촌·대치미도·트리지움은 12-06부터, 12-07 추가는 12-07부터, 올림픽훼밀리타운(610, 59 없음)은 12-08부터 필수", len(T["targets"])==49 and n_ready==49 and n_pend==0 and sum(1 for t in T["targets"] if t.get("required_from")=="2026-12-10")==9 and n_from8==1 and {t["complex_id"]:(t["naver_id"],t.get("has59")) for t in T["targets"] if t["complex_id"]=="js_olympic_family"}=={"js_olympic_family":("610",False)} and n_from==2 and n_from6==4 and n_from7==6 and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("dc_mido","js_trigium")}=={"dc_mido":"105","js_trigium":"19127"} and not any(t.get("has59") for t in T["targets"] if t["complex_id"]=="dc_mido") and {t["complex_id"]:t["naver_id"] for t in T["targets"] if t["complex_id"] in ("ys_hangaram","ys_gangchon")}=={"ys_hangaram":"867","ys_gangchon":"761"} and bool(T.get("recipe")) and "excluded_listings" in str(T.get("daily_output")))
+check("59 설정: has59 33개(24 + 12-10 추가 9곳, 센트레빌1·2·리버하임 포함, 파인탑·선수촌·신동아·대치미도는 59 없음), recipe_59·daily59_output·ingest59 있음", sum(1 for t in T["targets"] if t.get("has59"))==33 and bool(T.get("recipe_59")) and "naver_daily59" in str(T.get("daily59_output")) and "--daily59" in str(T.get("ingest59")) and T.get("weekly59_output",{}).get("alias_of")=="daily59_output")
 # 1) 정상 시드
 check("정상 시드 → 통과(rc 0)", run(seed, "a.json") == 0)
 R = rows(I.CSV_MAIN)
@@ -190,7 +190,7 @@ def read59(cid, mult=1.05):
 def day59(date="2026-12-05", ids=None):
     return {"date": date, "reads": [read59(i) for i in (ids or pick)]}
 s84 = snap()
-check("59 대상 24개 · URL 24·pending 0(센트레빌1·2·리버하임 59 URL 반영)", len(I.targets59(T)["targets"])==24 and sum(1 for t in I.targets59(T)["targets"] if t.get("filtered_url") and not t.get("naver_pending"))==24 and sum(1 for t in I.targets59(T)["targets"] if t.get("naver_pending"))==0)
+check("59 대상 33개 · URL 31·pending 2(시범우성·시범현대 59 URL 찾기 전)", len(I.targets59(T)["targets"])==33 and sum(1 for t in I.targets59(T)["targets"] if t.get("filtered_url") and not t.get("naver_pending"))==31 and sorted(t["complex_id"] for t in I.targets59(T)["targets"] if t.get("naver_pending"))==["bd_sb_hyundai","bd_sb_woosung"])
 rc = I.main([write(day59(), "w59a.json"), "--weekly59", "--no-build", "--dry-run"])
 check("59 dry-run → 통과·쓰기 없음", rc == 0 and not os.path.exists(I.CSV59))
 rc = I.main([write(day59(), "w59a2.json"), "--daily59", "--no-build", "--dry-run"])
@@ -253,6 +253,26 @@ e1, _, _w1 = A.apply([{"complex_id": "ys_hangaram", "naver_id": "1", "filtered_u
 e2, _, _w2 = A.apply([{"complex_id": "dc_eunma", "filtered_url_59": GOOD, "types_59": ["a"]}], TT2)
 e3, _, _w3 = A.apply([{"complex_id": "nope", "filtered_url": GOOD, "naver_id": "1", "types": ["a"]}], TT2)
 check("apply: 잘못된 주소·59 대상 아님·없는 단지 → 거부, 목록 그대로", e1 and e2 and e3 and TT2 == T)
+
+# 11) 매물 0건(빈 목록)은 '그날 0건'이라는 정상 읽기(없음 아님) — 가격 없이 통과, 가격이 있으면 거부
+def zero(r):
+    if r["complex_id"] == "dc_sunkyung":
+        r.update(header_count=0, lowest_ask_manwon=None, lowest_dong=None, lowest_type=None, lowest_floor=None, count_at_lowest=None,
+                 second_price_manwon=None, second_dong=None, second_type=None, second_floor=None, excluded_listings=[], abnormal_low=False)
+sz = snap()
+check("매물 0건(가격 없음·제외 없음) 읽기 → 통과", run(day_for("2026-12-05", zero), "z0.json", "--replace") == 0)
+rz = [r for r in rows(I.CSV_MAIN) if r["date"] == "2026-12-05" and r["complex_id"] == "dc_sunkyung"]
+check("0건 행: header_count 0 · 가격 비어 있음 · 이전 값 이어쓰기 없음", len(rz) == 1 and rz[0]["header_count"] == "0" and rz[0]["lowest_ask_manwon"] == "", rz)
+sz2 = snap()
+def zero_bad(r):
+    zero(r)
+    if r["complex_id"] == "dc_sunkyung": r["lowest_ask_manwon"] = 350000
+check("매물 0건인데 가격이 있으면 → 거부, 파일 그대로", run(day_for("2026-12-05", zero_bad), "z1.json", "--replace") == 2 and snap() == sz2)
+def zero_ex(r):
+    zero(r)
+    if r["complex_id"] == "dc_sunkyung": r["excluded_listings"] = [{"price_manwon": 1, "dong": "1", "type": "84", "floor": "1/2층", "reason": "세안고"}]
+check("매물 0건인데 제외 매물이 있으면 → 거부", run(day_for("2026-12-05", zero_ex), "z2.json", "--replace") == 2 and snap() == sz2)
+check("원래 읽기로 되돌림(--replace) → 통과", run(day_for("2026-12-05", with_ex), "z3.json", "--replace") == 0)
 
 shutil.rmtree(tmp)
 print("RESULT", sum(1 for _, c in ok if c), "/", len(ok))

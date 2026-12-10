@@ -71,6 +71,9 @@ rc2 = A.main(["--complex", "ys_hangaram", "--name", "이촌 한가람", "--size"
               "--detail", "테스트 수동 메모", "--date", "2026-12-05", "--time", "2026-12-05 17:00 KST", "--file", LOG])
 check("같은 수동 메모를 두 번 넣으면 중복하지 않음", rc2 == 0 and sum(1 for r in N.read_log(LOG) if r["detail"]=="테스트 수동 메모")==1)
 
+check("excl_kind: 현금청산·입주권 없음은 '입주 불가'가 아니라 전용 분류", all(N.excl_kind(x) == "현금청산·입주권 없음" for x in ("현금청산매물, 입주권 없음", "현금청산 매물", "입주권 없음")), [N.excl_kind(x) for x in ("현금청산매물, 입주권 없음", "현금청산 매물", "입주권 없음")])
+check("excl_kind: 기존 분류는 그대로(세안고·전세안고)", N.excl_kind("세안고") != "현금청산·입주권 없음" and N.excl_kind("입주 불가") != "현금청산·입주권 없음")
+
 # ingest hook: tmp DATA (이미 다른 테스트에서 다루지만 dry-run은 여기선 함수만)
 print("RESULT", sum(1 for _, c in ok if c), "/", len(ok))
 sys.exit(0 if all(c for _, c in ok) else 1)
