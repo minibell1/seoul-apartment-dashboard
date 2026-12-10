@@ -190,7 +190,7 @@ def read59(cid, mult=1.05):
 def day59(date="2026-12-05", ids=None):
     return {"date": date, "reads": [read59(i) for i in (ids or pick)]}
 s84 = snap()
-check("59 대상 33개 · URL 31·pending 2(시범우성·시범현대 59 URL 찾기 전)", len(I.targets59(T)["targets"])==33 and sum(1 for t in I.targets59(T)["targets"] if t.get("filtered_url") and not t.get("naver_pending"))==31 and sorted(t["complex_id"] for t in I.targets59(T)["targets"] if t.get("naver_pending"))==["bd_sb_hyundai","bd_sb_woosung"])
+check("59 대상 33개 · URL 33·pending 0(시범우성·시범현대 59 URL도 반영)", len(I.targets59(T)["targets"])==33 and sum(1 for t in I.targets59(T)["targets"] if t.get("filtered_url") and not t.get("naver_pending"))==33 and not [t["complex_id"] for t in I.targets59(T)["targets"] if t.get("naver_pending")])
 rc = I.main([write(day59(), "w59a.json"), "--weekly59", "--no-build", "--dry-run"])
 check("59 dry-run → 통과·쓰기 없음", rc == 0 and not os.path.exists(I.CSV59))
 rc = I.main([write(day59(), "w59a2.json"), "--daily59", "--no-build", "--dry-run"])

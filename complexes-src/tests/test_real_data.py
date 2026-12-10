@@ -9,9 +9,13 @@ NEW = ["js_parkrio", "bd_sb_hanyang", "bd_sb_hanshin", "bd_sb_woosung", "bd_sb_h
 check("대표단지 49곳 · 12-10 추가 9곳 모두 있음", len(C) == 49 and all(i in C for i in NEW))
 check("12-10 추가 9곳: 84 타깃이 pending 아님 · fin.land URL(tradeTypes=A1) · types 있음 · required_from 2026-12-10",
       all(not TT[i].get("naver_pending") and TT[i]["filtered_url"].startswith("https://fin.land.naver.com/map?") and "tradeTypes=A1" in TT[i]["filtered_url"] and TT[i]["types"] and TT[i].get("required_from") == "2026-12-10" for i in NEW))
-check("59 타깃: 시범우성·시범현대만 URL 없음(pending_59), 나머지 7곳은 URL 있음",
-      all(TT[i].get("has59") for i in NEW if i != "md_14" or True) and sorted(i for i in NEW if TT[i].get("naver_pending_59")) == ["bd_sb_hyundai", "bd_sb_woosung"]
-      and all(TT[i]["filtered_url_59"].startswith("https://fin.land.naver.com/") for i in NEW if not TT[i].get("naver_pending_59")))
+check("59 타깃: 12-10 추가 9곳 모두 59 URL 있음(pending_59 없음, 시범우성·시범현대 포함) · fin.land · tradeTypes=A1",
+      not [i for i in NEW if TT[i].get("naver_pending_59")] and all(TT[i]["filtered_url_59"].startswith("https://fin.land.naver.com/map?") and "tradeTypes=A1" in TT[i]["filtered_url_59"] for i in NEW))
+check("시범우성·시범현대 59: center= 포함 · setup_note_59에 낮은가격순 수동 설정·url_fix 안내",
+      all("center=" in TT[i]["filtered_url_59"] and "낮은가격순" in TT[i]["setup_note_59"] and "url_fix" in TT[i]["setup_note_59"] for i in ("bd_sb_woosung", "bd_sb_hyundai")))
+check("빌드 nv_state: 12-10 기준 매물 0건(zero) = md_14 84 · 시범우성/시범현대 59, 읽지 않음(unread/url_pending) 없음",
+      sorted(c["id"] for c in D["complexes"] if c.get("nv_state") == "zero") == ["md_14"] and sorted(c["id"] for c in D["complexes"] if (c.get("s59") or {}).get("nv_state") == "zero") == ["bd_sb_hyundai", "bd_sb_woosung"]
+      and not [c["id"] for c in D["complexes"] if c.get("nv_state") in ("unread", "url_pending") or ((c.get("s59") or {}).get("has59_target") and c["s59"].get("nv_state") in ("unread", "url_pending"))])
 check("12-10 추가 9곳 모두 84 첫 읽기(2026-12-10)가 있고 59 읽기는 9곳 모두 있음",
       all(C[i]["naver"] and C[i]["naver"][-1]["d"] == "2026-12-10" and C[i]["s59"]["naver"] and C[i]["s59"]["naver"][-1]["d"] == "2026-12-10" for i in NEW))
 z = [C["md_14"]["naver"][-1], C["bd_sb_woosung"]["s59"]["naver"][-1], C["bd_sb_hyundai"]["s59"]["naver"][-1]]

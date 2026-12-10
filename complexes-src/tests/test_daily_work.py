@@ -11,8 +11,15 @@ def check(n, c, extra=""):
 T = json.load(open(os.path.join(ROOT, "naver_targets.json"), encoding="utf-8"))
 jobs, skipped = M.jobs_from_targets(T)
 b = M.split(jobs)
-check("pending 2건(시범우성·시범현대 59: URL 찾기 전)만 작업에서 빠짐 → 80건(49 84 + 31 59)", sorted(skipped) == [("bd_sb_hyundai", 59), ("bd_sb_woosung", 59)] and len(jobs) == 80 and sum(j["size"] == 84 for j in jobs) == 49, (skipped, len(jobs)))
-check("80건: 10묶음 · 앞 절반 40 → 10:00(in_1..5) 40건 · 11:00/13:00(in_6..10) 40건 · 묶음 8×10", len(b) == 10 and sum(map(len, b[:5])) == 40 and sum(map(len, b[5:])) == 40 and [len(x) for x in b] == [8] * 10, [len(x) for x in b])
+check("pending 없음(시범우성·시범현대 59 URL도 12-10 15:55에 반영) → 82건(49 84 + 33 59)", not skipped and len(jobs) == 82 and sum(j["size"] == 84 for j in jobs) == 49 and sum(j["size"] == 59 for j in jobs) == 33, (skipped, len(jobs)))
+TP = copy.deepcopy(T)   # 가상: 시범우성·시범현대 59가 다시 URL 없음(pending)인 상태
+for c in TP["targets"]:
+    if c["complex_id"] in ("bd_sb_woosung", "bd_sb_hyundai"):
+        c["naver_pending_59"] = True; c["filtered_url_59"] = ""
+jobsP, skippedP = M.jobs_from_targets(TP)
+check("가상 pending 2건(시범우성·시범현대 59)은 작업에서 빠짐 → 80건", sorted(skippedP) == [("bd_sb_hyundai", 59), ("bd_sb_woosung", 59)] and len(jobsP) == 80, (skippedP, len(jobsP)))
+check("82건: 10묶음 · 앞 절반 41 → 10:00(in_1..5) 41건 · 11:00/13:00(in_6..10) 41건 · 묶음 9,8,8,8,8 | 9,8,8,8,8", len(b) == 10 and sum(map(len, b[:5])) == 41 and sum(map(len, b[5:])) == 41 and [len(x) for x in b] == [9, 8, 8, 8, 8, 9, 8, 8, 8, 8], [len(x) for x in b])
+check("80건(가상 pending 2건): 40/40 · 묶음 8×10", [len(x) for x in M.split(jobsP)] == [8] * 10, [len(x) for x in M.split(jobsP)])
 def _sizes0(n):
     return [len(x) for x in M.split([{}] * n)]
 check("64건(예전 하루치): 32/32 · 묶음 7,7,6,6,6 | 7,7,6,6,6", _sizes0(64) == [7, 7, 6, 6, 6, 7, 7, 6, 6, 6], _sizes0(64))
@@ -23,7 +30,7 @@ for i in range(1, 9):
 new = [j for x in b for j in x]
 _oldk = [(j["complex_id"], j["size"]) for j in old]
 _sub = [j for j in new if (j["complex_id"], j["size"]) in set(_oldk)]
-check("12-10 작업 64건은 내용(URL·types 등)·상대 순서가 그대로 새 목록에 들어 있음", _sub == old and len(new) == 80, (len(_sub), len(new)))
+check("12-10 작업 64건은 내용(URL·types 등)·상대 순서가 그대로 새 목록에 들어 있음", _sub == old and len(new) == 82, (len(_sub), len(new)))
 
 T2 = copy.deepcopy(T)
 for c in T2["targets"]:
@@ -62,14 +69,13 @@ try:
     check("이미 있으면 덮어쓰지 않음(--force 필요)", r2.returncode == 2)
     # merge: 읽기 없음 → 실패
     r3 = subprocess.run([sys.executable, "data/work_1211/merge_1211.py"], cwd=tmp, capture_output=True, text=True)
-    check("merge: 읽기 없으면 실패(1)", r3.returncode == 1 and "need 80" in r3.stdout, r3.stdout[-200:])
+    check("merge: 읽기 없으면 실패(1)", r3.returncode == 1 and "need 82" in r3.stdout, r3.stdout[-200:])
     # 12-10 실제 읽기(84 49건 + 59 31건; 59 URL 없는 시범우성·시범현대 제외)를 날짜만 바꿔 넣기
     outs = []
     for x in json.load(open(os.path.join(ROOT, "data", "naver_daily", "2026-12-10.json"), encoding="utf-8"))["reads"]:
         outs.append(dict(copy.deepcopy(x), size=84))
     for x in json.load(open(os.path.join(ROOT, "data", "naver_daily59", "2026-12-10.json"), encoding="utf-8"))["reads"]:
-        if x["complex_id"] not in ("bd_sb_woosung", "bd_sb_hyundai"):
-            outs.append(dict(copy.deepcopy(x), size=59))
+        outs.append(dict(copy.deepcopy(x), size=59))
     check("생성된 READ_INSTRUCTIONS에 현금청산·입주권 없음 제외 규칙 포함", "현금청산" in open(os.path.join(D, "READ_INSTRUCTIONS.md"), encoding="utf-8").read())
     for x in outs:
         x["read_at"] = x["read_at"].replace("2026-12-10", "2026-12-11")
@@ -78,23 +84,23 @@ try:
     r4 = subprocess.run([sys.executable, "data/work_1211/merge_1211.py", "--write"], cwd=tmp, capture_output=True, text=True)
     d84 = json.load(open(os.path.join(tmp, "data", "naver_daily", "2026-12-11.json"), encoding="utf-8")) if os.path.exists(os.path.join(tmp, "data", "naver_daily", "2026-12-11.json")) else {"reads": []}
     d59 = json.load(open(os.path.join(tmp, "data", "naver_daily59", "2026-12-11.json"), encoding="utf-8")) if os.path.exists(os.path.join(tmp, "data", "naver_daily59", "2026-12-11.json")) else {"reads": []}
-    check("merge: URL 없는 59 2건은 요구하지 않고 49+31=80건이면 통과·기록", r4.returncode == 0 and len(d84["reads"]) == 49 and len(d59["reads"]) == 31, r4.stdout[-300:])
-    # URL이 들어온 뒤(가짜 URL) → 78건 요구
-    json.dump(T2, open(os.path.join(tmp, "naver_targets.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    check("merge: pending 없음 → 49+33=82건이면 통과·기록", r4.returncode == 0 and len(d84["reads"]) == 49 and len(d59["reads"]) == 33, r4.stdout[-300:])
+    # 가상: 시범우성·시범현대 59가 pending이면 그 둘은 요구하지 않음(80건)
+    json.dump(TP, open(os.path.join(tmp, "naver_targets.json"), "w", encoding="utf-8"), ensure_ascii=False)
     r5 = subprocess.run([sys.executable, "data/work_1211/merge_1211.py"], cwd=tmp, capture_output=True, text=True)
-    check("merge: URL이 생기면 그 단지도 필수(82건 요구, 누락이면 실패)", r5.returncode == 1 and "need 82" in r5.stdout, r5.stdout[-200:])
+    check("merge: pending 2건(가상)은 요구하지 않음 → 82건 중 80건이면 통과", r5.returncode == 0, r5.stdout[-200:])
     # ---- jobs_check.json / --check ----
     def run(*args):
         return subprocess.run([sys.executable, "make_daily_work.py", *args], cwd=tmp, capture_output=True, text=True)
     def chk():
         return json.load(open(os.path.join(D, "jobs_check.json"), encoding="utf-8"))
-    json.dump(T, open(os.path.join(tmp, "naver_targets.json"), "w", encoding="utf-8"), ensure_ascii=False)  # pending 9단지 상태로 되돌림
+    json.dump(T, open(os.path.join(tmp, "naver_targets.json"), "w", encoding="utf-8"), ensure_ascii=False)  # 실제 targets(pending 없음)
     c0 = chk()
-    check("생성 시 jobs_check.json 기록 · 지문(단지 수 49·읽기 80·해시) · pass true", c0["fingerprint"]["complex_count"] == 49 and c0["fingerprint"]["read_count"] == 80 and len(c0["fingerprint"]["jobs_sha256"]) == 64 and c0["pass"] is True, c0["fingerprint"])
+    check("생성 시 jobs_check.json 기록 · 지문(단지 수 49·읽기 82·해시) · pass true", c0["fingerprint"]["complex_count"] == 49 and c0["fingerprint"]["read_count"] == 82 and len(c0["fingerprint"]["jobs_sha256"]) == 64 and c0["pass"] is True, c0["fingerprint"])
     rc = run("2026-12-11", "--check")
     check("--check: 지문이 같으면 0", rc.returncode == 0 and "CHECK OK" in rc.stdout, rc.stdout[-200:])
-    # 대상이 바뀌면(가짜 URL로 pending 해제) 지문 불일치 → 0이 아님
-    json.dump(T2, open(os.path.join(tmp, "naver_targets.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    # 대상이 바뀌면(가상 pending 2건) 지문 불일치 → 0이 아님
+    json.dump(TP, open(os.path.join(tmp, "naver_targets.json"), "w", encoding="utf-8"), ensure_ascii=False)
     rc = run("2026-12-11", "--check")
     check("--check: naver_targets가 바뀌면 0이 아님", rc.returncode != 0 and "CHECK FAIL" in rc.stdout, rc.stdout[-200:])
     # ---- --force 재생성: out 유지, 중복·orphan 표시 ----
@@ -109,7 +115,7 @@ try:
     check("--force: in_* 다시 씀, out 파일은 그대로", rf.returncode == 0 and json.load(open(os.path.join(D, "out_1.json"), encoding="utf-8")) == outs, rf.stdout[-200:])
     check("--force 뒤 jobs_check: 중복 표시", dk in c1["duplicates"] and c1["duplicates"][dk]["count"] == 2 and c1["checks"]["no_duplicate_out_reads"] is False, c1["duplicates"])
     check("--force 뒤 jobs_check: 목록에 없는 읽기 orphan 표시 · pass false", any(o["complex_id"] == "zz_removed" for o in c1["orphans"]) and c1["pass"] is False, c1["orphans"])
-    check("--force 뒤 지문 = 바뀐 targets(82건)", c1["fingerprint"]["read_count"] == 82, c1["fingerprint"])
+    check("--force 뒤 지문 = 바뀐 targets(가상 pending 2건 → 80건)", c1["fingerprint"]["read_count"] == 80, c1["fingerprint"])
     rc = run("2026-12-11", "--check")
     check("--check: --force로 다시 만든 뒤 현재 targets와 같으면 0", rc.returncode == 0, rc.stdout[-200:])
     rm = subprocess.run([sys.executable, "data/work_1211/merge_1211.py"], cwd=tmp, capture_output=True, text=True)

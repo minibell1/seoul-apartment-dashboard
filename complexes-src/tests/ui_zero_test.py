@@ -47,6 +47,55 @@ async def run():
         ck("JS 오류 없음", not errs, errs[:2])
         await b.close()
 asyncio.run(run())
+
+# ---- 추가: '읽지 않음'(URL 없음/pending/누락) vs '매물 0건 읽음' 구분 (84·59) ----
+def variant(mutate):
+    D3 = json.loads(json.dumps(DATA)); mutate(D3)
+    return with_data(D3)
+def cx(D3, cid): return [c for c in D3["complexes"] if c["id"] == cid][0]
+def mk_unread(size, pending):
+    def f(D3):
+        c = cx(D3, "bp_onebailey")
+        tgt = c["s59"] if size == 59 else c
+        tgt["naver"] = []            # 그날 읽지 않음
+        tgt["nv_state"] = "url_pending" if pending else "unread"
+        tgt["naver_url"] = None if pending else tgt.get("naver_url")
+    return f
+async def run2():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        pg = await (await b.new_context(viewport={"width": 1440, "height": 1000})).new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
+        for size, view in ((84, ""), (59, "?view=59")):
+            for pending in (True, False):
+                f = variant(mk_unread(size, pending))
+                await pg.goto("file://" + f + view); await pg.wait_for_timeout(500)
+                t = await pg.locator('#sum tbody tr[data-id="bp_onebailey"] td').nth(1).text_content()
+                want = "URL 확인 중" if pending else "수집 예정"
+                ck("%d 보기: 반포 원베일리 %s → 요약 표 '%s' · '매물 없음' 아님" % (size, "URL 없음(pending)" if pending else "URL은 있으나 그날 읽지 않음", want), want in t and "매물 없음" not in t, t)
+                await pg.locator('#sum tbody tr[data-id="bp_onebailey"]').click(); await pg.wait_for_timeout(300)
+                kp = await pg.text_content("#kpis"); dt = await pg.text_content("#detail")
+                ck("%d 보기: 반포 원베일리 읽지 않음 → KPI·상세도 '%s' · '매물 없음' 아님" % (size, want), want in kp and "매물 없음" not in kp and want in dt and "매물 없음" not in dt, (kp[:60], dt[-80:]))
+                os.unlink(f)
+            # 실제 0건 읽기: 매물 없음 유지
+        for size, view, cid in ((84, "", "md_14"), (59, "?view=59", "bd_sb_woosung"), (59, "?view=59", "bd_sb_hyundai")):
+            await pg.goto("file://" + HTML + view); await pg.wait_for_timeout(500)
+            t = await pg.locator('#sum tbody tr[data-id="%s"] td' % cid).nth(1).text_content()
+            ck("%d 보기: %s 매물 0건 읽음 → '매물 없음' · '수집 예정' 아님" % (size, cid), "매물 없음" in t and "수집 예정" not in t and "URL 확인 중" not in t, t)
+        # 이전 가격이 있다가 최신 날짜에 읽지 않은 경우: 이전 가격을 현재 값으로 쓰지 않음
+        def stale(D3):
+            c = cx(D3, "dc_eunma"); last = c["naver"][-1]
+            c["naver"] = [x for x in c["naver"] if x["d"] != last["d"]]   # 최신 날짜 읽기 제거
+            c["nv_state"] = "unread"
+        f = variant(stale)
+        await pg.goto("file://" + f); await pg.wait_for_timeout(500)
+        t = await pg.locator('#sum tbody tr[data-id="dc_eunma"] td').nth(1).text_content()
+        ck("84 보기: 이전 읽기는 있으나 최신 날짜 읽기 없음 → '수집 예정'(이전 가격 이어쓰기 없음)", "수집 예정" in t and "억" not in t, t)
+        os.unlink(f)
+        ck("JS 오류 없음(추가)", not errs, errs[:2])
+        await b.close()
+asyncio.run(run2())
 f = [n for n, ok in res if not ok]
 print("RESULT %d / %d" % (len(res) - len(f), len(res)))
 sys.exit(1 if f else 0)
