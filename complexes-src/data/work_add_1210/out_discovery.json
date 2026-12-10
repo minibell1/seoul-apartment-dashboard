@@ -1,0 +1,368 @@
+[
+ {
+  "complex_id": "js_parkrio",
+  "naver_id": "22675",
+  "naver_name": "파크리오",
+  "naver_address": "서울시 송파구 신천동 (아파트)",
+  "naver_households": 6864,
+  "naver_built": "2008",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsAdgCsAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQQBGB2tbbAUvLCQAOwBzb18AOQBXFDMsOn9RAFpBHOEcgA5Qp3CsAGUkMvjErEsFACUuAGEAUTwAipawSTA6YhS6GJIze1giOhSscQBdIA",
+  "types": [
+   "108.23A㎡ (전용84.97A)",
+   "108.82B㎡ (전용84.79B)",
+   "108.82B1㎡ (전용84.79B1)",
+   "109.62C㎡ (전용84.9C)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwBsAdgCsAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQQBGB2tbbAUvLCQAOwBzb18AOQBXFDMsOn8AFgBaAGZcvlCncKwAZSRS%2BMSsSwUAJS4AYQBRPADy5rBJMDpiFLoYkjN7WCI6FKxxAF0gA",
+  "types_59": [
+   "86.74B㎡ (전용59.86B)",
+   "86.85A㎡ (전용59.95A)",
+   "87.14C㎡ (전용59.64C)"
+  ],
+  "first_read_84": {
+   "header_count": 293,
+   "lowest_ask_manwon": 259000,
+   "lowest_dong": "229동",
+   "lowest_type": "109C㎡ (전용84.9C)",
+   "lowest_floor": "중/36층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 260000,
+   "second_dong": "225동",
+   "second_type": "109C㎡ (전용84.9C)",
+   "second_floor": "고/33층",
+   "excluded_listings": [
+    {
+     "price_manwon": 260000,
+     "dong": "309동",
+     "type": "109C㎡ (전용84.9C)",
+     "floor": "중/33층",
+     "reason": "전세안고 (card text: 전세안고 공원근접...)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "2 cards at 25.9억: 229동 중/36층 (G.S공인) and 228동 고/33층. Second 26억 = first 26억 card (225동 group 26억~26억5,000, 고/33층); many other 26억 cards (228,227,226,306,308,310,216...). Unverified 등록 run (last 4 cards) starts at 26억, min 26억. All 293 cards loaded. No other exclusion tags seen among cards up to 26억.",
+   "read_at": "2026-12-10 15:08 KST"
+  },
+  "first_read_59": {
+   "header_count": 136,
+   "lowest_ask_manwon": 242000,
+   "lowest_dong": "315동",
+   "lowest_type": "86A㎡ (전용59.95A)",
+   "lowest_floor": "중/30층",
+   "count_at_lowest": 4,
+   "second_price_manwon": 245000,
+   "second_dong": "105동",
+   "second_type": "86B㎡ (전용59.86B)",
+   "second_floor": "저/23층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "4 cards at 24.2억: 315동 중/30층, 316동 고/27층 (x2, two brokers - possibly same unit), 315동 고/30층. Next 24.5억 (~1.2% higher). 등록 run (last ~16 cards) min 24.9억. All 136 loaded. No exclusion tags seen on lowest/second cards.",
+   "read_at": "2026-12-10 15:10 KST"
+  },
+  "notes": "Naver listing 6,864세대 준공 2008.08 신천동 파크리오 (아파트) matches. Address bar URL has no complexId; id from complex link /complexes/22675. URL contains center= and tradeTypes=A1-B1 (map-level) while list filtered to 매매 only via UI; not re-pasted in fresh tab. 84 URL and 59 URL differ only in layer token."
+ },
+ {
+  "complex_id": "bd_sb_hanyang",
+  "naver_id": "1879",
+  "naver_name": "한양",
+  "naver_address": "경기도 성남시 분당구 중앙공원로 17 (서현동; 번지는 Naver에 미표시)",
+  "naver_households": 2419,
+  "naver_built": "1991",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4A7AE4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-AFYAWgA2YMdQrABlJELY%2BKwLeQAlLgBhAFE8f2L6sAkwOmIkuiiSUztYIjokrDEAXSA",
+  "types": [
+   "110.99A㎡ (전용84.93A)",
+   "111.07B㎡ (전용84.99B)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4A7AE4AvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-AGYAWgAWYMdQrABlJELY%2BKwLeQAlLgBhAFE8f2L6sAkwOmIkuiiSUztYIjokrDEAXSA",
+  "types_59": [
+   "73.07㎡ (전용59.37)",
+   "80.41㎡ (전용59.13)"
+  ],
+  "first_read_84": {
+   "header_count": 17,
+   "lowest_ask_manwon": 210000,
+   "lowest_dong": "323동",
+   "lowest_type": "111B㎡ (전용84.99B)",
+   "lowest_floor": "5/30층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 212000,
+   "second_dong": "323동",
+   "second_type": "111B㎡ (전용84.99B)",
+   "second_floor": "29/30층",
+   "excluded_listings": [
+    {
+     "price_manwon": 210000,
+     "dong": "323동",
+     "type": "111B㎡ (전용84.99B)",
+     "floor": "5/30층",
+     "reason": "그룹카드(4곳) 내 매물: '세안고,무주택자만' (유명공인, 21억)"
+    },
+    {
+     "price_manwon": 210000,
+     "dong": "323동",
+     "type": "111B㎡ (전용84.99B)",
+     "floor": "5/30층",
+     "reason": "그룹카드 내 매물: '7억전세안고' (한성공인, 21억)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "Lowest = group card 323동 5/30층 (21억~23억, 4 members): expanded; 21억 member 굿모닝공인 '파격급매 로얄동 샷시포함올수리' has no condition -> kept; the other two 21억 members excluded (세안고). Second 21.2억 323동 29/30층 '입주협의, 재건축투자, 근저당가능' kept (재건축투자 is not a listed exclusion; plain 입주협의). Gap ~1%, not abnormal. Many other cards are 세안고 further up (not relevant to lowest/second). 등록(unverified) run = last 2 cards 22.9억/23.5억. 84 read at approx 15:12 (time taken from box clock minutes later).",
+   "read_at": "2026-12-10 15:12 KST"
+  },
+  "first_read_59": {
+   "header_count": 9,
+   "lowest_ask_manwon": 185000,
+   "lowest_dong": "327동",
+   "lowest_type": "80㎡ (전용59.13)",
+   "lowest_floor": "13/15층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 187000,
+   "second_dong": "327동",
+   "second_type": "80㎡ (전용59.13)",
+   "second_floor": "12/15층",
+   "excluded_listings": [
+    {
+     "price_manwon": 175000,
+     "dong": "327동",
+     "type": "80㎡ (전용59.13)",
+     "floor": "14/15층",
+     "reason": "그룹카드 11곳 전부 월세안고/세안고 (확인된 11개 멤버 모두 조건 명기)"
+    },
+    {
+     "price_manwon": 180000,
+     "dong": "301동",
+     "type": "73㎡ (전용59.37)",
+     "floor": "1/5층",
+     "reason": "전세안고가능, 보증금2.8억 만기27년6월"
+    },
+    {
+     "price_manwon": 185000,
+     "dong": "327동",
+     "type": "80㎡ (전용59.13)",
+     "floor": "13/15층",
+     "reason": "그룹카드 내 3건 제외(전세안고매매, 세안고 28년6월, 세만기286) + 별도 카드 '세안고28.3월만기'"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "Lowest eligible 18.5억 = group card 327동 13/15층 (4 members) member '로얄동 전망굿 수리깨끗 재건축지정확정 투자추천' (사람과부동산) - no tenant condition stated -> kept; 조건 불명확 ('투자추천' only). Second 18.7억 327동 12/15층 group (2 members, '입주또는세안고 ...' / '올수리 정상입주 또는 27년8월 입주도 가능') kept; 조건 일부 불명확. Gap ~1%. 등록 run (end of list) not reached beyond 9 cards; list had 9 cards, no 등록-only run seen. read 15:14.",
+   "read_at": "2026-12-10 15:14 KST"
+  },
+  "notes": "Search '시범한양' returns only one 서현동 hit named '한양' (id 1879): 2,419세대, 사용승인 1991.10.21, 건설사 (주)한양, 중앙공원로 17. Naver shows no 번지, so 서현동 91 not directly verified; name/year/builder match; unique hit. Area types: 84 = 84.93A/84.99B (matches molit), 59 = 59.13 (80.41㎡) and 59.37 (73.07㎡) (matches molit). URLs contain center=, not re-pasted in a fresh tab. Reads: 84 list URL copied after sort set; 59 URL copied after 59 types set."
+ },
+ {
+  "complex_id": "bd_sb_hanshin",
+  "naver_id": "1821",
+  "naver_name": "삼성,한신",
+  "naver_address": "경기도 성남시 분당구 중앙공원로 53 (서현동; 번지는 Naver에 미표시)",
+  "naver_households": 1781,
+  "naver_built": "1991",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ATHwC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMk6qQBGcMPSIQE2KhbpWbWACoNCzgJ5osysAEE%2BO0trbDkPLCQAOwBzT28AOQBXFBMsOl8hIIcQrABlJGyYuKxzOQAlLgBhAFE8P1zKsHEwOmJEukiSE1tYIjpErFEAXSA",
+  "types": [
+   "107.24㎡ (전용84.69)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ATHwC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMk6qQBGcMPSIQE2KhbpWbWACoNCzgJ5osysAEE%2BO0trbDkPLCQAOwBzT28AOQBXFBMsOl9A6mCnAGUkBwgYuKxzOQAlLgBhAFE8PxzKsHEwOmJEukiSE1tYIjpErFEAXSA",
+  "types_59": [
+   "73.4㎡ (전용59.99)"
+  ],
+  "first_read_84": {
+   "header_count": 19,
+   "lowest_ask_manwon": 210000,
+   "lowest_dong": "123동",
+   "lowest_type": "107㎡ (전용84.69)",
+   "lowest_floor": "1/10층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 219000,
+   "second_dong": "128동",
+   "second_type": "107㎡ (전용84.69)",
+   "second_floor": "3/15층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "Lowest = group card 123동 1/10층 (21억~22.4억, 8곳); expanded: two 21억 members ('32.모델하우스급 입주' 미래공인; '초급매 ... 정상입주' 다원공인) with no condition -> kept; counted as 1 card (group). Second 21.9억 = group card 128동 3/15층 (15곳; expanded, mostly 정상입주/입주협의, one member '세안고' excluded inside group but others eligible). Gap ~4.3% (<5%) not abnormal. 19 cards total, all 확인매물, no 등록 run. Other cards seen with 전세안고 (128동 25억) are above second and irrelevant. Read ~15:16 KST (box clock 15:18 when saved).",
+   "read_at": "2026-12-10 15:16 KST"
+  },
+  "first_read_59": {
+   "header_count": 9,
+   "lowest_ask_manwon": 180000,
+   "lowest_dong": "101동",
+   "lowest_type": "73㎡ (전용59.99)",
+   "lowest_floor": "4/5층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 183000,
+   "second_dong": "102동",
+   "second_type": "73㎡ (전용59.99)",
+   "second_floor": "1/5층",
+   "excluded_listings": [
+    {
+     "price_manwon": 182000,
+     "dong": "119동",
+     "type": "73㎡ (전용59.99)",
+     "floor": "4/5층",
+     "reason": "그룹카드 3곳 전부 전세안고(세안고 투자/전세안고/전세안고28년2월)"
+    },
+    {
+     "price_manwon": 183000,
+     "dong": "101동",
+     "type": "73㎡ (전용59.99)",
+     "floor": "1/5층",
+     "reason": "세안고매매 (무주택자가능)"
+    },
+    {
+     "price_manwon": 183000,
+     "dong": "102동",
+     "type": "73㎡ (전용59.99)",
+     "floor": "1/5층",
+     "reason": "그룹카드 7곳 중 6곳 세안고/전세안고 (1곳 모범공인 18.3억은 설명 없음 -> 유지)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "Lowest = group card 101동 4/5층 (18억~18.5억, 16곳) expanded: many 18억 members with 정상입주/입주가능, no tenant condition -> eligible; counted as 1 card. Second 18.3억 = 102동 1/5층 group: 6 of 7 members have 세안고 text; the 7th (모범공인) has no description -> kept, 조건 불명확 (if it is also 세안고, next eligible would be 19억 102동 5/5층 '근저당가능'). 18.2억 119동 group excluded entirely (3x 세안고). Gap 18 -> 18.3 = 1.7%. 9 cards, no 등록 run. read 15:18.",
+   "read_at": "2026-12-10 15:18 KST"
+  },
+  "notes": "Naver has ONE complex for this name: '삼성,한신' (id 1821; searches 시범삼성한신/시범삼성/시범한신 all return only this one hit in 서현동). 1,781세대, 사용승인 1991.09.30, 건설 삼성종합건설+한신공영, 중앙공원로 53. Not split into two. Naver shows no 번지 (서현동 87 not directly verified). Area types: 107.24㎡ (전용84.69) and 73.4㎡ (전용59.99) match molit (84.69 / 59.995). URLs have center= and were not re-pasted in a fresh tab."
+ },
+ {
+  "complex_id": "bd_sb_woosung",
+  "naver_id": "1840",
+  "naver_name": "우성(시범단지)",
+  "naver_address": "경기도 성남시 분당구 중앙공원로 54 (서현동; 번지는 Naver에 미표시)",
+  "naver_households": 1874,
+  "naver_built": "1991",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAA4ALAAYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2wAZSRHCAA7AHMvHwt5ACUuAGEAUTx-MLTgqOd5TywkOISsADkAVxRTLDo-AHYAWgA2MAkwOmIqumiSUztYIjoqrDEAXSA",
+  "types": [
+   "105.97B㎡ (전용84.88B)",
+   "106.43A㎡ (전용84.6A)"
+  ],
+  "first_read_84": {
+   "header_count": 15,
+   "lowest_ask_manwon": 208000,
+   "lowest_dong": "224동",
+   "lowest_type": "106A㎡ (전용84.6A)",
+   "lowest_floor": "8/17층",
+   "count_at_lowest": 3,
+   "second_price_manwon": 210000,
+   "second_dong": "220동",
+   "second_type": "106A㎡ (전용84.6A)",
+   "second_floor": "2/17층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "Both types checked (105.97B 84.88B and 106.43A 84.6A); all 15 cards are 106A (no 105B listing). Lowest 20.8억 224동 8/17층: group card (20.8~21.2억, 22곳, expanded: all conditions are 조합원승계/입주협의 only -> eligible) + 2 separate 확인매물 cards at 20.8억 same dong/floor (하나공인, 디딤돌) -> count_at_lowest 3 cards (likely same unit listed by different brokers). Second 21억 220동 2/17층 group (12곳, expanded, eligible). '조합원승계'/'재건축' are not exclusions. 등록 run (last 3 cards: 21.6, 21.8억...) min 21.6억 > lowest. Gap 20.8->21.0 ~1%. 재건축 단지(사업단계 조합설립인가), Naver type label is 재건축 not 아파트.",
+   "read_at": "2026-12-10 15:21 KST"
+  },
+  "first_read_59": {
+   "header_count": 0,
+   "lowest_ask_manwon": null,
+   "lowest_dong": null,
+   "lowest_type": null,
+   "lowest_floor": null,
+   "count_at_lowest": null,
+   "second_price_manwon": null,
+   "second_dong": null,
+   "second_type": null,
+   "second_floor": null,
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "59 types 72.64B㎡ (전용59.73B) and 74.33A㎡ (전용59.76A) exist on Naver (110 + 55 세대) but both checked -> '등록된 매물이 없어요' (0 매물); unfiltered list of 41 매매 had no 72/74㎡ cards. URL for 59 left blank per job rule.",
+   "read_at": "2026-12-10 15:21 KST"
+  },
+  "notes": "Naver '우성(시범단지)' id 1840: 1,874세대, 사용승인 1991.09.30, (주)우성건설, 중앙공원로 54, 재건축 조합설립인가. Search '시범우성' returned only this 서현동 hit. Naver shows no 번지 (서현동 96 not directly verified). 59 types exist but currently 0 listings -> no filtered_url_59/types_59 (59 types to use later if wanted: 72.64B㎡ (전용59.73B), 74.33A㎡ (전용59.76A)). 84.65㎡ (전용64.8) not checked per hint. URL has center=, not re-pasted in fresh tab."
+ },
+ {
+  "complex_id": "bd_sb_hyundai",
+  "naver_id": "1923",
+  "naver_name": "현대",
+  "naver_address": "경기도 성남시 분당구 중앙공원로 20 (서현동; 번지는 Naver에 미표시)",
+  "naver_households": 1695,
+  "naver_built": "1991",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAE4ATAGYAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDFOqkARnDD0iEBNiqW6121gAqDQi4CeaLCrABBPnsrG2x5TywkADsAcy8fADkAVxRTLDo-PhEAWhFgx1CsAGUkAtj4rAt5ACUuAGEAUTx-IrqwCTA6YiS6KJJTO1giOiSsMQBdIA",
+  "types": [
+   "110.71B㎡ (전용84.57B)",
+   "111.21A㎡ (전용84.95A)"
+  ],
+  "first_read_84": {
+   "header_count": 9,
+   "lowest_ask_manwon": 218000,
+   "lowest_dong": "428동",
+   "lowest_type": "110B㎡ (전용84.57B)",
+   "lowest_floor": "중/30층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 220000,
+   "second_dong": "413동",
+   "second_type": "111A㎡ (전용84.95A)",
+   "second_floor": "7/29층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "Lowest 21.8억 is an unverified 등록 card (미래공인, 2026.12.07, '선도지구 재건축추진중 올수리 서현역이용편리 숲세권 입주가능') at the end of the list (after the 확인매물 run); no tenant/condition stated -> kept. Different unit (중/30층) from the verified 428동 28/30층 22억 cards. Lowest verified price is 22억. Second 22억 = group card 413동 7/29층 (22~22.2억, 21곳, expanded: all 조합원승계/정상입주, eligible); other 22억 cards: 428동 28/30층 (group 19곳 and 2곳), 413동 7/29층 (3곳). Gap 21.8->22.0 ~0.9%. 9 cards. 조합원승계 not an exclusion.",
+   "read_at": "2026-12-10 15:20 KST"
+  },
+  "first_read_59": {
+   "header_count": 0,
+   "lowest_ask_manwon": null,
+   "lowest_dong": null,
+   "lowest_type": null,
+   "lowest_floor": null,
+   "count_at_lowest": null,
+   "second_price_manwon": null,
+   "second_dong": null,
+   "second_type": null,
+   "second_floor": null,
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "Type 71.55㎡ (전용59.55) exists on Naver (160세대) but with it checked -> '등록된 매물이 없어요' (0 매물). URL for 59 left blank per job rule.",
+   "read_at": "2026-12-10 15:23 KST"
+  },
+  "notes": "Naver '현대' id 1923 (search '시범현대' returned only this 서현동 hit): 1,695세대, 사용승인 1991.09.30, 현대산업개발, 중앙공원로 20, 재건축 조합설립인가. No 번지 shown on Naver (서현동 92 not directly verified). Types: 110.71B (84.57B), 111.21A (84.95A); 59 = 71.55㎡ (59.55) currently 0 listings; 60.75㎡ (49.41) not checked per hint. Naver type label '재건축'. URL has center=, not re-pasted in fresh tab."
+ },
+ {
+  "complex_id": "ys_centerforet",
+  "naver_id": "114334",
+  "naver_name": "용산롯데캐슬센터포레",
+  "naver_address": "서울시 용산구 백범로 313 (Naver 주소 구분: 효창동; 문배동 아님)",
+  "naver_households": 478,
+  "naver_built": "2019",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwAsAZmGCAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDNOqkARnDD0iEBNipW6Nu1gAqDQq4CeaLKrAAgnwO1rbYCl5YSAB2AObevgByAK4oZlh0-oIAtACs2QBsIU5hWADKSCVxCViWCgBKXADCAKJ4AWVNYJJgdMTJdNEkZvawRHTJWOIAukA",
+  "types": [
+   "112.91B㎡ (전용84.92B)",
+   "113.15A㎡ (전용84.9A)",
+   "117.01C㎡ (전용84.87C)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjHwAsAZmGCAvtSZZ6CABYAFeoxaxwEJgDVyGEnABmJDNOqkARnDD0iEBNipW6Nu1gAqDQq4CeaLKrAAgnwO1rbYCl5YSAB2AObevgByAK4oZlh0-nwAtABM2cIhTmFYAMpIxXEJWJYKAEpcAMIAongBpY1gkmB0xMl00SRm9rBEdMlY4gC6QA",
+  "types_59": [
+   "81.45A㎡ (전용59.95A)",
+   "82.44C㎡ (전용59.86C)",
+   "82.61B㎡ (전용59.79B)"
+  ],
+  "first_read_84": {
+   "header_count": 13,
+   "lowest_ask_manwon": 240000,
+   "lowest_dong": "103동",
+   "lowest_type": "117C㎡ (전용84.87C)",
+   "lowest_floor": "4/18층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 249000,
+   "second_dong": "102동",
+   "second_type": "112B㎡ (전용84.92B)",
+   "second_floor": "중/22층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "All 3 types checked (112B 84.92B, 113A 84.9A, 117C 84.87C). 2 cards at 24억: group card 103동 117C 4/18층 (4곳, expanded: 4 members at 24억, none with conditions; one says '입주협의 불꽃놀이뷰') and group card 103동 113A 고/18층 (24~25억, 3곳, member 24억 '합리적가격 초역세권 조합원풀옵션') -> count 2. Second 24.9억: 102동 112B 중/22층 (집주인확인, no description); also 103동 113A 중/18층 24.9억. Gap 24->24.9 ~3.8% (<5%). Later card 103동 112B 6/18층 26억 has '세안고' (not relevant to lowest/second). 등록 run (1 card: 103동 117C 16/18층 25억) min 25억 > lowest. 13 cards.",
+   "read_at": "2026-12-10 15:24 KST"
+  },
+  "first_read_59": {
+   "header_count": 10,
+   "lowest_ask_manwon": 205000,
+   "lowest_dong": "106동",
+   "lowest_type": "82C㎡ (전용59.86C)",
+   "lowest_floor": "10/12층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 210000,
+   "second_dong": "104동",
+   "second_type": "82B㎡ (전용59.79B)",
+   "second_floor": "7/19층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "Lowest = group card 106동 10/12층 (17곳, expanded: ~17 members all at 20.5억, none with conditions; '잔금협의' only) -> count 1 (group). Second 21억 104동 82B 7/19층 ('초역세권 입주협의 해잘드는집', plain 입주협의 kept). Gap 20.5->21 ~2.4%. 10 cards, all 확인매물, no 등록 run.",
+   "read_at": "2026-12-10 15:26 KST"
+  },
+  "notes": "Naver '용산롯데캐슬센터포레' id 114334 (search '용산 롯데캐슬 센터포레'): Naver lists it under 효창동 (서울시 용산구 백범로 313), 478세대 (incl. 기타임대 82세대), 사용승인 2019.04.29, 롯데건설, 7개동 12~22층. Matches molit 효창동 287 / 2019; 문배동 per user hint is not what Naver shows. Single hit, no duplicate. Types 84: 112.91B (84.92B), 113.15A (84.9A), 117.01C (84.87C) ↔ molit 84.9204/84.909/84.8757; 59: 81.45A (59.95A), 82.44C (59.86C), 82.61B (59.79B) ↔ molit 59.9525/59.8677/59.79. URLs have center=, not re-pasted in fresh tab."
+ }
+]

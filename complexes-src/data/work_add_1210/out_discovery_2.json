@@ -1,0 +1,201 @@
+[
+ {
+  "complex_id": "ys_epyeon",
+  "naver_id": "27355",
+  "naver_name": "용산e-편한세상",
+  "naver_address": "서울시 용산구 신계동 (아파트)",
+  "naver_households": 867,
+  "naver_built": "2011",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAHYAzAFYRAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awKAnliQA7AOYAVNzQsADkAVxQzLDpVMCEAWgAWB2tbbABlJCcIXwCgywUAJS4AYQBRPABBNOLkrJc-BkJcrBiKgEYwSTA6YlC6LxIze1giOlCscQBdIA",
+  "types": [
+   "109.27B㎡ (전용84.89B)",
+   "109.68A㎡ (전용84.21A)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATAHYAzAFYRAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awKAnliQA7AOYAVNzQsADkAVxQzLDpVMABGAFo%2BB2tbbABlJCcIXwCgywUAJS4AYQBRPABBNOLkrJc-BkJcrBiK2LBJMDpiULovEjN7WCI6UKxxAF0gA",
+  "types_59": [
+   "81.83A㎡ (전용59.66A)",
+   "82.54B㎡ (전용59.64B)"
+  ],
+  "first_read_84": {
+   "header_count": 19,
+   "lowest_ask_manwon": 234000,
+   "lowest_dong": "109동",
+   "lowest_type": "109B㎡ (전용84.89B)",
+   "lowest_floor": "저/22층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 235000,
+   "second_dong": "110동",
+   "second_type": "109A㎡ (전용84.21A)",
+   "second_floor": "11/24층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "매매 only, 2 types, 낮은가격순, header 19. Lowest 23.4억 = 109동 109B 저/22층 (group, 3 agents) and 110동 109A 중/24층 (스마트공인 확인매물 12/09); 2 cards. Next 23.5억 110동 109A 11/24층 (group of 8). No 세안고/갭 conditions in text (입주협의 only plain). Last card is 등록 105동 25억 저/25층, not lowest.",
+   "read_at": "2026-12-10 15:30 KST"
+  },
+  "first_read_59": {
+   "header_count": 4,
+   "lowest_ask_manwon": 220000,
+   "lowest_dong": "101동",
+   "lowest_type": "81A㎡ (전용59.66A)",
+   "lowest_floor": "4/19층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 226000,
+   "second_dong": "113동",
+   "second_type": "81A㎡ (전용59.66A)",
+   "second_floor": "16/23층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "매매 only, 2 types, 낮은가격순, header 4. 101동 4/19층 확인매물 group (12 agents) shows 22억~23억 (low end 22억) and a 등록 card for same unit at 22억 = one unit. Next 22.6억 113동 16/23층 (입주시기 27년4월 per description, ~4 months, kept). 113동 중/23층 23억 also. 82.54B (59.64B) type has no listing.",
+   "read_at": "2026-12-10 15:32 KST"
+  },
+  "notes": "Search '용산 e편한세상' gave 2 hits: 용산e-편한세상 (서울 용산구 신계동) chosen; 용산파크e-편한세상 (한강로2가) not chosen. Naver info: 867세대, 사용승인 2011.4 -> matches 신계동 48/2011. complexId taken from complex page links (/complexes/27355); map URL itself has no center-less issue (center= present). Types also on Naver but not checked: 153.66A, 154.35B, 186.96 (124/158㎡대)."
+ },
+ {
+  "complex_id": "gc_sur",
+  "naver_id": "22781",
+  "naver_name": "래미안슈르",
+  "naver_address": "경기도 과천시 원문동 (아파트)",
+  "naver_households": 3143,
+  "naver_built": "2008",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsADgCMAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQVEHa1tsBS8sJAA7AHNvXwA5AFcUMyw6f1EAZgBaUT5cwoA2XMEQpzCsAGUkSriErEsFACUuAGEAUTwA6vawSTA6YmS6aJIze1giOmSscQBdIA",
+  "types": [
+   "108.78C㎡ (전용84.96C)",
+   "109.18B㎡ (전용84.94B)",
+   "109.31TB㎡ (전용84.96TB)",
+   "109.7TA㎡ (전용84.94TA)",
+   "110.51A㎡ (전용84.96A)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsATHwDsADgCMAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhmnVSAIzhh6RCAmxUrdG3awAVBoVcBPNFlVgAQVEHa1tsBS8sJAA7AHNvXwA5AFcUMyw6fwBWAFpg6lCXAGUkJwg4hKxLBQAlLgBhAFE8AKL6sEkwOmJkumiSM3tYIjpkrHEAXSA",
+  "types_59": [
+   "85.43㎡ (전용59.97)",
+   "86.34㎡ (전용59.97)"
+  ],
+  "first_read_84": {
+   "header_count": 72,
+   "lowest_ask_manwon": 204000,
+   "lowest_dong": "314동",
+   "lowest_type": "109TA㎡ (전용84.94TA)",
+   "lowest_floor": "16/24층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 208000,
+   "second_dong": "327동",
+   "second_type": "110A㎡ (전용84.96A)",
+   "second_floor": "저/20층",
+   "excluded_listings": [
+    {
+     "price_manwon": 214000,
+     "dong": "314동",
+     "type": "109TA㎡ (전용84.94TA)",
+     "floor": "16/24층",
+     "reason": "세안고 (member of 314동 33-agent group card, description '확장 청계산조망 세안고')"
+    },
+    {
+     "price_manwon": 220000,
+     "dong": "311동",
+     "type": "109TB㎡ (전용84.96TB)",
+     "floor": "중/23층",
+     "reason": "세안고, 28년4월 입주 ('확장 청계산특조망 28년4월 세안고 조정가')"
+    },
+    {
+     "price_manwon": 230000,
+     "dong": "342동",
+     "type": "109TB㎡ (전용84.96TB)",
+     "floor": "13/20층",
+     "reason": "세안고매매 ('확장,상가근접동,로얄층,세안고매매')"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "매매 only, 5 types (84.96C, 84.94B, 84.96TB, 84.94TA, 84.96A), 낮은가격순, header 72 (70 cards parsed incl. 2 등록 at end, none below lowest). Lowest = 314동 109TA group card '20억4,000~21억8,000' (33 agents); expanded: 6+ members at 20.4억 with plain 입주협의/2월 etc, no 세안고 at 20.4. Next 20.8억 = 327동 110A 저/20층 (3 cards: group 20.8~21, plus two 20.8 cards, possibly same unit). Gap 2%, not abnormal. Lowest card is type 84.94TA: molit 84.946 treated as matching Naver 84.94 (truncation) - if 84.94 types are NOT wanted, lowest among 84.96 types is 20.8억 327동 110A 저/20층. Excluded rows are group-member level; the cards stay in header count. 'read_at' is the read of the list, header_count before exclusions.",
+   "read_at": "2026-12-10 15:34 KST"
+  },
+  "first_read_59": {
+   "header_count": 50,
+   "lowest_ask_manwon": 184000,
+   "lowest_dong": "340동",
+   "lowest_type": "86㎡ (전용59.97)",
+   "lowest_floor": "20/20층",
+   "count_at_lowest": 2,
+   "second_price_manwon": 185000,
+   "second_dong": "301동",
+   "second_type": "86㎡ (전용59.97)",
+   "second_floor": "8/10층",
+   "excluded_listings": [
+    {
+     "price_manwon": 188000,
+     "dong": "336동",
+     "type": "86㎡ (전용59.97)",
+     "floor": "10/20층",
+     "reason": "세안고 / 월세안고 mentions in several member descriptions of 336동 18.8억 cards (group members)"
+    },
+    {
+     "price_manwon": 190000,
+     "dong": "302동",
+     "type": "86㎡ (전용59.97)",
+     "floor": "-",
+     "reason": "세안고, 임차 만기 27년 5월 (member description)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "매매 only, 2 types (85.43 and 86.34, both 전용59.97), 낮은가격순, header 50 (47 cards parsed). Lowest 18.4억 = 340동 86㎡ 20/20층 (탑층 급매): group card of 15 agents (확인매물 12.10) + a separate 확인매물 12.09 card same dong/floor/price - possibly the same unit, counted as 2 cards. Members' text: 입주협의 1~3월, no 세안고 at 18.4. Next 18.5억 301동 8/10층 (5 agents) and 316동 17/20층. Gap 0.5%. Excluded entries are member-level mentions; exact member prices/floors of 세안고 members not fully traced.",
+   "read_at": "2026-12-10 15:36 KST"
+  },
+  "notes": "Single hit '래미안슈르' (경기도 과천시 원문동) - Naver does NOT split 원문동/별양동; 3,143세대, 2008.8 -> matches. complexId from complex-page links /complexes/22781. Page title '원문동 래미안슈르'. URLs contain center= so should open list."
+ },
+ {
+  "complex_id": "md_14",
+  "naver_id": "669",
+  "naver_name": "목동신시가지14단지",
+  "naver_address": "서울시 양천구 신정동 (아파트)",
+  "naver_households": 3100,
+  "naver_built": "1987",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbHwCcAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bz9BQLtgrABlJGzo2KxTGQAlLgBhAFE8H1zKsFEwOmIEugiSI2tYIjoErGEAXSA",
+  "types": [
+   "109.02C㎡ (전용84.87C)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbHwCcAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bwDqIIcAZSQ7CGjYrFMZACUuAGEAUTwfbIqwUTA6YgS6CJIja1giOgSsYQBdIA",
+  "types_59": [
+   "75.22㎡ (전용55.02)"
+  ],
+  "first_read_84": {
+   "header_count": 0,
+   "lowest_ask_manwon": null,
+   "lowest_dong": null,
+   "lowest_type": null,
+   "lowest_floor": null,
+   "count_at_lowest": null,
+   "second_price_manwon": null,
+   "second_dong": null,
+   "second_type": null,
+   "second_floor": null,
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "매매 only, type 109.02C㎡ (전용84.87C) only: Naver shows '등록된 매물이 없어요' (매물 0). 83.31 (107.03㎡) and 83.89A (109.27A㎡) types not checked per hint. Sort state not verifiable on empty list.",
+   "read_at": "2026-12-10 15:38 KST"
+  },
+  "first_read_59": {
+   "header_count": 19,
+   "lowest_ask_manwon": 201000,
+   "lowest_dong": "1417동",
+   "lowest_type": "75㎡ (전용55.02)",
+   "lowest_floor": "5/15층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 202000,
+   "second_dong": "1427동",
+   "second_type": "75㎡ (전용55.02)",
+   "second_floor": "9/15층",
+   "excluded_listings": [
+    {
+     "price_manwon": 150000,
+     "dong": "1428동",
+     "type": "75㎡ (전용55.02)",
+     "floor": "7/15층",
+     "reason": "현금청산매물, 입주권 없음 (all 3 agents' descriptions: '현금청산매물, 입주권없음'); 확인매물 3 agents"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "매물 19, 낮은가격순, 매매 only, type 75.22㎡ (전용55.02). Lowest raw card = 1428동 15억 7/15층 (확인매물 12.03, 3 agents): descriptions say '현금청산매물, 입주권없음' -> treated as stated condition and excluded (not in the standard keyword list; judgment call - if kept, lowest = 150000, ~25% below next, abnormal). Lowest eligible 20.1억 1417동 5/15층 (확인매물 12.09, 11 agents) count 1; next 20.2억 = 1427동 9/15층 group card (20.2~20.8, 12 agents); then 20.3억 1427동 10/15층, 20.7억 x3 1433동. 조합원 승계 mentions in 3 descriptions are NOT exclusion (재건축 조합원 승계). Gap 20.1 vs 20.2 <1%.",
+   "read_at": "2026-12-10 15:37 KST"
+  },
+  "notes": "Search '목동신시가지 14단지' gave single hit 목동신시가지14단지 (서울 양천구 신정동). 3,100세대, 재건축, 1987.7 -> matches. complexId from links /complexes/669."
+ }
+]
