@@ -195,6 +195,23 @@ details.manage summary .foldgrp{display:inline-flex}
 details.manage summary .foldtri{margin-right:6px}
 details.manage:not([open])>.mgrid{display:none}
 [data-foldsec].folded>:not(.cardhead):not(.ttl){display:none!important}
+
+/* 2026-12-11 t90u: 정비사업 배지 · 상단 두 카드 높이 맞춤 · 자료 관리 들여쓰기 */
+.tag.rd{background:#E6F4EE;color:#0B6B4D}
+.tag.rd.rm{background:#E8EEFA;color:#2A4FA0}
+.rdrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-2px 0 10px;font-size:12px;color:var(--ink3)}
+.rdrow .tag{margin-left:0}
+.rdrow .tog{font-size:12px}
+details.manage{padding:14px 16px;margin-bottom:12px}
+@media (min-width:1101px){
+  .main{align-items:stretch}
+  .side{contain:size;min-height:360px;display:flex;flex-direction:column}
+  .side:not(.folded) .dl{flex:1 1 auto;min-height:0;max-height:none}
+  .side.folded{contain:none;align-self:start;min-height:0}
+  .main:has(.chartcard.folded) .side{contain:none}
+  .main:has(.chartcard.folded) .side:not(.folded) .dl{max-height:560px;flex:0 1 auto}
+}
+@media (max-width:760px){ details.manage{padding:12px} }
 </style>
 </head>
 <body>
@@ -219,6 +236,7 @@ details.manage:not([open])>.mgrid{display:none}
   <div class="seg" id="viewseg" style="margin-bottom:8px"><button data-v="84" class="on" type="button">대표 평형 (84 중심)</button><button data-v="59" type="button">59㎡대 <span class="hint" id="n59"></span></button></div>
   <div class="hint" id="v59note" style="margin-bottom:8px"></div>
   <div class="seg regseg" id="regseg" style="margin-bottom:10px"></div>
+  <div class="rdrow" id="rdrow"><span><span class="tag rd">재건축</span> <span class="tag rd rm">리모델링</span> 정비사업 진행 중인 단지 · 단계는 단지를 눌러 보세요(2026-12-11 확인)</span><label class="tog"><input type="checkbox" id="showrd"> 정비사업 단지만 보기</label></div>
   <div class="twrap sumtbl"><table id="sum"><thead></thead><tbody></tbody></table></div>
   <div class="mcards" id="mcards"></div>
   <div class="hint" style="margin-top:8px"><b>호가는 매도 희망가예요(거래가 아님).</b> 네이버부동산 단지 매물 목록(매매·해당 평형·낮은 가격순)을 사람이 매일 열어 읽은 값이고, 여러 중개사가 같이 올린 묶음 매물은 1건으로 셌어요. 갭 = 실거주 가능 최저 호가 − 최근 실거래(해제 제외). 2026-12-05부터 세안고·입주 불가 등 조건 매물은 빼고 읽어요. 남은 최저가가 다음 호가보다 대략 5% 이상 낮은데 사유가 없으면 이상 저가로 표시하고 다음 가격도 함께 봐요. 층·동·세입자 조건이 달라 그대로 견줄 수는 없고, 방향(좁혀지는지·벌어지는지)을 보는 용도예요. 고점 = 2024-01 이후 같은 평형 최고 실거래. 59㎡대 보기의 호가도 매일 읽고, 실거래는 매주 갱신해요. 같은 실거주 제외·이상 저가 규칙을 쓰며 84 기록과 섞지 않아요.</div>
@@ -309,7 +327,7 @@ var ORIG={}; ALL.forEach(function(c){ORIG[c.id]=c;});
 function v59(c){ var s=c.s59; return Object.assign({},c,{label:s.label,area:s.area,area_note:s.area_note||"",deals:s.deals,monthly:s.monthly,stats:s.stats,parts:s.parts||[],asking:[],naver:s.naver||[],naver_extra:{},naver_url:s.naver_url||null,blog_label:"",is59:true,nv_state:s.nv_state||null}); }
 function has59(c){ return !!(c&&c.s59); }
 var LS="cx-asking-import-v1";
-var S={region:"전체",sg:false,sel:null,per:"1y",sort:{k:"order",dir:1},pin:null,hover:null};
+var S={region:"전체",sg:false,rd:false,sel:null,per:"1y",sort:{k:"order",dir:1},pin:null,hover:null};
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function eokS(m){ if(m==null) return "–"; var v=m/10000; var s=(Math.round(v*100)/100).toString(); return s+"억"; }
@@ -439,11 +457,14 @@ function linesHTML(c){
   return l1+l2+l3;
 }
 function renderLines(c){ var el=$("lines"); if(el) el.innerHTML=linesHTML(c); }
+function rdTag(c){ var r=c&&c.redev; if(!r) return ""; return '<span class="tag rd'+(r.type==="리모델링"?' rm':'')+'" title="'+esc(r.type+" · "+r.stage+" ("+r.asof+" 확인)")+'">'+esc(r.type)+'</span>'; }
+function rdOK(c){ return !S.rd||!!c.redev; }
+function rdMeta(c){ var r=c&&c.redev; if(!r) return ""; return ' · '+rdTag(c)+' <span class="hint" title="'+esc(r.basis)+'">'+esc(r.stage)+' · '+esc(r.asof.slice(5).replace("-","/"))+' 확인</span>'; }
 function renderCmp(){
-  var L=ALL.filter(function(c){ if(c.suggested&&!S.sg) return false; return S.region==="전체"||c.region===S.region; });
+  var L=ALL.filter(function(c){ if(c.suggested&&!S.sg) return false; if(!rdOK(c)) return false; return S.region==="전체"||c.region===S.region; });
   var h=L.map(function(c){
     var m=cmpOf(c), a=m.a, b=m.b, id=BYID[c.id]?' data-id="'+c.id+'"':'';
-    return '<tr'+id+(S.sel===c.id?' class="focus"':'')+'><td><span class="cn">'+esc(c.name)+'</span></td>'+
+    return '<tr'+id+(S.sel===c.id?' class="focus"':'')+'><td><span class="cn">'+esc(c.name)+'</span>'+rdTag(c)+'</td>'+
       '<td class="n">'+ppS(a.ppAsk)+'</td><td class="n">'+(m.has59?ppS(b.ppAsk):'<span class="na">59 없음</span>')+'</td><td class="n">'+premTxt(m.premAsk)+'</td>'+
       '<td class="n deal">'+ppDealCell(a)+'</td><td class="n deal">'+(m.has59?ppDealCell(b):'<span class="na">–</span>')+'</td><td class="n">'+premTxt(m.premDeal)+'</td>'+
       '<td class="n gap">'+gapCell(a)+'</td><td class="n gap">'+(m.has59?gapCell(b):'–')+'</td>'+
@@ -472,7 +493,7 @@ function header(){
 }
 var REG=["전체"].concat(META.regions.filter(function(r){return r!=="수도권(제안)";}));
 function list(){
-  return CX.filter(function(c){ if(c.suggested&&!S.sg) return false; if(S.region==="전체") return true; return c.region===S.region; });
+  return CX.filter(function(c){ if(c.suggested&&!S.sg) return false; if(!rdOK(c)) return false; if(S.region==="전체") return true; return c.region===S.region; });
 }
 var COLS=[
   {k:"order",t:"단지 · 평형",l:1},
@@ -495,7 +516,7 @@ function renderRegions(){
   $("v59note").textContent=V==="59"?(no59.length?"59 없음 "+no59.length+"개(이 보기에서 제외): "+no59.join(" · "):""):"";
   if(V==="59") regs=regs.filter(function(r){ return r==="전체"||CX.some(function(c){return c.region===r&&(!c.suggested||S.sg);}); });
   $("regseg").innerHTML=regs.map(function(r){
-    var n=CX.filter(function(c){return (r==="전체"?(!c.suggested||S.sg):c.region===r);}).length;
+    var n=CX.filter(function(c){return rdOK(c)&&(r==="전체"?(!c.suggested||S.sg):c.region===r);}).length;
     return '<button data-r="'+esc(r)+'" class="'+(S.region===r?"on":"")+'">'+esc(r)+' <span class="hint">'+n+'</span></button>';}).join("");
 }
 function renderSummary(){
@@ -515,9 +536,9 @@ function renderSummary(){
     var peak=s.peak?'<span class="'+(fw?'dim':'')+'">'+eokS(s.peak[1])+'<span class="sm2">'+md(s.peak[0])+' · '+s.peak[2]+'층</span></span>':'<span class="na">–</span>';
     var drop=s.drop==null?'<span class="na">–</span>':(fw?'<span class="dim">'+(s.lastIsPeak?'최근=고점':pct(s.drop))+'</span>':'<span class="'+cls(s.drop)+'">'+pct(s.drop)+'</span>');
     var gap=s.gap==null?'<span class="na">–</span>':'<span class="'+cls(s.gap)+'">'+sgn(s.gap)+'</span><span class="sm2">'+pct(s.gapPct)+'</span>';
-    var nm='<span class="cn">'+esc(c.name)+'</span>'+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="sm2">'+esc(c.label)+(c.area_verified?'':(c.area_note?' · 평형 추정':''))+' · '+esc(c.region)+'</span>'+(fw?fewTag(s.n24):'')+partsTxt(c);
+    var nm='<span class="cn">'+esc(c.name)+'</span>'+rdTag(c)+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="sm2">'+esc(c.label)+(c.area_verified?'':(c.area_note?' · 평형 추정':''))+' · '+esc(c.region)+'</span>'+(fw?fewTag(s.n24):'')+partsTxt(c);
     html+='<tr data-id="'+c.id+'" class="'+f+'"><td>'+nm+'</td><td class="n">'+askTxt+'</td><td class="n">'+chg+'</td><td class="n">'+cc+'</td><td class="n">'+last+'</td><td class="n">'+peak+'</td><td class="n">'+drop+'</td><td class="n">'+gap+'</td></tr>';
-    mh+='<div class="mc'+f+'" data-id="'+c.id+'"><div class="r1"><div><span class="cn">'+esc(c.name)+'</span>'+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="cl">'+esc(c.label)+'</span>'+(s.nv&&s.nv.n!=null?'<span class="nvsub">네이버 매물 '+s.nv.n+' · 최저가 '+(s.nv.k!=null?s.nv.k+'건':'–')+(exclTxt(s.nv)?' · '+exclTxt(s.nv):'')+(s.nv.abn?' · 이상 저가'+(s.nv.p2!=null?' · 다음 '+eokS(s.nv.p2):''):'')+'</span>':'')+(fw?fewTag(s.n24):'')+partsTxt(c)+'</div><div class="v">'+(s.ask?eokS(s.ask.p)+(s.ask.abn?'<span class="tag abn">이상 저가</span>':''):'<span class="na" style="font-size:12px;font-weight:500">'+(nvState(c)==='zero'?'매물 없음':(nvState(c)==='excluded'?'실거주 가능 매물 없음':(nvState(c)==='url_pending'?'URL 확인 중':'호가 수집 예정')))+'</span>')+(s.basis?' <span class="na" style="font-size:12px">기준 변경</span>':(s.askChg!=null?' <span class="'+cls(s.askChg)+'" style="font-size:12px">'+sgn(s.askChg)+'</span>':''))+'</div></div>'+
+    mh+='<div class="mc'+f+'" data-id="'+c.id+'"><div class="r1"><div><span class="cn">'+esc(c.name)+'</span>'+rdTag(c)+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="cl">'+esc(c.label)+'</span>'+(s.nv&&s.nv.n!=null?'<span class="nvsub">네이버 매물 '+s.nv.n+' · 최저가 '+(s.nv.k!=null?s.nv.k+'건':'–')+(exclTxt(s.nv)?' · '+exclTxt(s.nv):'')+(s.nv.abn?' · 이상 저가'+(s.nv.p2!=null?' · 다음 '+eokS(s.nv.p2):''):'')+'</span>':'')+(fw?fewTag(s.n24):'')+partsTxt(c)+'</div><div class="v">'+(s.ask?eokS(s.ask.p)+(s.ask.abn?'<span class="tag abn">이상 저가</span>':''):'<span class="na" style="font-size:12px;font-weight:500">'+(nvState(c)==='zero'?'매물 없음':(nvState(c)==='excluded'?'실거주 가능 매물 없음':(nvState(c)==='url_pending'?'URL 확인 중':'호가 수집 예정')))+'</span>')+(s.basis?' <span class="na" style="font-size:12px">기준 변경</span>':(s.askChg!=null?' <span class="'+cls(s.askChg)+'" style="font-size:12px">'+sgn(s.askChg)+'</span>':''))+'</div></div>'+
       '<div class="r2"><div><div class="k">최근 실거래</div><div class="v">'+(s.last?eokS(s.last[1])+' <span class="hint">'+md(s.last[0]).slice(3)+'</span>':'–')+'</div>'+(s.last&&dealTags(s.last)?'<div class="mtags">'+dealTags(s.last)+'</div>':'')+'</div><div><div class="k">2024~ 고점 대비</div><div class="v '+(fw?'dim':cls(s.drop))+'">'+(fw&&s.lastIsPeak?'최근=고점':pct(s.drop))+'</div></div><div><div class="k">갭(호가−실거래)</div><div class="v '+cls(s.gap)+'">'+(s.gap==null?'–':sgn(s.gap))+'</div></div></div></div>';
   });
   $("sum").querySelector("tbody").innerHTML=html||'<tr><td colspan="8" class="l na">해당 권역 단지 없음</td></tr>';
@@ -554,8 +575,8 @@ function renderDetail(){
   var c=BYID[S.sel]; if(!c) return;
   var s=summary(c);
   $("cxname").textContent=c.name;
-  $("cxsel").innerHTML=CX.filter(function(x){return !x.suggested||S.sg||x.id===c.id;}).map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+esc(x.name)+'</option>';}).join("");
-  $("cxmeta").innerHTML=esc(c.label)+' · '+esc(c.gu)+' '+esc(c.umd)+' · 전용 '+c.area[0]+'~'+c.area[1]+'㎡'+(c.area_verified||!c.area_note?'':' <span class="tag est" title="'+esc(c.area_note)+'">평형 추정</span>')+(c.suggested?' <span class="tag sg">제안 단지</span>':'')+(c.note?' · <span class="hint">'+esc(c.note)+'</span>':'')+(c.naver_url?' · <a href="'+esc(c.naver_url)+'" target="_blank" rel="noopener">네이버부동산 ↗</a>':'')+partsTxt(c)+extraTxt(c);
+  $("cxsel").innerHTML=CX.filter(function(x){return !x.suggested||S.sg||x.id===c.id;}).map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+esc(x.name)+(x.redev?' ('+esc(x.redev.type)+')':'')+'</option>';}).join("");
+  $("cxmeta").innerHTML=esc(c.label)+' · '+esc(c.gu)+' '+esc(c.umd)+' · 전용 '+c.area[0]+'~'+c.area[1]+'㎡'+(c.area_verified||!c.area_note?'':' <span class="tag est" title="'+esc(c.area_note)+'">평형 추정</span>')+(c.suggested?' <span class="tag sg">제안 단지</span>':'')+rdMeta(c)+(c.note?' · <span class="hint">'+esc(c.note)+'</span>':'')+(c.naver_url?' · <a href="'+esc(c.naver_url)+'" target="_blank" rel="noopener">네이버부동산 ↗</a>':'')+partsTxt(c)+extraTxt(c);
   kpis(c,s); renderLines(c);
   $("perseg").innerHTML=PER.map(function(p){return '<button data-p="'+p[0]+'" class="'+(S.per===p[0]?"on":"")+'">'+p[1]+'</button>';}).join("");
   drawChart(c,s);
@@ -775,6 +796,7 @@ document.addEventListener("click",function(e){
   t=e.target.closest("#perseg button"); if(t){ S.per=t.getAttribute("data-p"); S.pin=null; renderDetail(); return; }
 });
 $("showsg").addEventListener("change",function(e){ S.sg=e.target.checked; renderSummary(); renderDetail(); });
+$("showrd").addEventListener("change",function(e){ S.rd=e.target.checked; renderSummary(); renderCmp(); var L=list(); if(L.length&&!L.some(function(c){return c.id===S.sel;})) select(L[0].id); });
 $("cxsel").addEventListener("change",function(e){ select(e.target.value); });
 var rt=null; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){ if(S.sel) drawChart(BYID[S.sel],summary(BYID[S.sel])); },120); });
 var h0=location.hash.slice(1);

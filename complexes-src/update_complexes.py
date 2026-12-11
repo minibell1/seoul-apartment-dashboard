@@ -33,6 +33,7 @@ NAVER59_CSV = os.path.join(DATA, "naver_asks_daily59.csv")      # 59㎡ 일일 �
 NAVER59_CSV_LEGACY = os.path.join(DATA, "naver_weekly59.csv")  # 예전 이름, 새 파일이 없을 때만 읽음
 
 NAVER_TGT = os.path.join(HERE, "naver_targets.json")
+REDEV = os.path.join(HERE, "redev_status.json")        # 정비사업(재건축·리모델링) 진행 단지 표시(2026-12-11)
 NAVER_RULE_FROM = "2026-12-05"   # 실거주 제외·이상 저가 규칙을 적용한 첫날
 AREA59 = (55.0, 62.0)             # 59㎡ 보기에 쓰는 전용면적 범위(설정 area59로 덮어씀)
 
@@ -489,6 +490,15 @@ def build_data(cfg):
     if cache:
         for k in ("molit_months", "molit_lawd_months"):
             meta[k] = prev_meta.get(k)
+    # 정비사업 진행 단지(재건축·리모델링) 표시: redev_status.json의 단지 id만 붙임. 파일이 없으면 표시 없음.
+    rd = {}
+    if os.path.exists(REDEV):
+        rd = json.load(open(REDEV, encoding="utf-8")).get("items", {})
+    for c in complexes:
+        if c["id"] in rd:
+            c["redev"] = rd[c["id"]]
+        else:
+            c.pop("redev", None)
     return {"meta": meta, "complexes": complexes}, report
 
 def validate(data):
@@ -552,6 +562,7 @@ def render_html(data):
                          + ((a.get("abn") or {}).get("note") or "") for a in c.get("naver", [])] +
                         [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") for x in c.get("naver_extra", {}).values()] +
                         [(c.get("s59") or {}).get("label", "")] +
+                        [(c.get("redev") or {}).get("type", "") + (c.get("redev") or {}).get("stage", "") + (c.get("redev") or {}).get("basis", "")] +
                         [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "")
                          + "".join((e.get("reason") or "") + (e.get("dong") or "") + (e.get("type") or "") for e in (a.get("excl") or []))
                          + ((a.get("abn") or {}).get("note") or "") for a in (c.get("s59") or {}).get("naver", [])]
