@@ -50,6 +50,7 @@
       }
      ],
      "abnormal_low": "false | {flag:bool, price_manwon:int, dong:str|null, type:str|null, floor:str|null, note:str} — 실거주 가능 최저가가 다음 가격보다 약 5% 이상 낮은데 사유 미기재. 해당 없으면 false. 과거 날짜에 칸이 없으면 해당 없음.",
+     "seller_mortgage": "(선택, 2026-12-14~) null | {price_manwon:int|null(근저당 가능 매물의 매매 호가, 적혀 있을 때만), loan_limit:str('6억'·'최대 10억', 금액이 없으면 '금액 미기재(협의)'), note:str(원문 근거)} — 실거주 최저 호가와 별도 기록, 집계에 영향 없음",
      "read_at": "YYYY-MM-DD HH:MM KST",
      "notes": "str",
      "extras": {
