@@ -31,6 +31,15 @@ Results: append each completed read to /workspace/seoul-dashboard/complexes/data
 8. abnormal_low: after exclusions, if lowest eligible is ~5%+ under next distinct eligible price with no stated condition: {"flag":true,"price_manwon":...,"dong":...,"type":...,"floor":...,"note":"다음 호가(X억)보다 약 N% 낮으나 사유 미기재. 상세 확인: ..."}; else false.
 9. header_count 0 -> prices/dong/type/floor/count null, excluded_listings [], abnormal_low false.
 10. extra_reads: open that extra filtered_url too, same rules, put result under extras.<key> (no complex_id, no size inside).
+11. 근저당 설정 가능 매물 (seller_mortgage, 2026-12-14 rule) — record it SEPARATELY; it never changes lowest/second/exclusions.
+   - Trigger: while reading cards/descriptions you see "근저당 가능", "근저당 설정 가능", "근저당가능", "집주인 근저당", "매도인 근저당", "매도인 대출" (also forms like "근저당10억매52억", "근저당가능한 매매44.2억도있음").
+   - Keep the 실거주 lowest/second/count/excluded_listings logic exactly as above (근저당 가능 is still NOT an exclusion condition). Only cards that are otherwise 실거주-eligible count; a card already excluded (e.g. "세안고 (근저당 가능)") is NOT a seller_mortgage record.
+   - Scan the same cards you scanned for the lowest/next price (at least everything up to the next distinct price; also the first ~30 cards if you scrolled that far). Do not open extra detail pages just for this.
+   - Fields: seller_mortgage = {"price_manwon": int|null, "loan_limit": "...", "note": "..."}; omit the key (or null) when nothing is written.
+     * price_manwon = the 매매 호가 (만원 integer) of the 근저당-가능 listing, ONLY if the text/card states it: the card's own price when the card itself is tagged 근저당가능, or the number written in the text ("근저당가능한 매매44.2억도있음" -> 442000). If the text only says "근저당가능한 매매도있음" with no price, use null (do NOT assume it is the card's price). If several listings qualify, use the lowest stated price and mention the others in note.
+     * loan_limit = the 근저당 amount exactly as written ("6억", "최대 10억", "10억/20억"); if the listing gives no amount write "금액 미기재(협의)". Never invent or infer an amount.
+     * note = short quote of the description that is the evidence + which card (동/타입/층/가격), max ~150 chars.
+   - Works the same for size 84, size 59 and extras.<key> reads. A read with header_count 0 has no seller_mortgage.
 
 ## Output object per read (append to out_<batch>.json array)
 {
@@ -41,6 +50,7 @@ Results: append each completed read to /workspace/seoul-dashboard/complexes/data
  "second_price_manwon": 0, "second_dong": "...", "second_type": "...", "second_floor": "...",
  "excluded_listings": [{"price_manwon":0,"dong":"...","type":"...","floor":"...","reason":"..."}],
  "abnormal_low": false,
+ "seller_mortgage": {"price_manwon": 442000, "loan_limit": "금액 미기재(협의)", "note": "104동 고/12층 카드: '근저당가능한 매매44.2억도있음'"},   // optional (rule 11); null/omitted when none. price_manwon may be null; loan_limit is "6억"/"최대 10억" only if written
  "notes": "short factual notes: filter status, what cards were at lowest/next, exclusions seen",
  "read_at": "2026-12-10 HH:MM KST",
  "extras": {"<key>": { ...same fields without complex_id/size... }}

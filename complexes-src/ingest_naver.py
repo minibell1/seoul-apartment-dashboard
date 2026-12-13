@@ -17,6 +17,9 @@
     실거주 가능 최저가만 가격 칸에 넣고, 세안고·현금청산(매물)/입주권 없음 등은 excluded_listings에 적음.
     매물 0건인 날은 header_count 0 · 가격·동·타입·층 null · excluded_listings [] · abnormal_low false 로 적음(없는 날을 이전 값으로 채우지 않음).
   - 같은 날짜를 다시 넣을 때는 --replace (기존 그 날짜 행을 지우고 이 파일로 교체)
+  - (선택, 2026-12-14~) seller_mortgage: 근저당 설정 가능 매물을 실거주 최저 호가와 별도로 기록. 없으면 칸을 생략하거나 null.
+    {"price_manwon": 그 매물의 매매 호가(만원 정수, 적혀 있을 때만, 아니면 null), "loan_limit": "6억" 또는 "최대 10억" (금액이 없으면 "금액 미기재(협의)"), "note": 매물 설명 원문 근거}
+    일일 CSV·참고 CSV의 seller_mortgage 칸(JSON 문자열, 빈 칸 = 없음)에 들어갑니다. 예전 CSV에 이 칸이 없어도 그대로 읽고, 다음 추가 때 빈 칸으로 채워 넣습니다.
 """
 import argparse, csv, io, json, os, re, sys
 from datetime import datetime, timedelta, timezone
@@ -63,10 +66,10 @@ DEALS_JSON = os.path.join(DATA, "complexes_data.json")
 SOURCE = "네이버부동산(fin.land)"
 COLS = ["date", "complex_id", "header_count", "lowest_ask_manwon", "lowest_dong", "lowest_type", "lowest_floor",
         "count_at_lowest", "second_price_manwon", "second_dong", "second_type", "second_floor",
-        "excluded_listings", "abnormal_low", "source", "read_at", "notes"]
+        "excluded_listings", "abnormal_low", "source", "read_at", "notes", "seller_mortgage"]
 XCOLS = ["date", "complex_id", "extra_key", "header_count", "lowest_ask_manwon", "lowest_dong", "lowest_type", "lowest_floor",
          "count_at_lowest", "second_price_manwon", "second_dong", "second_type", "second_floor",
-         "excluded_listings", "abnormal_low", "source", "read_at", "notes"]
+         "excluded_listings", "abnormal_low", "source", "read_at", "notes", "seller_mortgage"]
 PMIN, PMAX = 30000, 3000000      # 3억 ~ 300억(만원)
 RATIO = 3.0                       # 직전 값·최근 실거래 대비 이 배수 밖이면 단위 오류 의심
 ABN_RATIO = 5                     # 이상 저가: 실거주 최저가가 다음 가격보다 이 % 이상 낮음(경계 포함)
@@ -84,6 +87,8 @@ NEXT_ALIAS = (("next_price_manwon", "second_price_manwon"), ("next_dong", "secon
               ("next_type", "second_type"), ("next_floor", "second_floor"))
 EXCL_KEYS = ("price_manwon", "dong", "type", "floor", "reason")
 KST = timezone(timedelta(hours=9))
+MG_NONE = "금액 미기재(협의)"      # 근저당 가능 금액이 매물 설명에 없을 때 loan_limit에 적는 말
+MG_KEYS = ("price_manwon", "loan_limit", "note")
 
 def now_kst():
     return datetime.now(KST).replace(tzinfo=None)
@@ -204,12 +209,50 @@ def check_abnormal(tag, r, p, p2, errs, warns):
     r["abnormal_low"] = v
     return v
 
+def check_mortgage(tag, r, p, hc, errs, warns):
+    """seller_mortgage(선택): 근저당 설정 가능 매물 정보. 없음(생략·null·false·"")이면 아무것도 하지 않는다.
+    객체면 price_manwon(만원 정수 또는 null), loan_limit(문자열, 비면 '금액 미기재(협의)'), note(원문 근거, 필수)를 검사하고 정리해 r에 되돌려 둔다."""
+    if "seller_mortgage" not in r:
+        return None
+    v = r.get("seller_mortgage")
+    if v is None or v is False or v == "" or v == {}:
+        r["seller_mortgage"] = None
+        return None
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except Exception:
+            errs.append("%s: seller_mortgage는 객체여야 함(%r)" % (tag, v[:40])); return None
+    if not isinstance(v, dict):
+        errs.append("%s: seller_mortgage는 객체여야 함(%r)" % (tag, type(v).__name__)); return None
+    extra = [k for k in v if k not in MG_KEYS]
+    if extra:
+        errs.append("%s: seller_mortgage에 알 수 없는 칸 %s (허용: %s)" % (tag, ", ".join(extra), ", ".join(MG_KEYS))); return None
+    if hc == 0:
+        errs.append("%s: 매물 0건인데 seller_mortgage가 있음" % tag); return None
+    mp = v.get("price_manwon")
+    if mp is not None and not check_price(tag + " 근저당 매물", "price_manwon", mp, errs):
+        return None
+    if mp is not None and p is not None and mp < p:
+        warns.append("%s: 근저당 가능 매물 %s이 실거주 가능 최저가 %s보다 낮음 — 제외 대상(세안고 등)이 아닌지 확인" % (tag, eok(mp), eok(p)))
+    lim = v.get("loan_limit")
+    if lim is None or (isinstance(lim, str) and not lim.strip()):
+        lim = MG_NONE
+    if not isinstance(lim, str):
+        errs.append("%s: seller_mortgage.loan_limit은 문자열(없으면 '%s')" % (tag, MG_NONE)); return None
+    note = v.get("note")
+    if not isinstance(note, str) or not note.strip():
+        errs.append("%s: seller_mortgage.note(매물 설명 원문 근거)가 필요함" % tag); return None
+    r["seller_mortgage"] = {"price_manwon": mp, "loan_limit": lim.strip(), "note": note.strip()}
+    return r["seller_mortgage"]
+
 def check_fields(tag, r, errs, warns, prev, deal, accept, require_rule=False):
     apply_aliases(tag, r, errs)
     hc = r.get("header_count")
     if not isinstance(hc, int) or isinstance(hc, bool) or hc < 0:
         errs.append("%s: header_count가 0 이상 정수가 아님(%r)" % (tag, hc)); return
     p = r.get("lowest_ask_manwon"); p2 = r.get("second_price_manwon"); k = r.get("count_at_lowest")
+    check_mortgage(tag, r, p if isinstance(p, int) and not isinstance(p, bool) else None, hc, errs, warns)
     if require_rule:
         if "excluded_listings" not in r or r.get("excluded_listings") is None:
             errs.append("%s: 2026-12-05부터 excluded_listings 목록이 필요함(없으면 [])" % tag)
@@ -338,6 +381,12 @@ def fmt(v):
     return "" if v is None else str(v)
 
 def pack_value(col, v, post_rule):
+    if col == "seller_mortgage":
+        if v is None or v == "" or v is False:
+            return ""
+        if isinstance(v, str):
+            return v
+        return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
     if col == "excluded_listings":
         if v is None or v == "":
             return "[]" if post_rule else ""
@@ -379,7 +428,7 @@ def write_all(path, cols, rows, post_rule_dates=()):
         w.writerow(cols)
         for r in rows:
             post = r.get("date", "") >= RULE_FROM or r.get("date", "") in post_rule_dates
-            w.writerow([pack_value(c, r.get(c), post) if c in ("excluded_listings", "abnormal_low") else fmt(r.get(c)) for c in cols])
+            w.writerow([pack_value(c, r.get(c), post) if c in ("excluded_listings", "abnormal_low", "seller_mortgage") else fmt(r.get(c)) for c in cols])
     os.replace(tmp, path)
 
 def append_rows(path, cols, rows, post_rule=False):
@@ -392,7 +441,7 @@ def append_rows(path, cols, rows, post_rule=False):
     if not old.strip():
         w.writerow(cols)
     for r in rows:
-        w.writerow([pack_value(c, r.get(c), post_rule) if c in ("excluded_listings", "abnormal_low") else fmt(r.get(c)) for c in cols])
+        w.writerow([pack_value(c, r.get(c), post_rule) if c in ("excluded_listings", "abnormal_low", "seller_mortgage") else fmt(r.get(c)) for c in cols])
     if old and not old.endswith("\n"):
         old += "\n"
     tmp = path + ".tmp"

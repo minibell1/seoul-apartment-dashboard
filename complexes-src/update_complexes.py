@@ -268,6 +268,13 @@ def read_naver(known_ids, main_csv=None):
                         "note": (ab.get("note") or "").strip()}
         else:
             o["abn"] = None
+        # 근저당 설정 가능 매물(선택, 2026-12-14~): 실거주 최저 호가와 별도. 칸이 비면 키 자체를 만들지 않음.
+        raw_mg = (r.get("seller_mortgage") or "").strip()
+        if raw_mg and raw_mg not in ("null", "false", "{}"):
+            mg = _json(raw_mg, None)
+            if isinstance(mg, dict):
+                o["mg"] = {"p": mg.get("price_manwon") if isinstance(mg.get("price_manwon"), int) else None,
+                           "lim": (mg.get("loan_limit") or "금액 미기재(협의)").strip(), "note": (mg.get("note") or "").strip()}
         if with_note:
             o["note"] = (r.get("notes") or "").strip()
         return o
@@ -559,13 +566,13 @@ def render_html(data):
                         [a.get("note", "") + a.get("floor", "") for a in c["asking"]] +
                         [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "")
                          + "".join((e.get("reason") or "") + (e.get("dong") or "") + (e.get("type") or "") for e in (a.get("excl") or []))
-                         + ((a.get("abn") or {}).get("note") or "") for a in c.get("naver", [])] +
-                        [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") for x in c.get("naver_extra", {}).values()] +
+                         + ((a.get("abn") or {}).get("note") or "") + ((a.get("mg") or {}).get("note") or "") + ((a.get("mg") or {}).get("lim") or "") for a in c.get("naver", [])] +
+                        [x.get("label", "") + x.get("ty", "") + x.get("fl", "") + x.get("note", "") + ((x.get("mg") or {}).get("note") or "") + ((x.get("mg") or {}).get("lim") or "") for x in c.get("naver_extra", {}).values()] +
                         [(c.get("s59") or {}).get("label", "")] +
                         [(c.get("redev") or {}).get("type", "") + (c.get("redev") or {}).get("stage", "") + (c.get("redev") or {}).get("basis", "")] +
                         [a.get("dong", "") + a.get("ty", "") + a.get("fl", "") + a.get("note", "")
                          + "".join((e.get("reason") or "") + (e.get("dong") or "") + (e.get("type") or "") for e in (a.get("excl") or []))
-                         + ((a.get("abn") or {}).get("note") or "") for a in (c.get("s59") or {}).get("naver", [])]
+                         + ((a.get("abn") or {}).get("note") or "") + ((a.get("mg") or {}).get("note") or "") + ((a.get("mg") or {}).get("lim") or "") for a in (c.get("s59") or {}).get("naver", [])]
                         for c in data["complexes"]], ensure_ascii=False)
     font = embed_font(tpl + names)
     return tpl.replace("/*__FONT__*/", font).replace("__DATA__", blob)
