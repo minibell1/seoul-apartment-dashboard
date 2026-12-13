@@ -183,6 +183,46 @@
    "last": "2026-11-07"
   }
  },
+ "bp_maple": {
+  "name": "메이플 자이",
+  "matched": 20,
+  "valid": 18,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "메이플자이": 20
+  },
+  "area_hist_all_bands": {
+   "메이플자이|100": 2,
+   "메이플자이|124": 2,
+   "메이플자이|125": 2,
+   "메이플자이|135": 3,
+   "메이플자이|49": 1,
+   "메이플자이|59": 9,
+   "메이플자이|60": 4,
+   "메이플자이|80": 2,
+   "메이플자이|84": 7,
+   "메이플자이|85": 13,
+   "메이플자이|99": 1
+  },
+  "umd_top_names": {},
+  "s59": {
+   "sizes": [
+    [
+     59.17,
+     9
+    ],
+    [
+     59.54,
+     4
+    ]
+   ],
+   "valid": 13,
+   "cancelled": 0,
+   "dup_removed": 0,
+   "last": "2026-10-17"
+  }
+ },
  "dc_eunma": {
   "name": "은마",
   "matched": 213,
@@ -662,6 +702,46 @@
    "last": "2026-11-02"
   }
  },
+ "js_asia": {
+  "name": "아시아선수촌",
+  "matched": 47,
+  "valid": 43,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "아시아선수촌아파트": 47
+  },
+  "area_hist_all_bands": {
+   "아시아선수촌아파트|123": 3,
+   "아시아선수촌아파트|134": 19,
+   "아시아선수촌아파트|140": 2,
+   "아시아선수촌아파트|151": 50,
+   "아시아선수촌아파트|178": 29,
+   "아시아선수촌아파트|99": 47
+  },
+  "umd_top_names": {},
+  "s59": null
+ },
+ "js_jangmi1": {
+  "name": "잠실장미1차",
+  "matched": 92,
+  "valid": 87,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "장미1": 92
+  },
+  "area_hist_all_bands": {
+   "장미1|120": 44,
+   "장미1|155": 25,
+   "장미1|182": 9,
+   "장미1|71": 83,
+   "장미1|82": 92,
+   "장미1|99": 36
+  },
+  "umd_top_names": {},
+  "s59": null
+ },
  "ys_hangang": {
   "name": "한강맨션",
   "matched": 44,
@@ -986,6 +1066,38 @@
    "dup_removed": 0,
    "last": "2026-03-26"
   }
+ },
+ "yd_daegyo": {
+  "name": "여의도 대교",
+  "matched": 65,
+  "valid": 63,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "대교": 65
+  },
+  "area_hist_all_bands": {
+   "대교|134": 19,
+   "대교|152": 10,
+   "대교|96": 65
+  },
+  "umd_top_names": {},
+  "s59": null
+ },
+ "yd_samik": {
+  "name": "여의도 삼익",
+  "matched": 47,
+  "valid": 47,
+  "dup_removed": 0,
+  "dup_examples": [],
+  "names_matched": {
+   "삼익": 47
+  },
+  "area_hist_all_bands": {
+   "삼익|123": 47
+  },
+  "umd_top_names": {},
+  "s59": null
  },
  "md_5": {
   "name": "목동신시가지 5단지",

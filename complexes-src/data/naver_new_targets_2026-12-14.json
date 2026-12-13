@@ -1,0 +1,59 @@
+[
+ {
+  "complex_id": "bp_maple",
+  "naver_id": "168097",
+  "naver_name": "메이플자이",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjADYAHAAYAnAHYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq%2BuoeNYAKg0JWAnmiwawAQT6mDR7MvtYkAHYA5g5OAHIArijaWHQufHwAtHwATMliiSkimUkpKZ7m3lgAykiFwaFYesoASlwAwgCieK7F9WBSUgC6QA",
+  "types": [
+   "110.56A1㎡ (전용84.25A1)",
+   "110.56A2㎡ (전용84.25A2)",
+   "111.82B1㎡ (전용84.84B1)",
+   "111.82B2㎡ (전용84.84B2)",
+   "111.82B3㎡ (전용84.84B3)",
+   "111.82B4㎡ (전용84.84B4)"
+  ],
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjADYAHAAYAnAHYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq%2BuoeNYAKg0JWAnmiwawAQT6mDR7MvtYkAHYA5g5OAHIArijaWHQuEgC0Qp7m3lgAykipwaFYesoASlwAwgCieK7pxWBSUgC6QA",
+  "types_59": [
+   "83.78A㎡ (전용59.16A)",
+   "85.01B㎡ (전용59.53B)"
+  ]
+ },
+ {
+  "complex_id": "js_jangmi1",
+  "naver_id": "389",
+  "naver_name": "장미1차",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAzAA4AnAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0dgBMLoZuWADKSHF%2BAVgasgBKXADCAKJ49gk5YCIiALpAA",
+  "types": [
+   "108.43㎡ (전용82.45)"
+  ]
+ },
+ {
+  "complex_id": "yd_daegyo",
+  "naver_id": "741",
+  "naver_name": "대교",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ABYAjAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCQ-Vp3ZZlrEgB2Acys2AOQBXFFUsOjsnahdjAGUkQwhffywNWQAlLgBhAFE8e1issBERAF0gA",
+  "types": [
+   "100.19㎡ (전용95.5)"
+  ]
+ },
+ {
+  "complex_id": "js_asia",
+  "naver_id": "635",
+  "naver_name": "아시아선수촌",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAGYArAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0ds7UrsYAykiGEH4BWBqyAEpcAMIAonj2cdlgIiIAukA",
+  "types": [
+   "124.77A㎡ (전용99.38A)"
+  ]
+ },
+ {
+  "complex_id": "yd_samik",
+  "naver_id": "746",
+  "naver_name": "삼익",
+  "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ABYAbAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2AMpJDEAHYBzKxsNWQAlLgBhAFE8e3dwsBERAF0gA",
+  "types": [
+   "130.58A㎡ (전용122.78A)",
+   "130.71B㎡ (전용122.91B)",
+   "132.39C㎡ (전용123.27C)"
+  ]
+ }
+]
