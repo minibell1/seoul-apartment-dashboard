@@ -6,7 +6,7 @@ T = json.load(open(os.path.join(ROOT, "naver_targets.json"), encoding="utf-8"));
 ok = []
 def check(n, c, extra=""): ok.append((n, bool(c))); print(("PASS " if c else "FAIL ") + n + (" " + str(extra) if extra else ""))
 NEW = ["js_parkrio", "bd_sb_hanyang", "bd_sb_hanshin", "bd_sb_woosung", "bd_sb_hyundai", "ys_centerforet", "ys_epyeon", "gc_sur", "md_14"]
-check("대표단지 49곳 · 12-10 추가 9곳 모두 있음", len(C) == 49 and all(i in C for i in NEW))
+check("대표단지 54곳 · 12-10 추가 9곳 모두 있음", len(C) == 54 and all(i in C for i in NEW))
 check("12-10 추가 9곳: 84 타깃이 pending 아님 · fin.land URL(tradeTypes=A1) · types 있음 · required_from 2026-12-10",
       all(not TT[i].get("naver_pending") and TT[i]["filtered_url"].startswith("https://fin.land.naver.com/map?") and "tradeTypes=A1" in TT[i]["filtered_url"] and TT[i]["types"] and TT[i].get("required_from") == "2026-12-10" for i in NEW))
 check("59 타깃: 12-10 추가 9곳 모두 59 URL 있음(pending_59 없음, 시범우성·시범현대 포함) · fin.land · tradeTypes=A1",
@@ -33,4 +33,17 @@ check("data_note: 시범 번지 미표시 4곳 · 삼성한신 합침 · 센터�
       and any(r["complex_id"] == "bd_sb_hanshin" and "1821" in r["detail"] for r in dn) and any(r["complex_id"] == "ys_centerforet" and "효창동" in r["detail"] for r in dn)
       and any(r["complex_id"] == "bd_sb_hanyang" and r["size"] == "59" and "둘째" in r["detail"] for r in dn) and any(r["complex_id"] == "bd_sb_hanshin" and r["size"] == "59" and "둘째" in r["detail"] for r in dn))
 check("notes_log에 역슬래시 따옴표 같은 이스케이프 찌꺼기 없음", all('\\"' not in r["detail"] for r in rows))
+
+# ---- 2026-12-14 새 5곳(메이플 자이·아시아선수촌·잠실장미1차·여의도 대교·여의도 삼익) ----
+N5 = {"bp_maple": ("168097", "반포"), "js_asia": ("635", "잠실"), "js_jangmi1": ("389", "잠실"), "yd_daegyo": ("741", "여의도"), "yd_samik": ("746", "여의도")}
+check("12-14 새 5곳: 설정·대상·네이버 id·권역·필터 URL(tradeTypes=A1, layer=)·PRICE_ASC 토큰 있음 · pending 아님 · required_from 2026-12-14",
+      all(i in C and i in TT and TT[i]["naver_id"] == nid and C[i]["region"] == reg and not TT[i].get("naver_pending") and TT[i]["url_verified"] is True
+          and TT[i]["filtered_url"].startswith("https://fin.land.naver.com/map?") and "tradeTypes=A1" in TT[i]["filtered_url"] and "layer=" in TT[i]["filtered_url"]
+          and TT[i].get("required_from") == "2026-12-14" for i, (nid, reg) in N5.items()))
+check("12-14 새 5곳: 평형(메이플 84·59, 나머지 84 대체)과 59 대상은 메이플만", C["bp_maple"]["area"] == [84, 85.99] and TT["bp_maple"]["has59"] is True and TT["bp_maple"]["filtered_url_59"] and not TT["bp_maple"].get("naver_pending_59")
+      and TT["js_jangmi1"]["molit_area_m2"] == [82, 82.99] and TT["yd_daegyo"]["molit_area_m2"] == [95, 95.99] and TT["js_asia"]["molit_area_m2"] == [99, 99.99] and TT["yd_samik"]["molit_area_m2"] == [122, 123.99]
+      and not any(TT[i].get("has59") for i in ("js_asia", "js_jangmi1", "yd_daegyo", "yd_samik")))
+check("12-14 새 5곳: 실거래(박스 보관 raw_molit)가 들어 있고 호가는 아직 읽기 전 → nv_state unread(수집 예정), 12-13 호가 기준일 유지",
+      all(C[i]["stats"]["n"] > 0 and C[i]["nv_state"] == "unread" and not C[i]["naver"] for i in N5) and C["bp_maple"]["s59"]["nv_state"] == "unread" and D["meta"]["naver_last_date"] == "2026-12-13")
+check("12-14 새 5곳: 재건축 배지 4곳(메이플 자이는 신축이라 없음)", all(C[i].get("redev") and C[i]["redev"]["type"] == "재건축" for i in ("js_asia", "js_jangmi1", "yd_daegyo", "yd_samik")) and not C["bp_maple"].get("redev"))
 print("RESULT", sum(1 for _, c in ok if c), "/", len(ok)); sys.exit(0 if all(c for _, c in ok) else 1)
