@@ -1,4 +1,132 @@
-[... earlier output omitted: 124 lines, 4727 characters dropped from the start ...]
+{
+ "date": "2026-12-13",
+ "reads": [
+  {
+   "complex_id": "apgu_hd101314",
+   "header_count": 62,
+   "lowest_ask_manwon": 420000,
+   "lowest_dong": "206동",
+   "lowest_type": "99㎡ (전용84.98)",
+   "lowest_floor": "저/15층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 429000,
+   "second_dong": "206동",
+   "second_type": "99㎡ (전용84.98)",
+   "second_floor": "저/15층",
+   "excluded_listings": [
+    {
+     "price_manwon": 490000,
+     "dong": "206동",
+     "type": "99㎡ (전용84.98)",
+     "floor": "1/15층",
+     "reason": "무주택자 갭투 (설명)"
+    },
+    {
+     "price_manwon": 500000,
+     "dong": "204동",
+     "type": "99㎡ (전용84.98)",
+     "floor": "10/13층",
+     "reason": "무주택자 갭투자 가능 (설명)"
+    },
+    {
+     "price_manwon": 510000,
+     "dong": "205동",
+     "type": "96B㎡ (전용84.94B)",
+     "floor": "10/15층",
+     "reason": "전세끼고 갭투자 가능 (설명)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "URL opened directly with list, 매매 only, types 96B/99A/99/119.5A chip, 낮은가격순. Lowest 42억 single card (확인매물 12.12); next 42억9,000 (2.1% higher). 조합원 승계 cards kept (not a condition). Group cards not expanded (low end only).",
+   "extras": {},
+   "read_at": "2026-12-13 10:12 KST"
+  },
+  {
+   "complex_id": "apgu_sinhd",
+   "header_count": 200,
+   "lowest_ask_manwon": 470000,
+   "lowest_dong": "101동",
+   "lowest_type": "116E㎡ (전용108.88E)",
+   "lowest_floor": "11/12층",
+   "count_at_lowest": 4,
+   "second_price_manwon": 475000,
+   "second_dong": "102동",
+   "second_type": "116F㎡ (전용109.24F)",
+   "second_floor": "3/12층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL opened directly with list; 매매 only, 11 types ticked, 낮은가격순; all 200 cards scrolled, price order monotonic (no second 등록 run). 4 cards with low end 47억: 101동 116E 11/12층 group(2곳, 47~53억), 122동 114A 3/13층 group(2곳), 122동 114A 중/13층 single, 101동 116E 고/12층 group(2곳, 47~47.5억); groups not expanded. Next 47억5,000 (102동 116F 3/12층 group, many). 조합원 승계 정상입주 tags kept (not a condition).",
+   "extras": {},
+   "read_at": "2026-12-13 10:14 KST"
+  },
+  {
+   "complex_id": "bp_onebailey",
+   "header_count": 394,
+   "lowest_ask_manwon": 479500,
+   "lowest_dong": "112동",
+   "lowest_type": "112K㎡ (전용84.95K)",
+   "lowest_floor": "중/33층",
+   "count_at_lowest": 1,
+   "second_price_manwon": 480000,
+   "second_dong": "104동",
+   "second_type": "113N㎡ (전용84.98N)",
+   "second_floor": "중/35층",
+   "excluded_listings": [
+    {
+     "price_manwon": 490000,
+     "dong": "115동",
+     "type": "112K㎡ (전용84.95K)",
+     "floor": "저/34층",
+     "reason": "세안고 (설명: 트인뷰 세안고 풀옵션)"
+    }
+   ],
+   "abnormal_low": false,
+   "notes": "URL opened directly with list; 매매 only, 22 types chip, 낮은가격순; scrolled all 394 cards. 확인매물 run monotonic to ~60억 then 등록 run restarts at 50억 (card 378+), all >= 50억 so not relevant. Lowest 47억9,500 (112동 중/33층) description says '근저당가능한 매매도있음, 세안고가능한 매매도있음' -> 조건 불명확, kept (gap to next only 0.1%). Next 48억 is first of several (104동 113N 중/35층 group 3곳; 119동, 106동 singles). Other 49억 세안고 card excluded (above second).",
+   "extras": {},
+   "read_at": "2026-12-13 10:15 KST",
+   "seller_mortgage": {
+    "price_manwon": null,
+    "loan_limit": "금액 미기재(협의)",
+    "note": "최저 카드(112동 중/33층 47억9,500) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
+   }
+  },
+  {
+   "complex_id": "bp_acro",
+   "header_count": 197,
+   "lowest_ask_manwon": 450000,
+   "lowest_dong": "112동",
+   "lowest_type": "112A㎡ (전용84.97A)",
+   "lowest_floor": "저/19층",
+   "count_at_lowest": 12,
+   "second_price_manwon": 455000,
+   "second_dong": "110동",
+   "second_type": "112B㎡ (전용84.95B)",
+   "second_floor": "저/31층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL opened directly with list; 매매 only, 7 types, 낮은가격순; all cards scrolled (198 parsed vs header 197), 확인매물 run then 등록 run restarts (~46억) - not lower. 12 cards with low end 45억 (first = 112동 112A 저/19층 group 2곳 45억~45억1,000; groups counted once, not expanded). Next distinct 45억5,000 (110동 112B 저/31층 group 2곳; then 102동 110E 45억8,000). No exclusion-condition text seen among cards <=46억 (입주협의/근저당 only).",
+   "extras": {},
+   "read_at": "2026-12-13 10:18 KST"
+  },
+  {
+   "complex_id": "bp_sbp2",
+   "header_count": 116,
+   "lowest_ask_manwon": 440000,
+   "lowest_dong": "101동",
+   "lowest_type": "115㎡ (전용107.31)",
+   "lowest_floor": "고/12층",
+   "count_at_lowest": 5,
+   "second_price_manwon": 445000,
+   "second_dong": "101동",
+   "second_type": "115㎡ (전용107.31)",
+   "second_floor": "저/12층",
+   "excluded_listings": [],
+   "abnormal_low": false,
+   "notes": "URL opened directly with list; 매매 only, 낮은가격순; all 116 cards scrolled; 등록 run restarts after card 114 (not lower). 5 cards at 44억: 101동 고/12층 group 2곳 (first), 101동 중/12층, 103동 중/12층 (desc '근저당가능한 매매도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 102동 저/12층 group 2곳, 101동 저/12층. Next 44억5,000 (101동 저/12층 group 4곳).",
+   "extras": {
+    "extra_92": {
+     "header_count": 42,
+     "lowest_ask_manwon": 440000,
      "lowest_dong": "109동",
      "lowest_type": "99㎡ (전용92.2)",
      "lowest_floor": "중/12층",
@@ -9,10 +137,20 @@
      "second_floor": "중/12층",
      "excluded_listings": [],
      "abnormal_low": false,
-     "notes": "Extra url opened directly; 매매 only 낮은가격순, 42 cards all scrolled, monotonic. 3 cards at 44억: 109동 중/12층 group 2곳 (44억~45억, first), 104동 고/12층 single (desc '근저당가능한 매매44.2억도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 104동 중/12층 group 2곳 (44억~44억5,000). Next 44억2,000 (109동 중/12층)."
+     "notes": "Extra url opened directly; 매매 only 낮은가격순, 42 cards all scrolled, monotonic. 3 cards at 44억: 109동 중/12층 group 2곳 (44억~45억, first), 104동 고/12층 single (desc '근저당가능한 매매44.2억도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 104동 중/12층 group 2곳 (44억~44억5,000). Next 44억2,000 (109동 중/12층).",
+     "seller_mortgage": {
+      "price_manwon": 442000,
+      "loan_limit": "금액 미기재(협의)",
+      "note": "104동 고/12층 카드 설명: '근저당가능한 매매44.2억도있음, 세안고가능한 매매도있음' — 근저당 가능 매매 44.2억, 한도는 적혀 있지 않음"
+     }
     }
    },
-   "read_at": "2026-12-13 10:19 KST"
+   "read_at": "2026-12-13 10:19 KST",
+   "seller_mortgage": {
+    "price_manwon": null,
+    "loan_limit": "금액 미기재(협의)",
+    "note": "44억 카드(103동 중/12층) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
+   }
   },
   {
    "complex_id": "bp_banpoxi",
@@ -38,7 +176,12 @@
    "abnormal_low": false,
    "notes": "URL opened directly with list; 매매 only, 낮은가격순; all 268 cards scrolled, monotonic. 40억7,000 cards: 140동 116D 고/28층 group 3곳 (first), 143동 116C 저/26층, 138동 116C 중/28층 (desc '근저당가능한 매매도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 140동 116D 고/28층, 140동 116D 중/28층 = 5 eligible; 136동 116A 고/28층 excluded (세안고매매). Next 40억8,000: 143동 116C 고/26층 (also 123동 116A 중/29층, 141동 116A 중/28층).",
    "extras": {},
-   "read_at": "2026-12-13 10:19 KST"
+   "read_at": "2026-12-13 10:19 KST",
+   "seller_mortgage": {
+    "price_manwon": null,
+    "loan_limit": "금액 미기재(협의)",
+    "note": "40억7,000 카드(138동 116C 중/28층) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
+   }
   },
   {
    "complex_id": "dc_eunma",
@@ -740,7 +883,12 @@
    "abnormal_low": false,
    "notes": "URL 그대로 열림(매매/107㎡/낮은가격순). 최저 21억: 123동 그룹카드(1/10층 남동향, 21~22.4억, 14곳) 및 122동 그룹카드(1/10층 남서향, 21~22.2억, 5곳) = 2카드. 다음 21억8,000 = 128동 3/15층 그룹카드(21.8~21.9억). 21억 멤버들은 정상입주/입주가능 문구, 제외 사유 없음(근저당가능·재건축투자추천은 조건 아님). 세안고/전세안고 멤버는 21억9,000(서울공인)·22억2,000(대한) 등 상위가격에만 있음",
    "extras": {},
-   "read_at": "2026-12-13 11:25 KST"
+   "read_at": "2026-12-13 11:25 KST",
+   "seller_mortgage": {
+    "price_manwon": null,
+    "loan_limit": "금액 미기재(협의)",
+    "note": "최저가(21억) 그룹 카드 멤버 문구에 '근저당가능' 표기 — 어느 매물인지·가격·한도는 적혀 있지 않음"
+   }
   },
   {
    "complex_id": "bd_sb_woosung",
