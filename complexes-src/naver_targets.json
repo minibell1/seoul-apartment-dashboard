@@ -1705,9 +1705,128 @@
    "setup_note_59": "2026-12-10 추가. 국토부 59㎡대 전용 59.973㎡.",
    "required_from": "2026-12-10",
    "required_from_59": "2026-12-10"
+  },
+  {
+   "complex_id": "js_asia",
+   "name": "아시아선수촌",
+   "naver_id": "635",
+   "naver_name": "아시아선수촌",
+   "types": [
+    "124.77A㎡ (전용99.38A)"
+   ],
+   "molit_area_m2": [
+    99,
+    99.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-14 추가(사용자 요청 2026-12-11, 평형 확정 2026-12-13). 네이버 '아시아선수촌'(complexId 635, 잠실동 86, 1,356세대, 1986.6). 전용 84·59 타입 없음 → 사용자가 전용 99.38㎡(124.77A㎡, 318세대)를 84 대신 쓰기로 확정. 필터 URL(매매 A1·타입 번호 1·PRICE_ASC)은 2026-12-14 브라우저로 만들고 새 탭에서 다시 열어 확인(매물 15, 첫 카드 9동 40억, 정렬 낮은가격순). 첫 읽기는 2026-12-14 일일 수집.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAGYArAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0ds7UrsYAykiGEH4BWBqyAEpcAMIAonj2cdlgIiIAukA",
+   "url_verified": true,
+   "has59": false,
+   "required_from": "2026-12-14"
+  },
+  {
+   "complex_id": "js_jangmi1",
+   "name": "잠실장미1차",
+   "naver_id": "389",
+   "naver_name": "장미1차",
+   "types": [
+    "108.43㎡ (전용82.45)"
+   ],
+   "molit_area_m2": [
+    82,
+    82.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-14 추가(사용자 요청 2026-12-11, 평형 확정 2026-12-13). 네이버 '장미1차'(complexId 389, 신천동 7, 2,100세대, 1979.1). 전용 84·59 타입 없음 → 사용자가 전용 82.45㎡(108.43㎡, 672세대)를 84 대신 쓰기로 확정. 필터 URL(매매 A1·타입 번호 2·PRICE_ASC)은 2026-12-14 브라우저로 만들고 새 탭에서 다시 열어 확인(매물 49, 첫 카드 4동 28억 9,000, 정렬 낮은가격순). 첫 읽기는 2026-12-14 일일 수집.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAzAA4AnAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0dgBMLoZuWADKSHF%2BAVgasgBKXADCAKJ49gk5YCIiALpAA",
+   "url_verified": true,
+   "has59": false,
+   "required_from": "2026-12-14"
+  },
+  {
+   "complex_id": "yd_daegyo",
+   "name": "여의도 대교",
+   "naver_id": "741",
+   "naver_name": "대교",
+   "types": [
+    "100.19㎡ (전용95.5)"
+   ],
+   "molit_area_m2": [
+    95,
+    95.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-14 추가(사용자 요청 2026-12-11, 평형 확정 2026-12-13). 네이버 '대교'(complexId 741, 여의도동 41, 576세대, 1975.9). 전용 84·59 타입 없음 → 사용자가 전용 95.5㎡(100.19㎡, 360세대)를 84 대신 쓰기로 확정. 필터 URL(매매 A1·타입 번호 1·PRICE_ASC)은 2026-12-14 브라우저로 만들고 새 탭에서 다시 열어 확인(매물 14, 첫 카드 3동 30억 5,000, 정렬 낮은가격순). 이주 중 단지라 '조합원지위승계', '분양신청', '거주불필요' 등 조건 문구가 있으면 실거주 규칙대로 확인. 첫 읽기는 2026-12-14 일일 수집.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ABYAjAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCQ-Vp3ZZlrEgB2Acys2AOQBXFFUsOjsnahdjAGUkQwhffywNWQAlLgBhAFE8e1issBERAF0gA",
+   "url_verified": true,
+   "has59": false,
+   "required_from": "2026-12-14"
+  },
+  {
+   "complex_id": "yd_samik",
+   "name": "여의도 삼익",
+   "naver_id": "746",
+   "naver_name": "삼익",
+   "types": [
+    "130.58A㎡ (전용122.78A)",
+    "130.71B㎡ (전용122.91B)",
+    "132.39C㎡ (전용123.27C)"
+   ],
+   "molit_area_m2": [
+    122,
+    123.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-14 추가(사용자 요청 2026-12-11, 평형 확정 2026-12-13). 네이버 '삼익'(complexId 746, 여의도동 51, 360세대, 1974.10). 전용 84·59 타입 없음 → 사용자가 전용 122~123㎡(122.78A·122.91B·123.27C 세 타입 전부)를 84 대신 쓰기로 확정. 세 타입이 이 단지 전체 타입이라 layer 토큰에 타입 번호가 없음(전체면적과 같음). PRICE_ASC는 있음. 새 탭에서 다시 열어 확인(매물 33, 첫 카드 C동 26억, 정렬 낮은가격순). 첫 읽기는 2026-12-14 일일 수집.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsA7ABYAbAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2AMpJDEAHYBzKxsNWQAlLgBhAFE8e3dwsBERAF0gA",
+   "url_verified": true,
+   "has59": false,
+   "required_from": "2026-12-14"
+  },
+  {
+   "complex_id": "bp_maple",
+   "name": "메이플 자이",
+   "naver_id": "168097",
+   "naver_name": "메이플자이",
+   "types": [
+    "110.56A1㎡ (전용84.25A1)",
+    "110.56A2㎡ (전용84.25A2)",
+    "111.82B1㎡ (전용84.84B1)",
+    "111.82B2㎡ (전용84.84B2)",
+    "111.82B3㎡ (전용84.84B3)",
+    "111.82B4㎡ (전용84.84B4)"
+   ],
+   "molit_area_m2": [
+    84,
+    85.99
+   ],
+   "extra_reads": [],
+   "setup_note": "2026-12-14 추가(사용자 요청 2026-12-11, 평형 확정 2026-12-13). 네이버 '메이플자이'(complexId 168097, 잠원동 167, 3,307세대, 2025.6). 84는 전용 84.25A1·A2(110.56㎡)와 84.84B1~B4(111.82㎡) 6타입(타입 번호 11-12-19-20-21-22). 바로 아래 80.21·80.55㎡(108~109㎡) 타입은 제외. 필터 URL(매매 A1·PRICE_ASC)은 2026-12-14 브라우저로 만들고 새 탭에서 다시 열어 확인(매물 169, 첫 카드 114동 44억 '세안고' 문구 → 실거주 규칙상 제외 대상). 첫 읽기는 2026-12-14 일일 수집.",
+   "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjADYAHAAYAnAHYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq%2BuoeNYAKg0JWAnmiwawAQT6mDR7MvtYkAHYA5g5OAHIArijaWHQufHwAtHwATMliiSkimUkpKZ7m3lgAykiFwaFYesoASlwAwgCieK7F9WBSUgC6QA",
+   "url_verified": true,
+   "has59": true,
+   "required_from": "2026-12-14",
+   "molit_area_m2_59": [
+    55,
+    62
+   ],
+   "sizes_59": [
+    59.1662,
+    59.5368
+   ],
+   "types_59": [
+    "83.78A㎡ (전용59.16A)",
+    "85.01B㎡ (전용59.53B)"
+   ],
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjADYAHAAYAnAHYAvtSZZ6CABYAFeoxaxwpAEZww9IhATYq%2BuoeNYAKg0JWAnmiwawAQT6mDR7MvtYkAHYA5g5OAHIArijaWHQuEgC0Qp7m3lgAykipwaFYesoASlwAwgCieK7pxWBSUgC6QA",
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "setup_note_59": "2026-12-14 추가. 국토부 59㎡대 전용 59.1662·59.5368㎡. 네이버 타입 83.78A㎡(전용59.16A, 491세대)·85.01B㎡(전용59.53B, 292세대), 타입 번호 7-8. 필터 URL(매매 A1·PRICE_ASC)을 새 탭에서 다시 열어 확인(매물 134, 첫 카드 213동 35억 7,800 — 카드 문구에 '세안고가능한 매매도 있음'). 첫 읽기는 2026-12-14 일일 수집.",
+   "required_from_59": "2026-12-14"
   }
  ],
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "recipe_59": [
   "59㎡ 보기(2026-12-05~, 호가는 매일): 84㎡ 일일 읽기(recipe 1~13)와 같은 규칙(실거주 제외·이상 저가·묶음 1건·만원 정수)을 그대로 쓰되 평형만 59㎡대다. 84 일일 읽기와 섞지 않는다. 실거래는 매주.",
   "59-1. has59=true인 단지만 읽는다. filtered_url_59를 그대로 연다(매매 A1 · 전용 59㎡대 평형 체크 · 낮은 가격순 PRICE_ASC). 필터를 손으로 바꾸지 않는다.",
