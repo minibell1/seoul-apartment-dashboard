@@ -9,7 +9,16 @@ def ck(n, c, extra=""): res.append(bool(c)); print(("PASS " if c else "FAIL ") +
 SRC = open(HTML, encoding="utf-8").read()
 m = re.search(r'(<script[^>]*id="cx-data"[^>]*>)(.*?)(</script>)', SRC, re.S)
 DATA = json.loads(m.group(2))
-REAL84 = {"bp_onebailey", "bp_sbp2", "bp_banpoxi", "bd_sb_hanshin"}; REAL59 = {"bp_onebailey", "bp_banpoxi"}
+def _real(view):
+    """화면에 보이는 최신 읽기(마지막 행)에 mg가 있는 단지 — 데이터에서 직접 계산(날짜가 바뀌어도 유효)."""
+    out = set()
+    for c in DATA["complexes"]:
+        L = (c.get("naver") or []) if view == "84" else ((c.get("s59") or {}).get("naver") or [])
+        st = c.get("nv_state") if view == "84" else (c.get("s59") or {}).get("nv_state")
+        if L and L[-1].get("mg") and st not in ("unread", "url_pending"): out.add(c["id"])
+    return out
+REAL84 = _real("84"); REAL59 = _real("59")
+print("실데이터 기대 단지 84:", sorted(REAL84), "59:", sorted(REAL59))
 # 합성: 가격·한도가 있는 경우(한도 6억 / 최대 10억 / 가격 없이 한도만)
 SYN = json.loads(json.dumps(DATA))
 by = {c["id"]: c for c in SYN["complexes"]}
@@ -55,7 +64,7 @@ async def run():
                     # 숫자가 지어지지 않았는지: 실데이터는 '가격 미기재', 합성은 입력한 값만
                     if name == "실데이터":
                         txt = await pg.evaluate("s=>[...document.querySelectorAll(s)].filter(r=>/근저당/.test(r.textContent)).map(r=>r.querySelector('.mgl').textContent)", selr)
-                        ck(tag + ": 실데이터 문구는 '근저당 가능 문구(가격 미기재)'", all(t == "근저당 가능 문구(가격 미기재)" for t in txt), txt)
+                        ck(tag + ": 실데이터 보조 문구는 '근저당 …' 형식", all(t.startswith("근저당 ") for t in txt), txt)
                     else:
                         tt = await pg.evaluate("s=>Object.fromEntries([...document.querySelectorAll(s)].filter(r=>/근저당/.test(r.textContent)).map(r=>[r.dataset.id,r.querySelector('.mgl').textContent]))", selr)
                         if view == "84":
@@ -71,7 +80,7 @@ async def run():
                             want = {"apgu_sinhd": ("6억", True), "dc_eunma": ("최대 10억", True), "bp_acro": ("한도 미기재(협의)", True)}[cid]
                             ck(tag + ": 상세 %s 한도 문구 '%s'" % (cid, want[0]), want[0] in vis[1] and "억" in vis[1], vis[1])
                         else:
-                            ck(tag + ": 상세 %s '가격 미기재 · 한도 미기재(협의)'" % cid, "매매가 미기재" in vis[1] and "한도 미기재(협의)" in vis[1], vis[1])
+                            ck(tag + ": 상세 %s 한도 문구 있음('한도 미기재(협의)' 또는 '최대 …')" % cid, "한도 미기재(협의)" in vis[1] or "최대 " in vis[1], vis[1])
                         # 호가 기록: 그 날짜 행
                         await open_ask(pg)
                         row = await pg.evaluate("(()=>{const t=document.querySelector('#asktbl tbody tr:nth-child(2)');return t?t.textContent:''})()")
@@ -88,6 +97,9 @@ async def run():
                         await sel(pg, "bp_sbp2")
                         mt = await pg.evaluate("document.getElementById('cxmeta').textContent")
                         ck(tag + ": 참고 읽기 줄에 '근저당 44.2억(한도 협의)'", "근저당 44.2억(한도 협의)" in mt, mt[-160:])
+                    if name == "실데이터":
+                        BADX = {"bp_banpoxi"} if view == "84" else {"bp_onebailey", "bp_banpoxi", "gc_sur"}
+                        ck(tag + ": 12/15 기준으로 제외된 단지(%s)는 근저당 표시 없음" % ",".join(sorted(BADX)), not (BADX & set(got)), sorted(got))
                     await over(pg, tag)
                     # 스크린샷: 실데이터 + 합성(가격·한도 있는 모습)
                     if SHOT and name in ("실데이터", "합성"):

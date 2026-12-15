@@ -209,6 +209,21 @@ def check_abnormal(tag, r, p, p2, errs, warns):
     r["abnormal_low"] = v
     return v
 
+MG_REJECT = (  # 집주인 대출 형태가 아닌 문구(공백 제거 후 검사)
+    ("세안고", r"세안고|세끼고|세입자승계"),
+    ("전세", r"전세"),
+    ("월세/임대 안고", r"(월세|임대)(안고|끼고|승계)|임대차승계|임차인"),
+    ("근저당/대출 승계", r"(근저당|대출)(을|를)?(승계|안고)"),
+)
+
+def mortgage_reject_reason(note):
+    """note에 세안고·전세·월세/임대 안고·임대차 승계·근저당/대출 승계 문구가 있으면 그 이름, 없으면 None."""
+    t = re.sub(r"\s+", "", note or "")
+    for name, pat in MG_REJECT:
+        if re.search(pat, t):
+            return name
+    return None
+
 def check_mortgage(tag, r, p, hc, errs, warns):
     """seller_mortgage(선택): 근저당 설정 가능 매물 정보. 없음(생략·null·false·"")이면 아무것도 하지 않는다.
     객체면 price_manwon(만원 정수 또는 null), loan_limit(문자열, 비면 '금액 미기재(협의)'), note(원문 근거, 필수)를 검사하고 정리해 r에 되돌려 둔다."""
@@ -243,6 +258,13 @@ def check_mortgage(tag, r, p, hc, errs, warns):
     note = v.get("note")
     if not isinstance(note, str) or not note.strip():
         errs.append("%s: seller_mortgage.note(매물 설명 원문 근거)가 필요함" % tag); return None
+    # 2026-12-15 기준(종민님: "전세 안고는 안돼. 집주인대출 형태여야만 해"): 원문 근거(note)에 세안고·전세·월세/임대 안고·임대차 승계·근저당/대출 승계 문구가 있으면
+    # 집주인 대출 형태로 볼 수 없으므로 그 레코드만 버리고(행은 그대로) 경고한다.
+    why = mortgage_reject_reason(note) if isinstance(note, str) else None
+    if why:
+        warns.append("%s: seller_mortgage 버림 — 원문 근거에 '%s' 문구(전세안고·승계 등은 집주인 대출 형태가 아님). 행은 그대로 두고 근저당 칸만 비움" % (tag, why))
+        r["seller_mortgage"] = None
+        return None
     r["seller_mortgage"] = {"price_manwon": mp, "loan_limit": lim.strip(), "note": note.strip()}
     return r["seller_mortgage"]
 
