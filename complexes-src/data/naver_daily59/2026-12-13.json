@@ -25,12 +25,7 @@
    "abnormal_low": false,
    "notes": "URL FIX: given url (tradeTypes=A1-B1, layer w/o isVilla) opened 매매+전세 unsorted list (1878); re-set to 매매 only/59 types/낮은가격순 via same filter payload as the 84 URLs (isVilla:false, tradeTypes=A1). All 189 cards scrolled; 확인매물 run monotonic, 등록 run restarts at 41억 (card 182+) - not lower. Lowest 39억9,900 description '근저당가능한 매매도있음,세안고가능한 매매도있음' -> 조건 불명확, kept (gap to next 0.03%). Second 40억: many cards (110동 80B 저/20층 group 2곳 first; 116동, 106동, 110동 고/20층 etc.).",
    "extras": {},
-   "read_at": "2026-12-13 10:17 KST",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "최저 카드(117동 중/33층 39억9,900) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
-   }
+   "read_at": "2026-12-13 10:17 KST"
   },
   {
    "complex_id": "bp_acro",
@@ -74,12 +69,7 @@
    "abnormal_low": false,
    "notes": "URL FIX: given 59 url (tradeTypes=A1-B1, layer w/o isVilla) re-set to 매매 only/59 types/낮은가격순 via 84-style payload. All 84 cards scrolled; 등록 run restarts at card 84 (not lower). At 33억6,000: 139동 84A 중/26층 (desc '전세안고가능한 매매도있음,근저당가능한 매매도있음' -> 조건 불명확, kept), 131동 84A 고/26층, 134동 84A 저/28층 group 2곳 (33억6,000~35억5,000) = 3. Next 33억7,000 (131동 84A 고/26층 남동향; 131동 저/26층).",
    "extras": {},
-   "read_at": "2026-12-13 10:19 KST",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "33억6,000 카드(139동 84A 중/26층) 설명: '전세안고가능한 매매도있음, 근저당가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
-   }
+   "read_at": "2026-12-13 10:19 KST"
   },
   {
    "complex_id": "gp_jugong5",

@@ -13,11 +13,6 @@
    "second_dong": "110동",
    "second_type": "80B㎡ (전용59.96B)",
    "second_floor": "저/20층",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "117동 80A 중/33층 39.99억 카드: \"근저당가능한 매매도있음,세안고가능한 매매도있음\" (가격 미기재)"
-   },
    "notes": "URL fixed by hand: tradeTypes=A1-B1 -> A1 (매매 only), center kept; types 80A/80B, 낮은가격순. Lowest card text mentions 근저당/세안고 가능한 매매 also exist (no price) - 조건 불명확, kept. 40억 has many cards; first is 110동 80B 집주인확인 group.",
    "excluded_listings": [],
    "abnormal_low": false,
@@ -52,11 +47,6 @@
    "second_dong": "131동",
    "second_type": "84A㎡ (전용59.98A)",
    "second_floor": "고/26층",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "139동 84A 중/26층 33.6억 카드: \"전세안고가능한 매매도있음,근저당가능한 매매도있음\" (가격 미기재)"
-   },
    "notes": "URL fixed by hand: tradeTypes=A1-B1 -> A1 (매매 only); center kept; types 84A/84B, 낮은가격순. 33.6억 cards: 139동 중/26 single, 131동 고/26 single, 134동 저/28 group 2곳 (33.6~35.5억). Lowest 139동 card text mentions 전세안고가능한 매매도있음 (other listing) - 조건 불명확, kept. Second 33.7억: 131동 고/26 (and 131동 저/26).",
    "excluded_listings": [],
    "abnormal_low": false,
@@ -907,11 +897,6 @@
    "second_floor": "8/10층",
    "excluded_listings": [],
    "abnormal_low": false,
-   "seller_mortgage": {
-    "price_manwon": 185000,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "18.5억 그룹 내 확인매물(2026.11.25) 카드: \"최상층 올확장 남향 조망채광굿 입주 또는 세안고 주인근저당가능 매수기회\" (입주 또는 세안고 선택형 문구라 조건 불명확으로 유지; 동/층은 그룹 미확인)"
-   },
    "notes": "URL OK; 매매 only, types 85/86㎡, 낮은가격순. 18.4억: 340동 20/20층 group (15곳, expanded, 입주 1월~3월 협의, no exclusions) + separate 340동 20/20층 남동향 확인매물 card = 2. Next 18.5억 301동 8/10층 group (8곳), 336동 group etc.",
    "extras": {},
    "read_at": "2026-12-14 11:34 KST"

@@ -83,12 +83,7 @@
    "abnormal_low": false,
    "notes": "URL opened directly with list; 매매 only, 22 types chip, 낮은가격순; scrolled all 394 cards. 확인매물 run monotonic to ~60억 then 등록 run restarts at 50억 (card 378+), all >= 50억 so not relevant. Lowest 47억9,500 (112동 중/33층) description says '근저당가능한 매매도있음, 세안고가능한 매매도있음' -> 조건 불명확, kept (gap to next only 0.1%). Next 48억 is first of several (104동 113N 중/35층 group 3곳; 119동, 106동 singles). Other 49억 세안고 card excluded (above second).",
    "extras": {},
-   "read_at": "2026-12-13 10:15 KST",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "최저 카드(112동 중/33층 47억9,500) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
-   }
+   "read_at": "2026-12-13 10:15 KST"
   },
   {
    "complex_id": "bp_acro",
@@ -137,20 +132,10 @@
      "second_floor": "중/12층",
      "excluded_listings": [],
      "abnormal_low": false,
-     "notes": "Extra url opened directly; 매매 only 낮은가격순, 42 cards all scrolled, monotonic. 3 cards at 44억: 109동 중/12층 group 2곳 (44억~45억, first), 104동 고/12층 single (desc '근저당가능한 매매44.2억도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 104동 중/12층 group 2곳 (44억~44억5,000). Next 44억2,000 (109동 중/12층).",
-     "seller_mortgage": {
-      "price_manwon": 442000,
-      "loan_limit": "금액 미기재(협의)",
-      "note": "104동 고/12층 카드 설명: '근저당가능한 매매44.2억도있음, 세안고가능한 매매도있음' — 근저당 가능 매매 44.2억, 한도는 적혀 있지 않음"
-     }
+     "notes": "Extra url opened directly; 매매 only 낮은가격순, 42 cards all scrolled, monotonic. 3 cards at 44억: 109동 중/12층 group 2곳 (44억~45억, first), 104동 고/12층 single (desc '근저당가능한 매매44.2억도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 104동 중/12층 group 2곳 (44억~44억5,000). Next 44억2,000 (109동 중/12층)."
     }
    },
-   "read_at": "2026-12-13 10:19 KST",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "44억 카드(103동 중/12층) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
-   }
+   "read_at": "2026-12-13 10:19 KST"
   },
   {
    "complex_id": "bp_banpoxi",
@@ -176,12 +161,7 @@
    "abnormal_low": false,
    "notes": "URL opened directly with list; 매매 only, 낮은가격순; all 268 cards scrolled, monotonic. 40억7,000 cards: 140동 116D 고/28층 group 3곳 (first), 143동 116C 저/26층, 138동 116C 중/28층 (desc '근저당가능한 매매도있음,세안고가능한 매매도있음' -> 조건 불명확, kept), 140동 116D 고/28층, 140동 116D 중/28층 = 5 eligible; 136동 116A 고/28층 excluded (세안고매매). Next 40억8,000: 143동 116C 고/26층 (also 123동 116A 중/29층, 141동 116A 중/28층).",
    "extras": {},
-   "read_at": "2026-12-13 10:19 KST",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "40억7,000 카드(138동 116C 중/28층) 설명: '근저당가능한 매매도있음, 세안고가능한 매매도있음' — 근저당 가능 매매의 가격·한도는 적혀 있지 않음"
-   }
+   "read_at": "2026-12-13 10:19 KST"
   },
   {
    "complex_id": "dc_eunma",

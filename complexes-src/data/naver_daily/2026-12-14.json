@@ -108,7 +108,7 @@
      "seller_mortgage": {
       "price_manwon": 442000,
       "loan_limit": "금액 미기재(협의)",
-      "note": "109동 중/12층 44.2억 카드 \"근저당가능 초급매 한강뷰\"; 104동 고/12층 44억 카드 \"근저당가능한 매매44.2억도있음,세안고가능한 매매도있음\""
+      "note": "109동 중/12층 44.2억 카드 \"근저당가능 초급매 한강뷰\""
      },
      "notes": "extra_92 URL opened as given (매매, 99㎡ 전용92.2, 낮은가격순). 44억: 104동 고/12층 single, 109동 중/12층 group 2곳 (44~45억), 104동 중/12층 group 2곳 (44~44.5억). 44.5억 104/109동 카드 \"재건축 투자매물입니다\" (second 이후, 미판단). 104동 44억 카드 세안고가능한 매매도있음 - 조건 불명확, kept."
     }
@@ -130,11 +130,6 @@
    "second_dong": "143동",
    "second_type": "116C㎡ (전용84.98C)",
    "second_floor": "저/26층",
-   "seller_mortgage": {
-    "price_manwon": null,
-    "loan_limit": "금액 미기재(협의)",
-    "note": "138동 116C 중/28층 40.7억 카드: \"근저당가능한 매매도있음,세안고가능한 매매도있음\" (가격 미기재)"
-   },
    "notes": "URL opened (center auto-added), 매매 only, 4 types, 낮은가격순. 40.5억 has 3 cards (143동 저/26, 137동 중/28 x2). 136동 116A 고/28층 40.7억 \"세안고매매\" (excluded by rule, beyond second price). 138동 40.7억 card text 세안고가능한 매매도있음 - 조건 불명확.",
    "excluded_listings": [],
    "abnormal_low": false,
@@ -153,9 +148,9 @@
    "second_type": "115㎡ (전용84.43)",
    "second_floor": "저/14층",
    "seller_mortgage": {
-    "price_manwon": 308800,
+    "price_manwon": 309000,
     "loan_limit": "10억",
-    "note": "28동 저/14층 30.88억 카드: \"전세안고가능한 매매도있음,근저당10억가능\"; 10동 저/14층 30.9억 \"집주인 근저당 10억 가능\"; 6동 31억/31.2억 근저당 가능 (금액 미기재)"
+    "note": "10동 저/14층 30.9억 \"집주인 근저당 10억 가능\""
    },
    "notes": "URL opened (매매, 115㎡ 전용84.43, 낮은가격순). Lowest 28동 30.4억 text \"조합원 승계 ... 재건축\" (재건축 조합원 승계 = not exclusion). 28동 30.88억 card says 전세안고가능한 매매도있음 (beyond second; 조건 불명확).",
    "excluded_listings": [],
