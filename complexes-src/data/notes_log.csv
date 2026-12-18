@@ -1104,3 +1104,70 @@ date,time_kst,complex_id,complex_name,size,type,detail,source,event_key
 2026-12-17,2026-12-17 11:24 KST,bp_maple,메이플 자이,84,excluded,세안고 44억 103동 중/27층 111B1㎡ (전용84.84B1) · 세안고,auto,2026-12-17|bp_maple|84|excluded|3|440000|세안고
 2026-12-17,2026-12-17 11:24 KST,yd_samik,여의도 삼익,84,new_low,기록 최저 25.9억 (이전 최저 26억),auto,2026-12-17|yd_samik|84|new_low|260000|259000
 2026-12-17,2026-12-17 11:27 KST,ys_sb_sindonga,서빙고 신동아,84,data_note,재확인: 29.7억(10동 저/13층)이 다음 적격 호가 31.4억보다 약 5.4% 낮고 상세에 조건 없음. 29.8억 10동은 반전세/월세 승계로 제외가 맞음. abnormal_low 표시를 false에서 true로 고침. read_at·가격은 그대로.,manual,manual|2026-12-17|ys_sb_sindonga|84|data_note|재확인: 29.7억(10동 저/13층)이 다음 적격 호가 31.4억보다 약 5.4% 낮고 상세에 조건 없음. 29.8억 10동은 반전세/월세 승계로 제외가 맞음. abnormal_low 표시를 false에서 true로 고침. read_at·가격은 그대로.
+2026-12-18,2026-12-18 10:13 KST,apgu_hd101314,압구정 현대 10·13·14차,84,new_low,기록 최저 40.5억 (이전 최저 41억),auto,2026-12-18|apgu_hd101314|84|new_low|410000|405000
+2026-12-18,2026-12-18 10:14 KST,apgu_sinhd,압구정 신현대(9·11·12차),84,new_low,기록 최저 45억 (이전 최저 46.9억),auto,2026-12-18|apgu_sinhd|84|new_low|469000|450000
+2026-12-18,2026-12-18 10:17 KST,bp_acro,아크로리버파크,59,new_low,기록 최저 38.9억 (이전 최저 39억),auto,2026-12-18|bp_acro|59|new_low|390000|389000
+2026-12-18,2026-12-18 10:17 KST,bp_acro,아크로리버파크,84,new_low,기록 최저 42.9억 (이전 최저 44억),auto,2026-12-18|bp_acro|84|new_low|440000|429000
+2026-12-18,2026-12-18 10:21 KST,bp_banpoxi,반포자이,59,excluded,세안고 33.45억 134동 저/28층 84A㎡ (전용59.98A) · 전세안고 매매,auto,2026-12-18|bp_banpoxi|59|excluded|0|334500|전세안고 매매
+2026-12-18,2026-12-18 10:21 KST,bp_banpoxi,반포자이,84,new_low,기록 최저 38.9억 (이전 최저 39.5억),auto,2026-12-18|bp_banpoxi|84|new_low|395000|389000
+2026-12-18,2026-12-18 10:23 KST,gp_jugong5,개포주공5단지,59,abnormal_low,"이상 저가 30억 → 다음 33억 (약 9.1% 낮음) · 다음 호가(33억)보다 약 9% 낮으나 사유 미기재. 상세 확인: '25배정 철거중 하이엔드아파트로 변모할 단지', 입주가능일 즉시입주, 매물소개 없음 — 조건 없음",auto,2026-12-18|gp_jugong5|59|abnormal_low|300000|330000
+2026-12-18,2026-12-18 10:25 KST,js_jugong5,잠실주공5단지,84,new_low,기록 최저 32억 (이전 최저 32.5억),auto,2026-12-18|js_jugong5|84|new_low|325000|320000
+2026-12-18,2026-12-18 10:26 KST,js_els,잠실엘스,59,excluded,세안고 26.5억 129동 중/21층 84㎡ (전용59.96) · 전세 안고 (28년6월 전세10.1억 안고) — 129동 중/21층 group member; other members of that group (27억 전세안고 etc.) also excluded,auto,2026-12-18|js_els|59|excluded|0|265000|전세 안고 (28년6월 전세10.1억 안고) — 129동 중/21층 group member; other members of that group (27억 전세안고 etc.) also excluded
+2026-12-18,2026-12-18 10:26 KST,js_els,잠실엘스,59,excluded,갭투자 26.5억 129동 중/21층 84㎡ (전용59.96) · 갭투자/전세가득안고,auto,2026-12-18|js_els|59|excluded|1|265000|갭투자/전세가득안고
+2026-12-18,2026-12-18 10:26 KST,js_els,잠실엘스,59,excluded,세안고 26.5억 129동 저/21층 84㎡ (전용59.96) · 풀전세안고,auto,2026-12-18|js_els|59|excluded|2|265000|풀전세안고
+2026-12-18,2026-12-18 10:26 KST,js_els,잠실엘스,59,excluded,갭투자 26.5억 129동 저/21층 84㎡ (전용59.96) · 갭투자/전세가득안고,auto,2026-12-18|js_els|59|excluded|3|265000|갭투자/전세가득안고
+2026-12-18,2026-12-18 10:26 KST,js_els,잠실엘스,59,excluded,세안고 26.5억 129동 중/21층 84㎡ (전용59.96) · 전세포함,auto,2026-12-18|js_els|59|excluded|4|265000|전세포함
+2026-12-18,2026-12-18 10:26 KST,js_els,잠실엘스,59,excluded,갭투자 26.5억 129동 저/21층 84㎡ (전용59.96) · 갭투자/전세가득안고,auto,2026-12-18|js_els|59|excluded|5|265000|갭투자/전세가득안고
+2026-12-18,2026-12-18 10:26 KST,js_ricenz,리센츠,84,new_low,기록 최저 29.9억 (이전 최저 30억),auto,2026-12-18|js_ricenz|84|new_low|300000|299000
+2026-12-18,2026-12-18 10:27 KST,js_ricenz,리센츠,59,excluded,"갭투자 26억 237동 저/31층 82D㎡ (전용59.99D) · 전세안고/갭투자 (3-broker group, all members 전세안고)",auto,"2026-12-18|js_ricenz|59|excluded|0|260000|전세안고/갭투자 (3-broker group, all members 전세안고)"
+2026-12-18,2026-12-18 10:27 KST,js_ricenz,리센츠,59,excluded,세안고 26억 237동 저/31층 82D㎡ (전용59.99D) · 풀전세안고 (28년2월),auto,2026-12-18|js_ricenz|59|excluded|1|260000|풀전세안고 (28년2월)
+2026-12-18,2026-12-18 10:27 KST,js_ricenz,리센츠,59,excluded,세안고 26억 237동 저/31층 82E㎡ (전용59.99E) · 전세안고,auto,2026-12-18|js_ricenz|59|excluded|2|260000|전세안고
+2026-12-18,2026-12-18 10:27 KST,js_ricenz,리센츠,59,excluded,갭투자 26억 237동 저/31층 82D㎡ (전용59.99D) · 갭투/풀전세안고 (group; other member 26억 eligible),auto,2026-12-18|js_ricenz|59|excluded|3|260000|갭투/풀전세안고 (group; other member 26억 eligible)
+2026-12-18,2026-12-18 10:27 KST,js_trigium,잠실 트리지움,84,abnormal_low,"이상 저가 26억 → 다음 27.9억 (약 6.8% 낮음) · 다음 호가(27.9억)보다 약 7% 낮으나 사유 미기재. 상세 확인(매물목록): 2곳 group member 26억 '특급매 입주 남향 중저층 올수리 개방감굿 학교인근 조용한동' — 조건 없음, 유지",auto,2026-12-18|js_trigium|84|abnormal_low|260000|279000
+2026-12-18,2026-12-18 10:27 KST,js_trigium,잠실 트리지움,84,chg_5pct,전일 대비 28억 → 26억 (-7.1%),auto,2026-12-18|js_trigium|84|chg_5pct|280000|260000
+2026-12-18,2026-12-18 10:27 KST,js_trigium,잠실 트리지움,84,new_low,기록 최저 26억 (이전 최저 28억),auto,2026-12-18|js_trigium|84|new_low|280000|260000
+2026-12-18,2026-12-18 10:28 KST,js_trigium,잠실 트리지움,59,new_low,기록 최저 24.8억 (이전 최저 24.9억),auto,2026-12-18|js_trigium|59|new_low|249000|248000
+2026-12-18,2026-12-18 10:29 KST,js_helio,헬리오시티,59,excluded,세안고 23억 503동 고/23층 84A㎡ (전용59.96A) · 세안고,auto,2026-12-18|js_helio|59|excluded|0|230000|세안고
+2026-12-18,2026-12-18 10:29 KST,js_helio,헬리오시티,59,excluded,세안고 23억 503동 중/23층 84A㎡ (전용59.96A) · 세안고,auto,2026-12-18|js_helio|59|excluded|1|230000|세안고
+2026-12-18,2026-12-18 10:29 KST,js_parkrio,잠실 파크리오,59,new_low,기록 최저 23.4억 (이전 최저 23.6억),auto,2026-12-18|js_parkrio|59|new_low|236000|234000
+2026-12-18,2026-12-18 10:30 KST,js_foreon,올림픽파크포레온,84,new_low,기록 최저 23억 (이전 최저 23.9억),auto,2026-12-18|js_foreon|84|new_low|239000|230000
+2026-12-18,2026-12-18 10:31 KST,js_foreon,올림픽파크포레온,59,new_low,기록 최저 22.95억 (이전 최저 23.4억),auto,2026-12-18|js_foreon|59|new_low|234000|229500
+2026-12-18,2026-12-18 10:31 KST,mp_raepu,마포래미안푸르지오,84,excluded,세안고 23.5억 102동 중/23층 112C㎡ (전용84.59C) · 8곳 group: 7 members 전세안고/전세끼고/세안고/전세승계 (one member '28년12월입주' also excluded for move-in >6 months),auto,2026-12-18|mp_raepu|84|excluded|0|235000|8곳 group: 7 members 전세안고/전세끼고/세안고/전세승계 (one member '28년12월입주' also excluded for move-in >6 months)
+2026-12-18,2026-12-18 10:31 KST,ys_hangang,한강맨션,84,excluded,세안고 45억 17동 저/5층 103A㎡ (전용101.95A) · 17동 15곳 group: members mostly 전세안고/재건축투자; only eligible members e.g. '입주 또는 전세안고도가능' (choice form),auto,2026-12-18|ys_hangang|84|excluded|0|450000|17동 15곳 group: members mostly 전세안고/재건축투자; only eligible members e.g. '입주 또는 전세안고도가능' (choice form)
+2026-12-18,2026-12-18 10:32 KST,yd_sibum,여의도 시범,59,new_low,기록 최저 25억 (이전 최저 25.6억),auto,2026-12-18|yd_sibum|59|new_low|256000|250000
+2026-12-18,2026-12-18 10:32 KST,yd_sibum,여의도 시범,84,new_low,기록 최저 33.3억 (이전 최저 33.5억),auto,2026-12-18|yd_sibum|84|new_low|335000|333000
+2026-12-18,2026-12-18 10:34 KST,md_14,목동신시가지 14단지,59,excluded,"현금청산·입주권 없음 15억 1428동 7/15층 75㎡ (전용55.02) · 현금청산매물, 입주권없음 (3곳 group, all members)",auto,"2026-12-18|md_14|59|excluded|0|150000|현금청산매물, 입주권없음 (3곳 group, all members)"
+2026-12-18,2026-12-18 10:34 KST,js_olympic,올림픽선수기자촌,84,new_low,기록 최저 24.4억 (이전 최저 24.5억),auto,2026-12-18|js_olympic|84|new_low|245000|244000
+2026-12-18,2026-12-18 10:36 KST,gp_jugong5,개포주공5단지,84,abnormal_low,"이상 저가 35억 → 다음 37억 (약 5.4% 낮음) · 다음 호가(37억)보다 약 5.4% 낮으나 사유 미기재. 상세 확인: 매물번호 2664785777 '34배정 급매', 입주가능일 즉시입주 협의 가능, 매물소개 없음 — 제외 조건 없음",auto,2026-12-18|gp_jugong5|84|abnormal_low|350000|370000
+2026-12-18,2026-12-18 10:36 KST,gp_jugong5,개포주공5단지,84,excluded,"입주 불가 35억 503동 12/14층 116㎡ (전용83.17) · 입주가능일 2031-06-02 (약 4년 후, 6개월 초과) — 상세페이지 매물번호 2665230855",auto,"2026-12-18|gp_jugong5|84|excluded|0|350000|입주가능일 2031-06-02 (약 4년 후, 6개월 초과) — 상세페이지 매물번호 2665230855"
+2026-12-18,2026-12-18 11:15 KST,dj_hs_riverxi,흑석리버파크자이,59,new_low,기록 최저 20.7억 (이전 최저 20.8억),auto,2026-12-18|dj_hs_riverxi|59|new_low|208000|207000
+2026-12-18,2026-12-18 11:15 KST,dj_hs_riverxi,흑석리버파크자이,84,excluded,세안고 24억 321동 중/17층 112C㎡ (전용84.99C) · 27년 6월 만기 세입자 (입주 6개월+ 이후),auto,2026-12-18|dj_hs_riverxi|84|excluded|0|240000|27년 6월 만기 세입자 (입주 6개월+ 이후)
+2026-12-18,2026-12-18 11:17 KST,bd_sb_hanyang,분당 시범한양,59,excluded,세안고 17.2억 327동 14/15층 80㎡ (전용59.13) · 세안고/월세안고 (all group members),auto,2026-12-18|bd_sb_hanyang|59|excluded|0|172000|세안고/월세안고 (all group members)
+2026-12-18,2026-12-18 11:17 KST,bd_sb_hanyang,분당 시범한양,59,excluded,세안고 17.3억 327동 13/15층 80㎡ (전용59.13) · 세안고 28.3월 만기,auto,2026-12-18|bd_sb_hanyang|59|excluded|1|173000|세안고 28.3월 만기
+2026-12-18,2026-12-18 11:17 KST,bd_sb_hanyang,분당 시범한양,59,excluded,세안고 18억 301동 1/5층 73㎡ (전용59.37) · 전세안고가능 (만기 27년6월말),auto,2026-12-18|bd_sb_hanyang|59|excluded|2|180000|전세안고가능 (만기 27년6월말)
+2026-12-18,2026-12-18 11:17 KST,bd_sb_hanyang,분당 시범한양,59,new_low,기록 최저 18.3억 (이전 최저 18.5억),auto,2026-12-18|bd_sb_hanyang|59|new_low|185000|183000
+2026-12-18,2026-12-18 11:17 KST,dj_hs_riverheim,아크로리버하임,59,excluded,세안고 24.4억 106동 저/23층 81B㎡ (전용59.57B) · 세안고매매,auto,2026-12-18|dj_hs_riverheim|59|excluded|0|244000|세안고매매
+2026-12-18,2026-12-18 11:17 KST,dj_hs_riverheim,아크로리버하임,59,excluded,갭투자 24.5억 106동 저/23층 81B㎡ (전용59.57B) · 전세끼고 매매/갭투 (both group members),auto,2026-12-18|dj_hs_riverheim|59|excluded|1|245000|전세끼고 매매/갭투 (both group members)
+2026-12-18,2026-12-18 11:17 KST,dj_hs_riverheim,아크로리버하임,59,new_low,기록 최저 24.4억 (이전 최저 24.5억),auto,2026-12-18|dj_hs_riverheim|59|new_low|245000|244000
+2026-12-18,2026-12-18 11:17 KST,bd_sb_hanyang,분당 시범한양,84,excluded,세안고 20억 316동 1/30층 110A㎡ (전용84.93A) · 전세안고 (all group members),auto,2026-12-18|bd_sb_hanyang|84|excluded|0|200000|전세안고 (all group members)
+2026-12-18,2026-12-18 11:17 KST,bd_sb_hanyang,분당 시범한양,84,excluded,세안고 21억 316동 29/30층 111B㎡ (전용84.99B) · 전세안고 27.10월 만기,auto,2026-12-18|bd_sb_hanyang|84|excluded|1|210000|전세안고 27.10월 만기
+2026-12-18,2026-12-18 11:18 KST,bd_sb_hanshin,분당 시범삼성한신,59,excluded,세안고 18.2억 119동 4/5층 73㎡ (전용59.99) · 세안고/전세안고 (all group members),auto,2026-12-18|bd_sb_hanshin|59|excluded|0|182000|세안고/전세안고 (all group members)
+2026-12-18,2026-12-18 11:18 KST,bd_sb_hanshin,분당 시범삼성한신,59,excluded,세안고 18.3억 102동 1/5층 73㎡ (전용59.99) · 세안고/전세안고 (all group members),auto,2026-12-18|bd_sb_hanshin|59|excluded|1|183000|세안고/전세안고 (all group members)
+2026-12-18,2026-12-18 11:18 KST,bd_sb_hanshin,분당 시범삼성한신,59,excluded,세안고 18.3억 101동 1/5층 73㎡ (전용59.99) · 세안고매매,auto,2026-12-18|bd_sb_hanshin|59|excluded|2|183000|세안고매매
+2026-12-18,2026-12-18 11:19 KST,sg_bd_parkview,분당 파크뷰,84,abnormal_low,"이상 저가 23.9억 → 다음 25.5억 (약 6.3% 낮음) · 다음 호가(25.5억)보다 약 6.3% 낮으나 사유 미기재. 그룹 13곳 구성원 설명 확인(주인거주/입주가능/입주협의), 상세페이지는 열지 않음",auto,2026-12-18|sg_bd_parkview|84|abnormal_low|239000|255000
+2026-12-18,2026-12-18 11:19 KST,sg_bd_parkview,분당 파크뷰,84,chg_5pct,전일 대비 25.5억 → 23.9억 (-6.3%),auto,2026-12-18|sg_bd_parkview|84|chg_5pct|255000|239000
+2026-12-18,2026-12-18 11:19 KST,sg_bd_parkview,분당 파크뷰,84,new_low,기록 최저 23.9억 (이전 최저 25.5억),auto,2026-12-18|sg_bd_parkview|84|new_low|255000|239000
+2026-12-18,2026-12-18 11:19 KST,sg_gc_summit,과천 푸르지오써밋,84,excluded,세안고 24억 708동 2/22층 114A㎡ (전용84.99A) · 세안고/전세안고 (27년5월 만기),auto,2026-12-18|sg_gc_summit|84|excluded|0|240000|세안고/전세안고 (27년5월 만기)
+2026-12-18,2026-12-18 11:19 KST,sg_gc_summit,과천 푸르지오써밋,84,excluded,세안고 24억 707동 2/22층 114A㎡ (전용84.99A) · 세안고,auto,2026-12-18|sg_gc_summit|84|excluded|1|240000|세안고
+2026-12-18,2026-12-18 11:21 KST,ys_gangchon,이촌 강촌,84,excluded,세안고 27억 102동 중/22층 110B㎡ (전용84.85B) · 전세안고 (28년2월 만기; all group members),auto,2026-12-18|ys_gangchon|84|excluded|0|270000|전세안고 (28년2월 만기; all group members)
+2026-12-18,2026-12-18 11:21 KST,ys_gangchon,이촌 강촌,84,new_low,기록 최저 26.9억 (이전 최저 27억),auto,2026-12-18|ys_gangchon|84|new_low|270000|269000
+2026-12-18,2026-12-18 11:22 KST,ys_centerforet,용산 롯데캐슬 센터포레,59,abnormal_low,이상 저가 20.5억 → 다음 21.8억 (약 6.0% 낮음) · 다음 호가보다 약 5% 이상 낮으나 사유 미기재,auto,2026-12-18|ys_centerforet|59|abnormal_low|205000|218000
+2026-12-18,2026-12-18 11:22 KST,ys_gangchon,이촌 강촌,59,excluded,세안고 20.3억 106동 8/22층 84㎡ (전용59.12) · 월세안고 (28년1월 입주; all described members),auto,2026-12-18|ys_gangchon|59|excluded|0|203000|월세안고 (28년1월 입주; all described members)
+2026-12-18,2026-12-18 11:22 KST,ys_sb_sindonga,서빙고 신동아,84,excluded,임대안고 투자 29.5억 1동 저/13층 103㎡ (전용95.66) · 임대안고 투자,auto,2026-12-18|ys_sb_sindonga|84|excluded|0|295000|임대안고 투자
+2026-12-18,2026-12-18 11:24 KST,bp_maple,메이플 자이,59,new_low,기록 최저 35.55억 (이전 최저 35.65억),auto,2026-12-18|bp_maple|59|new_low|356500|355500
+2026-12-18,2026-12-18 11:24 KST,bp_maple,메이플 자이,84,excluded,세안고 43.99억 114동 중/26층 111B3㎡ (전용84.84B3) · only member at 43.99억: '세안고 가능한 매매도 있음' (same card also mentions 근저당 가능),auto,2026-12-18|bp_maple|84|excluded|0|439900|only member at 43.99억: '세안고 가능한 매매도 있음' (same card also mentions 근저당 가능)
+2026-12-18,2026-12-18 11:24 KST,yd_samik,여의도 삼익,84,new_low,기록 최저 25.5억 (이전 최저 25.9억),auto,2026-12-18|yd_samik|84|new_low|259000|255000
+2026-12-18,2026-12-18 11:27 KST,ys_hangaram,이촌 한가람,59,data_note,header_count가 비어 있어 11:30 재확인. 매물 52개로 채움. 최저·다음 호가는 그대로.,manual,manual|2026-12-18|ys_hangaram|59|data_note|header_count가 비어 있어 11:30 재확인. 매물 52개로 채움. 최저·다음 호가는 그대로.
+2026-12-18,2026-12-18 11:27 KST,bp_maple,메이플 자이,84,data_note,최저가 44억 건수를 재확인. 105동 그룹 안 44억은 조건 없는 매물. 최저가 동일 카드 2건을 3건으로 고침.,manual,manual|2026-12-18|bp_maple|84|data_note|최저가 44억 건수를 재확인. 105동 그룹 안 44억은 조건 없는 매물. 최저가 동일 카드 2건을 3건으로 고침.
+2026-12-18,2026-12-18 11:27 KST,sg_bd_parkview,분당 파크뷰,84,data_note,"이상 저가 23.9억 상세 재확인. 즉시입주 협의 가능, 제외 조건 없음. 이상 저가 표시 유지.",manual,"manual|2026-12-18|sg_bd_parkview|84|data_note|이상 저가 23.9억 상세 재확인. 즉시입주 협의 가능, 제외 조건 없음. 이상 저가 표시 유지."
+2026-12-18,2026-12-18 11:27 KST,,,all,url_fix,"11시 읽기: center= 없는 84 URL 7곳(상도파크자이, 흑석리버파크자이, 흑석 상도 관련 dj_sd_roypark, 판교/성남 파크뷰, 써밋, 자이힐, 그라시움)에 center=3zhF48-2AM354를 붙여 목록을 염. 그라시움 59·써밋 84 필터 확인. 시범우성 59·시범현대 59는 매물 0. 일부 A1-B1 주소는 매매만으로 맞춤.",manual,"manual|2026-12-18||all|url_fix|11시 읽기: center= 없는 84 URL 7곳(상도파크자이, 흑석리버파크자이, 흑석 상도 관련 dj_sd_roypark, 판교/성남 파크뷰, 써밋, 자이힐, 그라시움)에 center=3zhF48-2AM354를 붙여 목록을 염. 그라시움 59·써밋 84 필터 확인. 시범우성 59·시범현대 59는 매물 0. 일부 A1-"
