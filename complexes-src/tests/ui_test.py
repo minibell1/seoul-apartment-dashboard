@@ -312,7 +312,10 @@ async def run():
         ck("평형 비교 표 칸이 서로 겹치지 않음", ov is None, ov)
         sw = await pg.evaluate("document.documentElement.scrollWidth"); vw = await pg.evaluate("window.innerWidth")
         ck("평형 비교로 페이지가 가로로 넘치지 않음", sw <= vw + 1, (sw, vw))
-        for cid, lab in (("js_finetop","래미안파인탑"),("js_olympic","올림픽선수기자촌"),("ys_sb_sindonga","서빙고 신동아")):
+        if any(c["id"]=="js_finetop" and c.get("s59") for c in DATA["complexes"]):  # 2026-12-24: 래미안파인탑은 59 자리에 전용 64㎡대
+            tx = await pg.locator('#cmpbody tr[data-id="js_finetop"]').text_content()
+            ck("래미안파인탑 행: 59 자리(전용 64㎡대) 있음·'59 없음' 아님", "59 없음" not in tx and "만" in tx, (tx or "")[:80])
+        for cid, lab in (("js_olympic","올림픽선수기자촌"),("ys_sb_sindonga","서빙고 신동아")):
             if any(c["id"]==cid for c in DATA["complexes"]):
                 tx = await pg.locator(f'#cmpbody tr[data-id="{cid}"]').text_content()
                 ck(lab+" 행: 59 없음·호가/실거래 없어도 한 줄", "59 없음" in tx and "–" in tx, (tx or "")[:80])
