@@ -1,0 +1,12 @@
+[
+ {
+  "complex_id": "js_finetop",
+  "naver_id": "103139",
+  "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYAzHyEBOAL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonACYAWiF3U08sAGUkFMDgrB1FACUuAGEAUTxnNKKwCQkAXSA",
+  "types_59": [
+   "88.05A㎡ (전용64.99A)",
+   "88.39B㎡ (전용64.66B)"
+  ],
+  "note": "2026-12-24 사용자 요청으로 59㎡ 타입이 없어 전용 64.66·64.99㎡(네이버 타입번호 2-3)를 59 대신 추적."
+ }
+]

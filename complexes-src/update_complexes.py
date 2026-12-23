@@ -345,6 +345,12 @@ def area_label59(sizes):
     v = sorted(a for a, _ in sizes)
     return "전용 %g㎡" % v[0] if v[0] == v[-1] else "전용 %g~%g㎡" % (v[0], v[-1])
 
+def area59_of(c):
+    """59 자리 전용면적 범위. 단지별 area59_min~area59_max가 있으면 그것(2026-12-24 래미안파인탑: 59 대신 64㎡대), 없으면 공통 AREA59."""
+    if c.get("area59_min") is not None and c.get("area59_max") is not None:
+        return (float(c["area59_min"]), float(c["area59_max"]))
+    return AREA59
+
 def build_s59(c, deals59, done_ym, nv59, nurl59):
     """59㎡ 보기용 묶음. 거래가 하나도 없으면 None(= '59 없음')."""
     if not deals59:
@@ -356,7 +362,8 @@ def build_s59(c, deals59, done_ym, nv59, nurl59):
     for d in valid:
         cnt[d["a"]] = cnt.get(d["a"], 0) + 1
     sizes = sorted([a, n] for a, n in cnt.items()) or sorted([a, 0] for a in {d["a"] for d in alld})
-    out = {"area": [AREA59[0], AREA59[1]], "sizes": sizes, "label": area_label59(sizes), "area_note": "", "naver_url": nurl59}
+    _a59 = area59_of(c)
+    out = {"area": [_a59[0], _a59[1]], "sizes": sizes, "label": c.get("pyeong_label_59") or area_label59(sizes), "area_note": "", "naver_url": nurl59}
     out.update(ser); out["naver"] = nv59
     return out, valid, dups
 
@@ -405,6 +412,7 @@ def build_data(cfg):
         umd = c.get("umd", "").strip()
         files = by_lawd.get(c["lawd_cd"], [])
         deals, name_hist, area_hist, umd_names, deals59 = [], {}, {}, {}, []
+        _a59 = area59_of(c)
         for j in files:
             for it in j["items"]:
                 if umd and it.get("umdNm", "").strip() not in umd.split("·"):  # '·'로 여러 법정동 허용(한 단지가 법정동 두 곳에 걸칠 때: 과천 래미안슈르)
@@ -420,7 +428,7 @@ def build_data(cfg):
                 area_hist[k] = area_hist.get(k, 0) + 1
                 if c["area_min"] <= d["a"] <= c["area_max"]:
                     deals.append(d); name_hist[nm] = name_hist.get(nm, 0) + 1
-                elif AREA59[0] <= d["a"] <= AREA59[1]:
+                elif _a59[0] <= d["a"] <= _a59[1]:
                     deals59.append(d)
         ser, valid, deals, dups = make_series(deals, done_ym)
         latest = valid[-1] if valid else None
@@ -531,7 +539,8 @@ def validate59(data):
             continue
         for d in s["deals"]:
             assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d[0]) and d[1] > 0, c["id"]
-            assert AREA59[0] <= d[3] <= AREA59[1], (c["id"], d)
+            _lo, _hi = (s.get("area") or AREA59)  # 단지별 59 자리 범위(s59.area)가 있으면 그 범위로 검사
+            assert _lo <= d[3] <= _hi, (c["id"], d)
         nd = [a["d"] for a in s.get("naver", [])]
         assert nd == sorted(nd) and len(nd) == len(set(nd)), c["id"]
         for a in s.get("naver", []):

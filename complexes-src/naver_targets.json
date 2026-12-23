@@ -584,10 +584,27 @@
     87.99
    ],
    "extra_reads": [],
-   "setup_note": "2026-12-07 추가(사용자 요청). 국토부 '래미안송파파인탑'(송파구 송파동) = 네이버 '래미안송파파인탑'(complexId 103139, 송파동, 769세대). 전용 84·59 타입 없음 → 사용자가 가장 가까운 전용 87.01·87.05㎡를 84 대신 쓰기로 확정(2026-12-07). 타입 111.06A(전용87.05A)·111.15B(87.01B)·111.64C(87.01C), 네이버 타입번호 7-8-9. layer= 토큰: 매매 A1·PRICE_ASC·complexId 확인. '송파래미안파인탑'(장기전세·임대)은 다른 단지.",
+   "setup_note": "2026-12-07 추가(사용자 요청). 국토부 '래미안송파파인탑'(송파구 송파동) = 네이버 '래미안송파파인탑'(complexId 103139, 송파동, 769세대). 전용 84·59 타입 없음 → 사용자가 가장 가까운 전용 87.01·87.05㎡를 84 대신 쓰기로 확정(2026-12-07). 타입 111.06A(전용87.05A)·111.15B(87.01B)·111.64C(87.01C), 네이버 타입번호 7-8-9. layer= 토큰: 매매 A1·PRICE_ASC·complexId 확인. '송파래미안파인탑'(장기전세·임대)은 다른 단지. 2026-12-24 사용자 요청으로 59㎡ 타입이 없어 전용 64.66·64.99㎡(네이버 타입번호 2-3)를 59 대신 추적.",
    "url_verified": true,
    "required_from": "2026-12-07",
-   "has59": false
+   "has59": true,
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYAzHyEBOAL7UmWeggAWABXqMWscKQBGcMPSIQE2Krrr7DWACoNCFgJ5osasAEE%2BxvQeyLbWJADsAczsHADkAVxRNLDonACYAWiF3U08sAGUkFMDgrB1FACUuAGEAUTxnNKKwCQkAXSA",
+   "types_59": [
+    "88.05A㎡ (전용64.99A)",
+    "88.39B㎡ (전용64.66B)"
+   ],
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "molit_area_m2_59": [
+    64,
+    64.99
+   ],
+   "sizes_59": [
+    64.66,
+    64.99
+   ],
+   "required_from_59": "2026-12-24",
+   "setup_note_59": "2026-12-24 추가(사용자 요청). 59㎡ 타입이 없어 전용 64.66·64.99㎡(네이버 88.39B·88.05A, 타입번호 2-3)를 59 대신 읽음. 국토부 59 자리 범위 64–64.99㎡. 2026-12-24부터 필수(그 전 날짜는 없어도 됨). 일반 브라우징으로 확인한 URL(layer= 토큰: complexId 103139·매매 A1·타입 2-3·PRICE_ASC)."
   },
   {
    "complex_id": "js_helio",
