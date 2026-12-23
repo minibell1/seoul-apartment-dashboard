@@ -87,7 +87,7 @@ miss = [k for k in need if k not in txt]
 check("READ_INSTRUCTIONS: 근저당 수집 규칙(트리거 문구·필드·금액 미기재·제외 아님)이 들어 있음", not miss, miss)
 check("READ_INSTRUCTIONS: 숫자를 지어내지 않는다는 규칙 + 출력 예시에 seller_mortgage", "Never invent or infer an amount" in txt and re.search(r'"seller_mortgage": \{"price_manwon"', txt))
 check("READ_INSTRUCTIONS: 기존 규칙(현금청산·입주권 없음 제외, 근저당 가능은 제외 조건 아님) 그대로", "현금청산" in txt and "NOT conditions" in txt and "근저당 가능" in txt.split("NOT conditions")[1].split("\n")[0])
-check("작업 목록은 그대로 88건(84 54 + 59 34)", len(jobs) == 88 and sum(j["size"] == 84 for j in jobs) == 54)
+check("작업 목록은 그대로 89건(84 54 + 59 35)", len(jobs) == 89 and sum(j["size"] == 84 for j in jobs) == 54)
 check("merge 스크립트는 읽기 객체를 그대로 옮김(size만 뺌) → seller_mortgage 보존", "def clean(x): return {{k:v for k,v in x.items() if k!='size'}}" in W.MERGE or "k!='size'" in W.MERGE)
 # 6b) 2026-12-15 기준 방어 검사: note에 세안고·전세·월세/임대 안고·임대차 승계·근저당/대출 승계가 있으면 seller_mortgage만 버리고 행은 유지, 경고
 BADN = ["근저당가능한 매매도있음, 세안고가능한 매매도있음", "전세안고가능한 매매도있음,근저당10억가능", "입주 또는 세안고 주인근저당가능",

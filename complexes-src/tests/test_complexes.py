@@ -219,7 +219,9 @@ if os.path.exists(_prod):
     check("센트레빌 2차 매칭: 흑석동 84.95–84.99, 59는 59.95·59.97, 1차와 단지명 안 겹침", _c2["umd"]=="흑석동" and {d[3] for d in _c2["deals"]}<={84.95,84.97,84.98,84.99} and _c2["stats"]["n"]==140 and {d[8] for d in _c2["deals"]}=={"흑석한강센트레빌Ⅱ"} and [a for a,_ in _c2["s59"]["sizes"]]==[59.95,59.97])
     check("아크로리버하임 매칭: 흑석동 84.75·84.91·84.92, 59는 59.58·59.92", _rh["umd"]=="흑석동" and {d[3] for d in _rh["deals"]}<={84.75,84.91,84.92} and _rh["stats"]["n"]>=140 and [a for a,_ in _rh["s59"]["sizes"]]==[59.58,59.92])
     _ft,_ol,_sd=_pc["js_finetop"],_pc["js_olympic"],_pc["ys_sb_sindonga"]
-    check("래미안파인탑(84 대체 87㎡): 송파동 87.01·87.05만, 59 없음, area_verified=false", _ft["umd"]=="송파동" and {d[3] for d in _ft["deals"]}<={87.01,87.05} and _ft["stats"]["n"]==49 and _ft["s59"] is None and _cfg["js_finetop"]["area_verified"] is False)
+    check("래미안파인탑(84 대체 87㎡): 송파동 87.01·87.05만, area_verified=false", _ft["umd"]=="송파동" and {d[3] for d in _ft["deals"]}<={87.01,87.05} and _ft["stats"]["n"]==49 and _cfg["js_finetop"]["area_verified"] is False)
+    _f59=_ft.get("s59")
+    check("래미안파인탑 59 자리(2026-12-24 사용자 요청): 59가 없어 전용 64.66·64.99㎡를 대신 사용, 범위 64–64.99, 라벨 '전용 64.66·64.99㎡(59 대체)', 다른 평형 섞이지 않음", bool(_f59) and _f59["area"]==[64.0,64.99] and [a for a,_ in _f59["sizes"]]==[64.66,64.99] and _f59["label"]=="전용 64.66·64.99㎡(59 대체)" and all(64 <= d[3] <= 64.99 for d in _f59["deals"]) and _cfg["js_finetop"].get("area59_min")==64)
     check("올림픽선수기자촌(84 대체 83.06): 방이동 1·2·3단지 합산, 83.06만, 59 없음, parts 3개", _ol["umd"]=="방이동" and {d[3] for d in _ol["deals"]}=={83.06} and _ol["stats"]["n"]==305 and _ol["s59"] is None and len(_ol["parts"])==3)
     check("서빙고 신동아(84 대체 95.66): 서빙고동만, 보광동 신동아1 제외, 59 없음", _sd["umd"]=="서빙고동" and {d[3] for d in _sd["deals"]}=={95.66} and _sd["stats"]["n"]==38 and _sd["s59"] is None and all(d[8]=="신동아" for d in _sd["deals"]))
     _of=_pc["js_olympic_family"]
