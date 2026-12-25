@@ -55,6 +55,8 @@ tbody tr:hover td{background:#F8F9FB}
 tbody tr.focus td{background:var(--accent-soft)}
 .cn{font-weight:650} .cl{font-size:11.5px;color:var(--ink3);margin-left:6px;font-weight:500}
 .sm2{display:block;font-size:11.5px;color:var(--ink3);font-weight:500;line-height:1.3}
+/* 84 요약 표: 호가 칸의 긴 제외·근저당 문구는 줄을 바꿔 표가 옆으로 덜 넘치게(호가 고점 대비 열이 보이게) */
+#sum td:nth-child(2) .sm2{white-space:normal;max-width:250px;margin-left:auto;word-break:keep-all}
 .tag{display:inline-block;font-size:10.5px;font-weight:650;border-radius:5px;padding:0 5px;line-height:17px;vertical-align:1px;margin-left:4px}
 .tag.sg{background:#F1EAFE;color:#510DBC}
 .tag.low{background:#FFF1E0;color:#9A5200}
@@ -183,7 +185,7 @@ footer{font-size:12px;color:var(--ink3);margin-top:16px;line-height:1.6}
   .mc{border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
   .mc.focus{border-color:var(--accent);background:var(--accent-soft)}
   .mc .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-  .mc .r2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;margin-top:5px}
+  .mc .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:5px}
   .mc .k{font-size:11px;color:var(--ink3)} .mc .v{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
   .regseg{overflow-x:auto;flex-wrap:nowrap;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .regseg::-webkit-scrollbar{display:none}
@@ -247,7 +249,7 @@ details.manage{padding:14px 16px;margin-bottom:12px}
   <div class="rdrow" id="rdrow"><span><span class="tag rd">재건축</span> <span class="tag rd rm">리모델링</span> 정비사업 진행 중인 단지 · 단계는 단지를 눌러 보세요(2026-12-11 확인)</span><label class="tog"><input type="checkbox" id="showrd"> 정비사업 단지만 보기</label></div>
   <div class="twrap sumtbl"><table id="sum"><thead></thead><tbody></tbody></table></div>
   <div class="mcards" id="mcards"></div>
-  <div class="hint" style="margin-top:8px"><b>호가는 매도 희망가예요(거래가 아님).</b> 네이버부동산 단지 매물 목록(매매·해당 평형·낮은 가격순)을 사람이 매일 열어 읽은 값이고, 여러 중개사가 같이 올린 묶음 매물은 1건으로 셌어요. 갭 = 실거주 가능 최저 호가 − 최근 실거래(해제 제외). 2026-12-05부터 세안고·입주 불가 등 조건 매물은 빼고 읽어요. 남은 최저가가 다음 호가보다 대략 5% 이상 낮은데 사유가 없으면 이상 저가로 표시하고 다음 가격도 함께 봐요. 층·동·세입자 조건이 달라 그대로 견줄 수는 없고, 방향(좁혀지는지·벌어지는지)을 보는 용도예요. 고점 = 2024-01 이후 같은 평형 최고 실거래. 59㎡대 보기의 호가도 매일 읽고, 실거래는 매주 갱신해요. 같은 실거주 제외·이상 저가 규칙을 쓰며 84 기록과 섞지 않아요.</div>
+  <div class="hint" style="margin-top:8px"><b>호가는 매도 희망가예요(거래가 아님).</b> 네이버부동산 단지 매물 목록(매매·해당 평형·낮은 가격순)을 사람이 매일 열어 읽은 값이고, 여러 중개사가 같이 올린 묶음 매물은 1건으로 셌어요. 갭 = 실거주 가능 최저 호가 − 최근 실거래(해제 제외). 2026-12-05부터 세안고·입주 불가 등 조건 매물은 빼고 읽어요. 남은 최저가가 다음 호가보다 대략 5% 이상 낮은데 사유가 없으면 이상 저가로 표시하고 다음 가격도 함께 봐요. 층·동·세입자 조건이 달라 그대로 견줄 수는 없고, 방향(좁혀지는지·벌어지는지)을 보는 용도예요. 고점 = 2024-01 이후 같은 평형 최고 실거래. ‘실거래 고점 대비’는 최근 실거래가, ‘호가 고점 대비’는 실거주 가능 최저 호가가 이 고점보다 몇 % 낮은지(높으면 +)를 보여 줘요. 59㎡대 보기의 호가도 매일 읽고, 실거래는 매주 갱신해요. 같은 실거주 제외·이상 저가 규칙을 쓰며 84 기록과 섞지 않아요.</div>
 </section>
 
 <div class="main">
@@ -404,6 +406,7 @@ function summary(c){
   var ask=(n1&&n1.p!=null)?n1:null;
   var B=askingFor(c);
   return {last:last,peak:peak,drop:(last&&peak)?last[1]/peak[1]-1:null,
+    askDrop:(ask&&peak&&peak[1])?ask.p/peak[1]-1:null,   // 호가 고점 대비 = 실거주 가능 최저 호가 ÷ 2024~ 고점 − 1
     ask:ask,nv:n1,nvPrev:n0,N:N,B:B,
     askChg:(ask&&n0&&n0.p!=null&&!ask.basis)?ask.p-n0.p:null, askChg2:(n1&&n0&&n1.p2!=null&&n0.p2!=null&&!n1.basis)?n1.p2-n0.p2:null, basis:!!(ask&&ask.basis), cntChg:(n1&&n0&&n1.n!=null&&n0.n!=null)?n1.n-n0.n:null,
     gap:(ask&&last)?ask.p-last[1]:null,gapPct:(ask&&last)?ask.p/last[1]-1:null,
@@ -517,11 +520,12 @@ var COLS=[
   {k:"cnt",t:"매물 수"},
   {k:"last",t:"최근 실거래"},
   {k:"peak",t:"2024~ 고점"},
-  {k:"drop",t:"고점 대비"},
+  {k:"drop",t:"실거래 고점 대비"},
+  {k:"askDrop",t:"호가 고점 대비"},
   {k:"gap",t:"호가−실거래 갭"}];
 function sortVal(c,s,k){
   switch(k){case"order":return CX.indexOf(c);case"ask":return s.ask?s.ask.p:null;case"askChg":return s.askChg;case"cnt":return s.nv&&s.nv.n!=null?s.nv.n:null;
-  case"last":return s.last?s.last[0]:null;case"peak":return s.peak?s.peak[1]:null;case"drop":return s.drop;case"gap":return s.gapPct;}
+  case"last":return s.last?s.last[0]:null;case"peak":return s.peak?s.peak[1]:null;case"drop":return s.drop;case"askDrop":return s.askDrop;case"gap":return s.gapPct;}
 }
 function renderRegions(){
   var regs=REG.concat(S.sg?["수도권(제안)"]:[]);
@@ -550,13 +554,14 @@ function renderSummary(){
     var fw=few(s.n24);
     var peak=s.peak?'<span class="'+(fw?'dim':'')+'">'+eokS(s.peak[1])+'<span class="sm2">'+md(s.peak[0])+' · '+s.peak[2]+'층</span></span>':'<span class="na">–</span>';
     var drop=s.drop==null?'<span class="na">–</span>':(fw?'<span class="dim">'+(s.lastIsPeak?'최근=고점':pct(s.drop))+'</span>':'<span class="'+cls(s.drop)+'">'+pct(s.drop)+'</span>');
+    var askDrop=s.askDrop==null?'<span class="na">–</span>':(fw?'<span class="dim">'+pct(s.askDrop)+'</span>':'<span class="'+cls(s.askDrop)+'">'+pct(s.askDrop)+'</span>');
     var gap=s.gap==null?'<span class="na">–</span>':'<span class="'+cls(s.gap)+'">'+sgn(s.gap)+'</span><span class="sm2">'+pct(s.gapPct)+'</span>';
     var nm='<span class="cn">'+esc(c.name)+'</span>'+rdTag(c)+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="sm2">'+esc(c.label)+(c.area_verified?'':(c.area_note?' · 평형 추정':''))+' · '+esc(c.region)+'</span>'+(fw?fewTag(s.n24):'')+partsTxt(c);
-    html+='<tr data-id="'+c.id+'" class="'+f+'"><td>'+nm+'</td><td class="n">'+askTxt+'</td><td class="n">'+chg+'</td><td class="n">'+cc+'</td><td class="n">'+last+'</td><td class="n">'+peak+'</td><td class="n">'+drop+'</td><td class="n">'+gap+'</td></tr>';
+    html+='<tr data-id="'+c.id+'" class="'+f+'"><td>'+nm+'</td><td class="n">'+askTxt+'</td><td class="n">'+chg+'</td><td class="n">'+cc+'</td><td class="n">'+last+'</td><td class="n">'+peak+'</td><td class="n">'+drop+'</td><td class="n">'+askDrop+'</td><td class="n">'+gap+'</td></tr>';
     mh+='<div class="mc'+f+'" data-id="'+c.id+'"><div class="r1"><div><span class="cn">'+esc(c.name)+'</span>'+rdTag(c)+(c.suggested?'<span class="tag sg">제안</span>':'')+'<span class="cl">'+esc(c.label)+'</span>'+(s.nv&&s.nv.n!=null?'<span class="nvsub">네이버 매물 '+s.nv.n+' · 최저가 '+(s.nv.k!=null?s.nv.k+'건':'–')+(exclTxt(s.nv)?' · '+exclTxt(s.nv):'')+(s.nv.abn?' · 이상 저가'+(s.nv.p2!=null?' · 다음 '+eokS(s.nv.p2):''):'')+'</span>':'')+(s.nv&&s.nv.mg?'<span class="nvsub mgl">'+esc(mgShort(s.nv))+'</span>':'')+(fw?fewTag(s.n24):'')+partsTxt(c)+'</div><div class="v">'+(s.ask?eokS(s.ask.p)+(s.ask.abn?'<span class="tag abn">이상 저가</span>':''):'<span class="na" style="font-size:12px;font-weight:500">'+(nvState(c)==='zero'?'매물 없음':(nvState(c)==='excluded'?'실거주 가능 매물 없음':(nvState(c)==='url_pending'?'URL 확인 중':'호가 수집 예정')))+'</span>')+(s.basis?' <span class="na" style="font-size:12px">기준 변경</span>':(s.askChg!=null?' <span class="'+cls(s.askChg)+'" style="font-size:12px">'+sgn(s.askChg)+'</span>':''))+'</div></div>'+
-      '<div class="r2"><div><div class="k">최근 실거래</div><div class="v">'+(s.last?eokS(s.last[1])+' <span class="hint">'+md(s.last[0]).slice(3)+'</span>':'–')+'</div>'+(s.last&&dealTags(s.last)?'<div class="mtags">'+dealTags(s.last)+'</div>':'')+'</div><div><div class="k">2024~ 고점 대비</div><div class="v '+(fw?'dim':cls(s.drop))+'">'+(fw&&s.lastIsPeak?'최근=고점':pct(s.drop))+'</div></div><div><div class="k">갭(호가−실거래)</div><div class="v '+cls(s.gap)+'">'+(s.gap==null?'–':sgn(s.gap))+'</div></div></div></div>';
+      '<div class="r2"><div><div class="k">최근 실거래</div><div class="v">'+(s.last?eokS(s.last[1])+' <span class="hint">'+md(s.last[0]).slice(3)+'</span>':'–')+'</div>'+(s.last&&dealTags(s.last)?'<div class="mtags">'+dealTags(s.last)+'</div>':'')+'</div><div><div class="k">실거래 고점 대비</div><div class="v '+(fw?'dim':cls(s.drop))+'">'+(fw&&s.lastIsPeak?'최근=고점':pct(s.drop))+'</div></div><div><div class="k">호가 고점 대비</div><div class="v '+(s.askDrop==null?'na':(fw?'dim':cls(s.askDrop)))+'">'+pct(s.askDrop)+'</div></div><div><div class="k">갭(호가−실거래)</div><div class="v '+cls(s.gap)+'">'+(s.gap==null?'–':sgn(s.gap))+'</div></div></div></div>';
   });
-  $("sum").querySelector("tbody").innerHTML=html||'<tr><td colspan="8" class="l na">해당 권역 단지 없음</td></tr>';
+  $("sum").querySelector("tbody").innerHTML=html||'<tr><td colspan="9" class="l na">해당 권역 단지 없음</td></tr>';
   $("mcards").innerHTML=mh;
   $("sumhint").textContent=L.length+"개 단지 · 머리글을 눌러 정렬";
   renderCmp();
@@ -577,9 +582,10 @@ function kpis(c,s){
   var k=[];
   k.push(['최근 실거래',s.last?eokS(s.last[1])+dealTags(s.last):'–',s.last?md(s.last[0])+' · '+(s.last[2]!=null?s.last[2]+'층':'')+' · '+s.last[3]+'㎡':'자료 없음']);
   var fw=few(s.n24);
-  k.push(['2024~ 고점 대비',s.drop==null?'–':(fw?'<span class="dim">'+(s.lastIsPeak?'비교 불가':pct(s.drop))+'</span>'+fewTag(s.n24):'<span class="'+cls(s.drop)+'">'+pct(s.drop)+'</span>'),s.peak?(s.lastIsPeak?'최근 거래가 곧 고점 · ':'')+'고점 '+eokS(s.peak[1])+' ('+md(s.peak[0])+' · '+s.peak[2]+'층)'+(fw?' · 2024~ '+s.n24+'건뿐':''):'–']);
+  k.push(['실거래 고점 대비',s.drop==null?'–':(fw?'<span class="dim">'+(s.lastIsPeak?'비교 불가':pct(s.drop))+'</span>'+fewTag(s.n24):'<span class="'+cls(s.drop)+'">'+pct(s.drop)+'</span>'),s.peak?(s.lastIsPeak?'최근 거래가 곧 고점 · ':'')+'고점 '+eokS(s.peak[1])+' ('+md(s.peak[0])+' · '+s.peak[2]+'층)'+(fw?' · 2024~ '+s.n24+'건뿐':''):'–']);
   k.push(['실거주 가능 최저 호가',s.ask?eokS(s.ask.p)+(s.ask.abn?' <span class="tag abn">이상 저가</span>':'')+(s.basis?' <span style="font-size:14px;font-weight:600">기준 변경</span>':(s.askChg!=null?' <span class="'+cls(s.askChg)+'" style="font-size:14px">'+sgn(s.askChg)+'</span>':'')):(nvState(c)==='zero'?'매물 없음':(nvState(c)==='excluded'?'실거주 가능 매물 없음':(nvUnread(c)?nvUnreadTxt(c):'–'))),
     s.nv?((s.nv.abn?abnTxt(s.nv)+' · ':'')+(exclTxt(s.nv)?exclTxt(s.nv)+' · ':'')+nvAtS(s.nv.at)+' · 매물 '+(s.nv.n!=null?s.nv.n:'–')+' · 최저가 '+(s.nv.k!=null?s.nv.k+'건':'–')+(s.ask&&s.ask.dong?' · '+esc(s.ask.dong)+'동 '+esc(s.ask.fl||''):'')+(s.askChg2!=null?' · 다음 호가 '+sgn(s.askChg2):'')):(nvUnread(c)?'그날 읽지 않음 · '+nvUnreadTxt(c):'기록 없음 · 수집 예정')]);
+  k.push(['호가 고점 대비',s.askDrop==null?'–':(fw?'<span class="dim">'+pct(s.askDrop)+'</span>'+fewTag(s.n24):'<span class="'+cls(s.askDrop)+'">'+pct(s.askDrop)+'</span>'),(s.ask&&s.peak)?'최저 호가 '+eokS(s.ask.p)+' · 고점 '+eokS(s.peak[1])+' ('+md(s.peak[0])+' · '+s.peak[2]+'층)'+(fw?' · 2024~ '+s.n24+'건뿐':''):(!s.peak?'2024~ 고점 없음':(s.ask?'–':'최저 호가 없음'+(s.peak?' · 고점 '+eokS(s.peak[1])+' ('+md(s.peak[0])+' · '+s.peak[2]+'층)':'')))]);
   var r3=c.stats.recent3_median, one=rec3One(c), base='';
   if(r3&&s.ask){ var rr=pct(s.ask.p/r3-1); base=one?' · <span class="dim">최근 1건 대비 '+rr+' (n=1)</span>':(few(s.r3n)?' · <span class="dim">3개월 중위 대비 '+rr+' (n='+s.r3n+')</span>':' · 3개월 중위 대비 '+rr); }
   k.push(['호가 − 최근 실거래',s.gap==null?'–':'<span class="'+cls(s.gap)+'">'+sgn(s.gap)+'</span>',s.gap==null?'둘 중 하나 없음':pct(s.gapPct)+base]);
@@ -806,7 +812,7 @@ function select(id){ S.sel=id; S.pin=null; S.hover=null; try{history.replaceStat
 document.addEventListener("click",function(e){
   var t=e.target.closest("#viewseg button"); if(t){ setView(t.getAttribute("data-v")); return; }
   t=e.target.closest("[data-r]"); if(t&&t.parentNode.id==="regseg"){ S.region=t.getAttribute("data-r"); renderSummary(); var L=list(); if(L.length&&!L.some(function(c){return c.id===S.sel;})) select(L[0].id); return; }
-  t=e.target.closest("#sum th[data-k]"); if(t){ var k=t.getAttribute("data-k"); if(S.sort.k===k) S.sort.dir*=-1; else S.sort={k:k,dir:(k==="order"||k==="drop"||k==="askChg"||k==="gap")?1:-1}; renderSummary(); return; }
+  t=e.target.closest("#sum th[data-k]"); if(t){ var k=t.getAttribute("data-k"); if(S.sort.k===k) S.sort.dir*=-1; else S.sort={k:k,dir:(k==="order"||k==="drop"||k==="askDrop"||k==="askChg"||k==="gap")?1:-1}; renderSummary(); return; }
   t=e.target.closest("tr[data-id],.mc[data-id]"); if(t){ select(t.getAttribute("data-id")); document.querySelector(".chartcard").scrollIntoView({behavior:"smooth",block:"start"}); return; }
   t=e.target.closest("#perseg button"); if(t){ S.per=t.getAttribute("data-p"); S.pin=null; renderDetail(); return; }
 });
