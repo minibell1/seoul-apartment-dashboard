@@ -409,19 +409,27 @@
   {
    "complex_id": "dj_hs_centrevil2",
    "header_count": 1,
-   "lowest_ask_manwon": 215000,
-   "lowest_dong": "101동",
-   "lowest_type": "80B㎡ (전용59.96B)",
-   "lowest_floor": "고/12층",
-   "count_at_lowest": 1,
+   "lowest_ask_manwon": null,
+   "lowest_dong": null,
+   "lowest_type": null,
+   "lowest_floor": null,
+   "count_at_lowest": 0,
    "second_price_manwon": null,
    "second_dong": null,
    "second_type": null,
    "second_floor": null,
-   "excluded_listings": [],
+   "excluded_listings": [
+    {
+     "price_manwon": 215000,
+     "dong": "101동",
+     "type": "80B㎡ (전용59.96B)",
+     "floor": "고/12층",
+     "reason": "세안고 (group 9곳 expanded: 5 members '세안고', 22억 member '세안고'; remaining members same unit)"
+    }
+   ],
    "abnormal_low": false,
-   "notes": "매매 only, 80A/80B types. 매물 1 (101동 group 9곳, 21억5,000~22억, low end used). No second price.",
-   "read_at": "2026-12-27 20:51 KST"
+   "notes": "Re-read. 매매 only, 80A/80B, 매물 1 = single 101동 group 21억5,000~22억 (9곳). Expanded: members say '세안고 매매' (4x at 21.5억, 1x at 22억); other members (파크/드림) no condition but same unit. 0 eligible listings.",
+   "read_at": "2026-12-27 21:17 KST"
   },
   {
    "complex_id": "dj_hs_riverheim",
@@ -468,19 +476,48 @@
   {
    "complex_id": "bd_sb_hanyang",
    "header_count": 11,
-   "lowest_ask_manwon": 167000,
+   "lowest_ask_manwon": 179000,
    "lowest_dong": "327동",
    "lowest_type": "80㎡ (전용59.13)",
-   "lowest_floor": "14/15층",
+   "lowest_floor": "8/15층",
    "count_at_lowest": 1,
-   "second_price_manwon": 172000,
+   "second_price_manwon": 180000,
    "second_dong": "327동",
    "second_type": "80㎡ (전용59.13)",
    "second_floor": "13/15층",
-   "excluded_listings": [],
+   "excluded_listings": [
+    {
+     "price_manwon": 167000,
+     "dong": "327동",
+     "type": "80㎡ (전용59.13)",
+     "floor": "14/15층",
+     "reason": "월세안고/세안고 (만기 2029-01; group 13곳 expanded, all but one member 월세안고·세안고; same unit)"
+    },
+    {
+     "price_manwon": 172000,
+     "dong": "327동",
+     "type": "80㎡ (전용59.13)",
+     "floor": "13/15층",
+     "reason": "전세안고/세안고 (세만기 28.6; group low-end members only; 정상입주 members at 18억 kept)"
+    },
+    {
+     "price_manwon": 173000,
+     "dong": "327동",
+     "type": "80㎡ (전용59.13)",
+     "floor": "13/15층",
+     "reason": "세안고 (28.3월 만기)"
+    },
+    {
+     "price_manwon": 180000,
+     "dong": "301동",
+     "type": "73㎡ (전용59.37)",
+     "floor": "1/5층",
+     "reason": "전세안고가능 (만기 27년6월말)"
+    }
+   ],
    "abnormal_low": false,
-   "notes": "매매 only, 73/80㎡ types, 낮은가격순. 매물 11 (all scanned). Lowest 16억7,000~17억2,000 327동 group (13곳), low end; next 17억2,000~18억 327동 group (10곳). 세안고/전세안고가능 cards at 17억3,000/18억 above. No exclusions, no seller_mortgage.",
-   "read_at": "2026-12-27 20:52 KST"
+   "notes": "Re-read 21:16. 매매 only, 73/80㎡, 낮은가격순, 매물 11. 16.7억 327동 14/15 group (13곳): members '월세안고 ... 29년1월만기', '세안고 매매' etc. 17.2~18억 327동 13/15 group (10곳): 17.2억 members '전세안고', '세만기286'; 정상입주 members at 18억. Lowest eligible 17.9억 327동 8/15 group (7곳, '정상입주'); next 18억 (327동 13/15 group eligible members; also 326동 11/15 card 입주협의). No seller_mortgage.",
+   "read_at": "2026-12-27 21:16 KST"
   },
   {
    "complex_id": "bd_sb_hanshin",
@@ -708,9 +745,9 @@
    "lowest_floor": "중/26층",
    "count_at_lowest": 1,
    "second_price_manwon": 355000,
-   "second_dong": "109동",
+   "second_dong": "213동",
    "second_type": "83A㎡ (전용59.16A)",
-   "second_floor": "저/34층",
+   "second_floor": "중/23층",
    "excluded_listings": [
     {
      "price_manwon": 350000,
@@ -725,11 +762,18 @@
      "type": "83A㎡ (전용59.16A)",
      "floor": "고/23층",
      "reason": "전세안고"
+    },
+    {
+     "price_manwon": 355000,
+     "dong": "109동",
+     "type": "83A㎡ (전용59.16A)",
+     "floor": "저/34층",
+     "reason": "세안고매매"
     }
    ],
    "abnormal_low": false,
-   "notes": "매매 only, 83A/85B, 낮은가격순. 매물 134 (first ~30 cards through 36억). Lowest eligible 35.4억 104동; next 35.5억 109동 (세안고). 213동 35.55억 card says 근저당가능한 매매도있음 + 세안고가능한 매매도있음 -> not recorded as seller_mortgage.",
-   "read_at": "2026-12-27 21:08 KST"
+   "notes": "Re-read. 매매 only, 83A/85B, 낮은가격순, 매물 134 (first ~30 cards). 35.4억 104동 중/26층 eligible (no condition). 35.5억 109동 저/34층 card: '25. 세안고매매, 무주택자가 가능...' -> excluded. Next eligible 35.5억 213동 중/23층 card '근저당 가능한 매매도있음,세안고가능한 매매도 있음' (가능 = optional, kept; 조건 불명확). Then 35.6억 109동 x2.",
+   "read_at": "2026-12-27 21:18 KST"
   }
  ]
 }

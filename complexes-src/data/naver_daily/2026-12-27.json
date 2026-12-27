@@ -381,17 +381,32 @@
    "header_count": 36,
    "lowest_ask_manwon": 223000,
    "lowest_dong": "109동",
-   "lowest_type": "104A㎡ (전용84.75A)",
+   "lowest_type": "재건축104A㎡ (전용84.75A)",
    "lowest_floor": "저/15층",
    "count_at_lowest": 1,
-   "second_price_manwon": 228000,
-   "second_dong": "102동",
-   "second_type": "104A㎡ (전용84.75A)",
-   "second_floor": "중/15층",
-   "excluded_listings": [],
+   "second_price_manwon": 230000,
+   "second_dong": "106동",
+   "second_type": "재건축104A㎡ (전용84.75A)",
+   "second_floor": "고/15층",
+   "excluded_listings": [
+    {
+     "price_manwon": 228000,
+     "dong": "102동",
+     "type": "재건축104A㎡ (전용84.75A)",
+     "floor": "중/15층",
+     "reason": "세안고/전세안고/갭투자 (group 19곳 expanded; 만기 28.5~29.5)"
+    },
+    {
+     "price_manwon": 230000,
+     "dong": "228동",
+     "type": "재건축103B㎡ (전용84.7B)",
+     "floor": "10/15층",
+     "reason": "세안고/전세안고/세끼고/갭투자, 27년7월 입주 (group 14곳 expanded)"
+    }
+   ],
    "abnormal_low": false,
-   "notes": "매매 only, 2 types, 낮은가격순. 매물 36 (first 30 cards). Lowest 22억3,000 109동 group (15곳); next 22억8,000 102동 group (19곳). No exclusions, no seller_mortgage seen.",
-   "read_at": "2026-12-27 20:40 KST"
+   "notes": "Re-read. 매매 only, 2 types, 낮은가격순, 매물 36. 109동 22.3억 group (15곳): 입주가능/실입주/정상입주, eligible. 102동 22.8~23억 group: '세안고', '갭투자', '전세안고' -> excluded. 228동 23억 group: '세끼고', '세안고', '갭투자', '27년7월 입주' -> excluded. Next eligible 106동 23~23.5억 group (18곳, 주인거주/입주가능). No seller_mortgage (근저당 mentions only in 세안고 group).",
+   "read_at": "2026-12-27 21:19 KST"
   },
   {
    "complex_id": "js_parkrio",
