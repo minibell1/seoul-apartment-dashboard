@@ -1,9 +1,9 @@
 {
  "status": "UPDATED",
- "at": "2026-12-27 21:11",
- "data_hash": "40f19e974b25cd22",
+ "at": "2026-12-27 21:21",
+ "data_hash": "0d0df0f56ed9f968",
  "meta": {
-  "built_at": "2026-12-27 21:11",
+  "built_at": "2026-12-27 21:20",
   "asof": "2026-12-27",
   "complete_through": "2026-10",
   "lag_days": 30,
@@ -32,7 +32,7 @@
   "latest_contract": "2026-12-18",
   "asking_last": "2026-11-28",
   "asking_rows": 47,
-  "naver_last_read": "2026-12-27 21:08 KST",
+  "naver_last_read": "2026-12-27 21:19 KST",
   "naver_last_date": "2026-12-27",
   "naver_first_date": "2026-12-03",
   "naver_days": 22,
@@ -44,7 +44,7 @@
    62.0
   ],
   "latest_contract59": "2026-12-14",
-  "naver59_last_read": "2026-12-27 21:08 KST",
+  "naver59_last_read": "2026-12-27 21:18 KST",
   "naver59_last_date": "2026-12-27",
   "naver59_first_date": "2026-12-05",
   "naver59_days": 20,
