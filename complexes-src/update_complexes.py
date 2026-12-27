@@ -475,9 +475,18 @@ def build_data(cfg):
     _last59 = max((r["d"] for L in naver59.values() for r in L), default=None)
     for cx in complexes:
         cx["nv_state"] = nv_state(cx.get("naver") or [], _last84, ntg.get(cx["id"], {}), 84)
+        # 2026-12-27: 매물이 계속 0건이라 읽기에서 뺀 슬롯(ask_off_84 / ask_off_59)은 페이지에서 호가를 표시하지 않음(실거래는 그대로).
+        if ntg.get(cx["id"], {}).get("ask_off_84"):
+            cx["ask_off"] = True
+        else:
+            cx.pop("ask_off", None)
         if cx.get("s59"):
             cx["s59"] = dict(cx["s59"], nv_state=nv_state(cx["s59"].get("naver") or [], _last59, ntg.get(cx["id"], {}), 59),
                              has59_target=bool(ntg.get(cx["id"], {}).get("has59")))
+            if ntg.get(cx["id"], {}).get("ask_off_59"):
+                cx["s59"]["ask_off"] = True
+            else:
+                cx["s59"].pop("ask_off", None)
     allm = sorted({m for v in months_have.values() for m in v})
     nall = [r for L in naver.values() for r in L]
     meta = {"built_at": now(), "asof": asof, "complete_through": done_ym, "lag_days": LAG_DAYS, "small_n": SMALL_N,

@@ -18,19 +18,26 @@ TEMPLATE_INSTR = os.path.join(HERE, "read_instructions_template.md")  # 읽기 �
 
 def pending84(t): return bool(t.get("naver_pending") and not (t.get("filtered_url") or t.get("naver_id")))
 def pending59(t): return bool(t.get("naver_pending_59") and not t.get("filtered_url_59"))
+# 2026-12-27: 매물이 계속 0건인 슬롯은 ask_off_84 / ask_off_59 = true 로 읽기 대상에서 뺌(단지·실거래는 유지).
+def off84(t): return bool(t.get("ask_off_84"))
+def off59(t): return bool(t.get("ask_off_59"))
 
 def jobs_from_targets(T):
     jobs, skipped = [], []
     for c in T["targets"]:
         cid = c["complex_id"]
-        if pending84(c):
+        if off84(c):
+            skipped.append((cid, 84))
+        elif pending84(c):
             skipped.append((cid, 84))
         else:
             j = {"complex_id": cid, "name": c["name"], "naver_name": c.get("naver_name"), "naver_id": c.get("naver_id"), "size": 84,
                  "url": c["filtered_url"], "types": c.get("types"), "extra_reads": c.get("extra_reads") or None, "setup_note": c.get("setup_note")}
             jobs.append(j)
         if c.get("has59"):
-            if pending59(c):
+            if off59(c):
+                skipped.append((cid, 59))
+            elif pending59(c):
                 skipped.append((cid, 59))
             else:
                 jobs.append({"complex_id": cid, "name": c["name"], "naver_name": c.get("naver_name"), "naver_id": c.get("naver_id"), "size": 59,
@@ -117,8 +124,8 @@ import json,glob,sys,re
 DATE='{date}'
 B='data/work_{mmdd}/'
 T=json.load(open('naver_targets.json'))['targets']
-p84=lambda c: bool(c.get("naver_pending") and not (c.get("filtered_url") or c.get("naver_id")))
-p59=lambda c: bool(c.get("naver_pending_59") and not c.get("filtered_url_59"))
+p84=lambda c: bool(c.get("ask_off_84")) or bool(c.get("naver_pending") and not (c.get("filtered_url") or c.get("naver_id")))
+p59=lambda c: bool(c.get("ask_off_59")) or bool(c.get("naver_pending_59") and not c.get("filtered_url_59"))
 need84=[c['complex_id'] for c in T if not p84(c)]; need59=[c['complex_id'] for c in T if c.get('has59') and not p59(c)]
 skipped=[(c['complex_id'],84) for c in T if p84(c)]+[(c['complex_id'],59) for c in T if c.get('has59') and p59(c)]
 got={{}}; dup=[]; bad=[]

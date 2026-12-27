@@ -122,7 +122,7 @@ def targets59(targets):
     """naver_targets.json → 59㎡ 일일 호가 대상(has59=true인 단지만). 필드를 84 검증 로직과 같은 모양으로 바꿈."""
     out = []
     for t in targets["targets"]:
-        if not t.get("has59"):
+        if not t.get("has59") or t.get("ask_off_59"):   # ask_off_59: 매물이 계속 0건이라 읽기에서 뺀 59 슬롯(2026-12-27)
             continue
         out.append({"complex_id": t["complex_id"], "name": t.get("name"),
                     "naver_id": t.get("naver_id") if t.get("filtered_url_59") else "",
@@ -341,7 +341,8 @@ def validate(day, targets, main_rows, extra_rows, accept=(), series84=True):
         return errs + ["reads가 목록이 아님"], warns, None
     tmap = {t["complex_id"]: t for t in targets["targets"]}
     def is_pending(t):
-        return bool(t.get("naver_pending") and not (t.get("filtered_url") or t.get("naver_id")))
+        # ask_off_84: 매물이 계속 0건이라 읽기에서 뺀 84 슬롯(2026-12-27). 없어도 되고, 들어와도 거부하지 않음.
+        return bool(t.get("ask_off_84")) or bool(t.get("naver_pending") and not (t.get("filtered_url") or t.get("naver_id")))
     def is_required(t):
         if is_pending(t):
             return False
