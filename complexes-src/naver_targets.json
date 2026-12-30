@@ -2,7 +2,7 @@
  "version": 2,
  "source": "네이버부동산(fin.land.naver.com)",
  "created": "2026-12-03",
- "note": "new.land.naver.com은 2026-12-23 종료 → fin.land 주소만 사용. 이 파일이 일일 호가 확인의 유일한 기준(단지·URL·평형·읽는 법). 2026-12-05부터 실거주 가능 최저 호가(세안고 등 조건 매물 제외)와 이상 저가(다음 가격보다 약 5% 이상 낮은데 사유 미기재)를 기록. 그 전 날짜에 제외 칸이 없으면 제외 없음(당시 기준). 2026-12-05부터 59㎡대 보기(has59 단지). 59㎡ 호가는 매일(84와 별도 파일), 실거래는 매주. 이촌 한가람·강촌 84는 required_from 2026-12-06(12-05 기록은 있음). 2026-12-27: 매물이 계속 0건인 슬롯(목동14 84, 시범현대 59, 시범우성 59)은 ask_off_84/ask_off_59=true로 읽기 대상에서 빼고 페이지에도 호가를 표시하지 않음(실거래·단지 페이지는 유지).",
+ "note": "new.land.naver.com은 2026-12-23 종료 → fin.land 주소만 사용. 이 파일이 일일 호가 확인의 유일한 기준(단지·URL·평형·읽는 법). 2026-12-05부터 실거주 가능 최저 호가(세안고 등 조건 매물 제외)와 이상 저가(다음 가격보다 약 5% 이상 낮은데 사유 미기재)를 기록. 그 전 날짜에 제외 칸이 없으면 제외 없음(당시 기준). 2026-12-05부터 59㎡대 보기(has59 단지). 59㎡ 호가는 매일(84와 별도 파일), 실거래는 매주. 이촌 한가람·강촌 84는 required_from 2026-12-06(12-05 기록은 있음). 2026-12-27: 매물이 계속 0건인 슬롯(목동14 84, 시범현대 59, 시범우성 59)은 ask_off_84/ask_off_59=true로 읽기 대상에서 빼고 페이지에도 호가를 표시하지 않음(실거래·단지 페이지는 유지). 2026-12-30: 59㎡가 없는 4개 단지(잠실장미1차 71.2㎡, 신반포2차 68.91㎡, 목동신시가지5단지 65.08㎡, 트리마제 69.72㎡)를 실제 전용면적을 표시해 59 자리에 추가.",
  "recipe": [
   "1. filtered_url을 그대로 연다(fin.land.naver.com, 매매 A1 · 해당 평형 체크 · 낮은 가격순 PRICE_ASC가 layer= 토큰에 들어 있음). 필터를 손으로 바꾸지 않는다. naver_id·filtered_url이 비어 있는 단지(naver_pending)는 아래 '단지 찾기'를 먼저 한다.",
   "2. 목록 머리의 '매물 N'을 header_count로 적는다(필터 적용 후 숫자). 이 숫자는 제외 전 전체 매물 수다.",
@@ -269,7 +269,22 @@
    ],
    "setup_note": "Naver id 531 verified (신반포2차, 잠원동). Range 107-107.5 matches only 115.58㎡ (전용107.31, 360세대). First card is 3-broker group 44억~53억 (103동 고/12층); 6 cards start at exactly 44억 (3 groups + 3 singles, 101/102/103동). Second price 44억5,000. Separate 92㎡ read: see extra_92 field. filtered_url rebuilt with the same layer= payload (JSON: complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC, lz-compressed). Fresh-open verified 2026-12-03 (same header count and first card).",
    "url_verified": true,
-   "has59": false
+   "has59": true,
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsArAGYAjAF9qTLPQQALAAr1GLWOAhMAauQwk4AMxIYJ1UgCM4YekQgJsVc3UvWsAFQaEnATzRYlYAIJDbCytsWXcsJAA7AHMPLwA5AFcUYyw6HwDqIMcAZSR7CGjYrDNZACUuAGEAUTxfbIqwMTA6YgS6CJJjG1giOgSsEQBdIA",
+   "types_59": [
+    "74.18㎡ (전용68.91)"
+   ],
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "molit_area_m2_59": [
+    68,
+    68.99
+   ],
+   "sizes_59": [
+    68.91
+   ],
+   "required_from_59": "2026-12-31",
+   "setup_note_59": "2026-12-30 추가(사용자 승인). 59㎡ 타입이 없어 전용 68.91㎡만 59 대신 읽음. 국토부 59 자리 범위 68–68.99㎡. 네이버 필터 URL·타입은 브라우저 확인 후 기록."
   },
   {
    "complex_id": "bp_banpoxi",
@@ -812,7 +827,22 @@
    "extra_reads": [],
    "setup_note": "3 cards at 43억 (103동 중/45층 x2, 104동 중/47층). Second price 44억5,000 (104동 저/47층). Types 124B, 126A, 128C all 전용84.5-84.8. URL built by lz-encoding the layer JSON (complexId, articleTradeTypes=A1, articlePyeongTypeNumbers, articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same count and first card.",
    "url_verified": true,
-   "has59": false
+   "has59": true,
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAjAAYAHABYBAVgC%2B1JlnoIAFgAV6jFrHAQmANXIYScAGYkMs6qQBGcMPSIQE2Kjbp2HWACoNC7gJ5os6mAAgnxOtvbYSj5YSAB2AOa%2B-gByAK4oFlh0gSJhLhFYAMpI%2BQlJWNZKAEpcAMIAongAIvWFtWDSYHTEqXSxJBaOsER0qViSALpAA",
+   "types_59": [
+    "95.52㎡ (전용69.72)"
+   ],
+   "naver_pending_59": false,
+   "url_verified_59": false,
+   "molit_area_m2_59": [
+    69,
+    69.99
+   ],
+   "sizes_59": [
+    69.72
+   ],
+   "required_from_59": "2026-12-31",
+   "setup_note_59": "2026-12-30 추가(사용자 승인). 59㎡ 타입이 없어 전용 69.72㎡만 59 대신 읽음. 국토부 59 자리 범위 69–69.99㎡. 네이버 필터 URL·타입은 브라우저 확인 후 기록. 2026-12-05: 정렬 토큰이 깨져 있음(PRICE_DESC). 매물이 적어 정렬을 못 맞춘 채로 이 URL을 씀."
   },
   {
    "complex_id": "mp_raepu",
@@ -912,7 +942,22 @@
    "extra_reads": [],
    "setup_note": "Range 94-96 matches six 전용95.01-95.28 types. First card is a 9-broker group at 29억8,000 (502동 3/5층); a second group 29억8,000~32억 (11곳, 502동 2/5층) also starts there -> 2 cards. Second price 30억3,000. URL built by lz-encoding the layer JSON (+articleSortingType=PRICE_ASC); fresh open verified: 매매 only, same header and first card.",
    "url_verified": true,
-   "has59": false
+   "has59": true,
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAbAFY%2BAX2pMs9BAAsACvUYtY4CEwBq5DCTgAzEhnHVSAIzhh6RCAmxUzdC1awAVBoUcBPNFkVgAggEYbc0tsGTcsJAA7AHN3TwA5AFcUIyw6bwDqIIcAZSQ7CGjYrFMZACUuAGEAUTwfbIqwUTA6YgS6CJIja1giOgSsYQBdIA",
+   "types_59": [
+    "84.64㎡ (전용65.08)"
+   ],
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "molit_area_m2_59": [
+    65,
+    65.99
+   ],
+   "sizes_59": [
+    65.08
+   ],
+   "required_from_59": "2026-12-31",
+   "setup_note_59": "2026-12-30 추가(사용자 승인). 59㎡ 타입이 없어 전용 65.08㎡만 59 대신 읽음. 국토부 59 자리 범위 65–65.99㎡. 네이버 필터 URL·타입은 브라우저 확인 후 기록."
   },
   {
    "complex_id": "md_7",
@@ -1765,8 +1810,23 @@
    "setup_note": "2026-12-14 추가(사용자 요청 2026-12-11, 평형 확정 2026-12-13). 네이버 '장미1차'(complexId 389, 신천동 7, 2,100세대, 1979.1). 전용 84·59 타입 없음 → 사용자가 전용 82.45㎡(108.43㎡, 672세대)를 84 대신 쓰기로 확정. 필터 URL(매매 A1·타입 번호 2·PRICE_ASC)은 2026-12-14 브라우저로 만들고 새 탭에서 다시 열어 확인(매물 49, 첫 카드 4동 28억 9,000, 정렬 낮은가격순). 첫 읽기는 2026-12-14 일일 수집.",
    "filtered_url": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAzAA4AnAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0dgBMLoZuWADKSHF%2BAVgasgBKXADCAKJ49gk5YCIiALpAA",
    "url_verified": true,
-   "has59": false,
-   "required_from": "2026-12-14"
+   "has59": true,
+   "required_from": "2026-12-14",
+   "filtered_url_59": "https://fin.land.naver.com/map?center=3zhF48-2AM354&zoom=15&tradeTypes=A1&realEstateTypes=A01-A04-B01&layer=NobwRAlgJmBcYGMD2BbADgGwKYA8D6UWALgIYQZgA0YaJATiSgM5zjLrY4CSMsAzAA4AnAF9qTLPQQALAAr1GLWOFIAjOGHpEICbFU11turABUGhEwE80WJWACCARn1ad2WZaxIAdgHMrNgByAK4oqlh0dkIuhm5YAMpIsX4BWBqyAEpcAMIAonj28dlgIiIAukA",
+   "types_59": [
+    "92.59㎡ (전용71.2)"
+   ],
+   "naver_pending_59": false,
+   "url_verified_59": true,
+   "molit_area_m2_59": [
+    71,
+    71.99
+   ],
+   "sizes_59": [
+    71.2
+   ],
+   "required_from_59": "2026-12-31",
+   "setup_note_59": "2026-12-30 추가(사용자 승인). 59㎡ 타입이 없어 전용 71.2㎡만 59 대신 읽음. 국토부 59 자리 범위 71–71.99㎡. 네이버 필터 URL·타입은 브라우저 확인 후 기록. 2026-12-13 기록상 네이버 타입 92.59㎡(전용71.2㎡, 532세대)."
   },
   {
    "complex_id": "yd_daegyo",
