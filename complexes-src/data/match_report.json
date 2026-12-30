@@ -145,7 +145,18 @@
    "신반포2|94": 18
   },
   "umd_top_names": {},
-  "s59": null
+  "s59": {
+   "sizes": [
+    [
+     68.91,
+     53
+    ]
+   ],
+   "valid": 53,
+   "cancelled": 3,
+   "dup_removed": 0,
+   "last": "2026-11-07"
+  }
  },
  "bp_banpoxi": {
   "name": "반포자이",
@@ -741,7 +752,18 @@
    "장미1|99": 36
   },
   "umd_top_names": {},
-  "s59": null
+  "s59": {
+   "sizes": [
+    [
+     71.2,
+     82
+    ]
+   ],
+   "valid": 82,
+   "cancelled": 1,
+   "dup_removed": 0,
+   "last": "2026-08-19"
+  }
  },
  "ys_hangang": {
   "name": "한강맨션",
@@ -960,7 +982,18 @@
    "트리마제|85": 75
   },
   "umd_top_names": {},
-  "s59": null
+  "s59": {
+   "sizes": [
+    [
+     69.72,
+     23
+    ]
+   ],
+   "valid": 23,
+   "cancelled": 4,
+   "dup_removed": 0,
+   "last": "2026-12-14"
+  }
  },
  "mp_raepu": {
   "name": "마포래미안푸르지오",
@@ -1122,7 +1155,18 @@
    "목동신시가지5|95": 77
   },
   "umd_top_names": {},
-  "s59": null
+  "s59": {
+   "sizes": [
+    [
+     65.08,
+     73
+    ]
+   ],
+   "valid": 73,
+   "cancelled": 5,
+   "dup_removed": 0,
+   "last": "2026-07-28"
+  }
  },
  "md_7": {
   "name": "목동신시가지 7단지",
