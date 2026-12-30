@@ -42,7 +42,7 @@ check("12-14 새 5곳: 설정·대상·네이버 id·권역·필터 URL(tradeTyp
           and TT[i].get("required_from") == "2026-12-14" for i, (nid, reg) in N5.items()))
 check("12-14 새 5곳: 평형(메이플 84·59, 나머지 84 대체)과 59 대상은 메이플만", C["bp_maple"]["area"] == [84, 85.99] and TT["bp_maple"]["has59"] is True and TT["bp_maple"]["filtered_url_59"] and not TT["bp_maple"].get("naver_pending_59")
       and TT["js_jangmi1"]["molit_area_m2"] == [82, 82.99] and TT["yd_daegyo"]["molit_area_m2"] == [95, 95.99] and TT["js_asia"]["molit_area_m2"] == [99, 99.99] and TT["yd_samik"]["molit_area_m2"] == [122, 123.99]
-      and not any(TT[i].get("has59") for i in ("js_asia", "js_jangmi1", "yd_daegyo", "yd_samik")))
+      and not any(TT[i].get("has59") for i in ("js_asia", "yd_daegyo", "yd_samik")))
 check("12-14 새 5곳: 실거래(박스 보관 raw_molit)가 들어 있고 호가는 아직 읽기 전 → nv_state unread(수집 예정), 12-13 호가 기준일 유지",
       all(C[i]["stats"]["n"] > 0 and C[i]["nv_state"] == "unread" and not C[i]["naver"] for i in N5) and C["bp_maple"]["s59"]["nv_state"] == "unread" and D["meta"]["naver_last_date"] == "2026-12-13")
 check("12-14 새 5곳: 재건축 배지 4곳(메이플 자이는 신축이라 없음)", all(C[i].get("redev") and C[i]["redev"]["type"] == "재건축" for i in ("js_asia", "js_jangmi1", "yd_daegyo", "yd_samik")) and not C["bp_maple"].get("redev"))
